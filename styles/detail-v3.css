@@ -1,178 +1,253 @@
 /* ==========================================================================
-   Detail v3 — 作品详情面板
+   Detail v4 — 作品详情：整张推倒重来
    --------------------------------------------------------------------------
-   旧版叠了五层样式：硬阴影黄按钮、章节数字方块、像素横幅、一堆 1px 横线，
-   小字又太灰，读起来又碎又脏。这一版整套推倒重来，原则只有三条：
-     1. 一张干净的亮面卡片，一个作品一个主色，其余全是墨色与留白
-     2. 层级靠字号与字重，不靠线条：标题 → 正文 → 操作 → 章节
-     3. 按钮只有两种：实心（主操作）与描边（次操作），圆角胶囊
-   本文件最后加载，用 `body .work-detail` 的特异性盖过之前所有层，
-   不碰 HTML 结构，也不碰显示/隐藏/动画（那部分仍由 detail-editorial.css 管）。
+   上一版我太拘谨了：只是把旧纸张换成一张干净的白卡片，骨架没变，
+   还是"标题 + 段落 + 几个按钮"。这一版直接换物种——
+
+   它不再是一份说明书，而是这件作品的"海报"：
+     · 整面板深色，旁边是亮着的作品，面板自己退后，只用一个主色说话
+     · 巨大的描边编号压在标题后面，一条滚动的跑马灯把介绍区收口
+     · 标题 60px 级重字重；主操作是一整条实心主色大按钮
+     · 章节用小号编号 + 大标题，要点是暗色卡片，代码是黑色代码块
+   不改 HTML；显示/隐藏/定位的开关仍然在 detail-editorial.css。
+   本文件最后加载，用 `body` + `#id` 的特异性盖过之前所有层。
    ========================================================================== */
 
 body .work-detail {
-  --dv-ink: #141413;
-  --dv-sub: #4f4e49;
-  --dv-mute: #9b9a92;
-  --dv-line: rgba(20, 20, 19, .09);
-  --dv-card: rgba(20, 20, 19, .045);
-  --dv-accent: #e8903a;
-  --dv-deep: color-mix(in srgb, var(--dv-accent) 62%, #000);
-  --dv-tint: color-mix(in srgb, var(--dv-accent) 13%, #fff);
-  --dv-sans: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  --dv-bg: #111113;
+  --dv-fg: #f4f2ed;
+  --dv-dim: rgba(244, 242, 237, .68);
+  --dv-faint: rgba(244, 242, 237, .42);
+  --dv-line: rgba(244, 242, 237, .11);
+  --dv-card: rgba(244, 242, 237, .05);
+  --dv-accent: #ffb23f;
+  --dv-pad: 34px;
+  --dv-sans: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", system-ui, -apple-system, "Helvetica Neue", sans-serif;
   --dv-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --dv-ticker: "GONGSHUI.COM  \2726  GONGSHUI.COM  \2726  GONGSHUI.COM  \2726  GONGSHUI.COM  \2726  ";
 
-  /* 兼容旧层里还在引用的变量 */
-  --paper: #fbfaf6;
-  --ink: var(--dv-ink);
-  --muted: var(--dv-mute);
+  /* 旧层变量改指向新色，免得有漏网规则还在读它们 */
+  --paper: var(--dv-bg);
+  --ink: var(--dv-fg);
+  --muted: var(--dv-faint);
   --accent: var(--dv-accent);
   --sun: var(--dv-accent);
 
-  padding: 32px 30px 48px;
-  border: 0;
-  border-radius: 26px;
-  background-color: #fbfaf6;
-  background-image: radial-gradient(130% 34% at 100% 0%, var(--dv-tint), transparent 72%);
-  background-size: auto;
+  counter-reset: dv;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, .09);
+  border-radius: 30px;
+  background-color: var(--dv-bg);
+  background-image: radial-gradient(120% 420px at 100% 0, color-mix(in srgb, var(--dv-accent) 34%, transparent), transparent 72%);
+  background-attachment: local;
   background-repeat: no-repeat;
-  color: var(--dv-ink);
+  background-size: auto;
+  color: var(--dv-fg);
   font-family: var(--dv-sans);
-  box-shadow: 0 36px 70px -34px rgba(0, 0, 0, .7), 0 0 0 1px rgba(255, 255, 255, .05);
+  box-shadow: 0 50px 90px -40px rgba(0, 0, 0, .9), 0 0 0 1px rgba(0, 0, 0, .45);
   scrollbar-width: thin;
-  scrollbar-color: rgba(20, 20, 19, .24) transparent;
+  scrollbar-color: rgba(255, 255, 255, .22) transparent;
+  scrollbar-gutter: auto;
 }
 body .work-detail::-webkit-scrollbar { width: 8px; }
-body .work-detail::-webkit-scrollbar-thumb { border: 2px solid #fbfaf6; border-radius: 8px; background: rgba(20, 20, 19, .24); }
+body .work-detail::-webkit-scrollbar-thumb { border: 2px solid transparent; border-radius: 8px; background: rgba(255, 255, 255, .22); background-clip: padding-box; }
 
-/* 每个作品一个主色 */
-body #detail-panel { --dv-accent: #e8903a; }
-body #orbit-detail-panel { --dv-accent: #5b7fd1; }
-body #globe-work-panel { --dv-accent: #2f9e8f; }
-body #corridor-work-panel { --dv-accent: #c2603f; }
-body #navigation-work-panel { --dv-accent: #7c6ad6; }
-body #eight-components-panel { --dv-accent: #e5484d; }
+/* 一个作品一个主色（都是能在深底上发光的亮色） */
+body #detail-panel { --dv-accent: #ffb23f; --dv-ticker: "PIXEL DAYLIGHT SWITCH  \2726  PIXEL DAYLIGHT SWITCH  \2726  PIXEL DAYLIGHT SWITCH  \2726  PIXEL DAYLIGHT SWITCH  \2726  PIXEL DAYLIGHT SWITCH  \2726  PIXEL DAYLIGHT SWITCH  \2726  "; }
+body #orbit-detail-panel { --dv-accent: #6e9bff; --dv-ticker: "INTERACTIVE PIXEL WORLD  \2726  INTERACTIVE PIXEL WORLD  \2726  INTERACTIVE PIXEL WORLD  \2726  INTERACTIVE PIXEL WORLD  \2726  INTERACTIVE PIXEL WORLD  \2726  INTERACTIVE PIXEL WORLD  \2726  "; }
+body #globe-work-panel { --dv-accent: #35d0a5; --dv-ticker: "CONTRIBUTORS GLOBE  \2726  CONTRIBUTORS GLOBE  \2726  CONTRIBUTORS GLOBE  \2726  CONTRIBUTORS GLOBE  \2726  CONTRIBUTORS GLOBE  \2726  CONTRIBUTORS GLOBE  \2726  "; }
+body #corridor-work-panel { --dv-accent: #ff7a59; --dv-ticker: "THE BOOKMARK HALL  \2726  THE BOOKMARK HALL  \2726  THE BOOKMARK HALL  \2726  THE BOOKMARK HALL  \2726  THE BOOKMARK HALL  \2726  THE BOOKMARK HALL  \2726  THE BOOKMARK HALL  \2726  THE BOOKMARK HALL  \2726  "; }
+body #navigation-work-panel { --dv-accent: #a58bff; --dv-ticker: "NAVIGATION INTERACTION SYSTEM  \2726  NAVIGATION INTERACTION SYSTEM  \2726  NAVIGATION INTERACTION SYSTEM  \2726  NAVIGATION INTERACTION SYSTEM  \2726  "; }
+body #eight-components-panel { --dv-accent: #ff5a5f; --dv-ticker: "EIGHT TACTILE COMPONENTS  \2726  EIGHT TACTILE COMPONENTS  \2726  EIGHT TACTILE COMPONENTS  \2726  EIGHT TACTILE COMPONENTS  \2726  EIGHT TACTILE COMPONENTS  \2726  EIGHT TACTILE COMPONENTS  \2726  "; }
 
-/* 位置与宽度（显示/隐藏逻辑仍由 detail-editorial.css 负责） */
+/* 位置（显示/隐藏逻辑仍由 detail-editorial.css 负责） */
 @media (min-width: 681px) {
   body .work-detail {
     top: 14px;
     right: 14px;
     bottom: 14px;
-    width: clamp(340px, 38vw, 430px);
+    width: clamp(380px, 38vw, 480px);
     min-width: 0;
     max-width: none;
   }
 }
 @media (min-width: 1100px) {
-  body .work-detail {
-    width: clamp(420px, 36vw, 480px);
-    padding: 36px 34px 52px;
-  }
+  body .work-detail { width: clamp(440px, 37vw, 520px); --dv-pad: 38px; }
 }
 
-/* 撤掉所有旧的装饰：横幅、章节数字、编号水印 */
+/* 所有非介绍区的块：左右各留一道边 */
+body .work-detail > :not(.detail-overview) { margin-left: var(--dv-pad); margin-right: var(--dv-pad); }
+body .work-detail > :last-child { margin-bottom: 64px; }
+
+/* ── 旧装饰统统清掉 ── */
 body .work-detail::before,
 body .work-detail .detail-copy::before,
 body .work-detail .detail-copy::after,
-body .work-detail .gallery-heading h2::before,
-body .work-detail .embed-snippet > h2::before,
-body .work-detail .detail-tags .work-tag::before,
-body .work-detail .detail-description::before { content: none !important; }
-body .work-detail .detail-overview::before,
-body .work-detail .detail-overview::after { display: none !important; content: none !important; }
+body .work-detail .detail-description::before,
+body .work-detail .detail-tags .work-tag::before { content: none !important; display: none !important; }
 
-/* ── 抬头：编号 + 英文名 ── */
-body .work-detail .detail-overview { padding: 0; }
+/* ==========================================================================
+   介绍区（海报）
+   ========================================================================== */
+body .work-detail .detail-overview {
+  position: relative;
+  display: block;
+  margin: 0;
+  padding: 40px var(--dv-pad) 0;
+  overflow: hidden;
+  border-radius: 30px 30px 0 0;
+}
+body .work-detail .detail-copy {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  min-width: 0;
+}
+
+/* 巨大的描边编号 */
+body .work-detail .detail-overview::before {
+  content: "01";
+  position: absolute;
+  top: -22px;
+  right: -12px;
+  z-index: 0;
+  display: block;
+  width: auto;
+  height: auto;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: transparent;
+  font: 900 clamp(180px, 17vw, 250px) / .82 "Helvetica Neue", "SF Pro Display", Arial, sans-serif;
+  letter-spacing: -.07em;
+  -webkit-text-stroke: 1.5px color-mix(in srgb, var(--dv-accent) 62%, transparent);
+  pointer-events: none;
+  user-select: none;
+}
+body #detail-panel .detail-overview::before { content: "01"; }
+body #orbit-detail-panel .detail-overview::before { content: "02"; }
+body #globe-work-panel .detail-overview::before { content: "03"; }
+body #corridor-work-panel .detail-overview::before { content: "04"; }
+body #navigation-work-panel .detail-overview::before { content: "05"; }
+body #eight-components-panel .detail-overview::before { content: "07"; }
+
+/* 跑马灯：介绍区的收口 */
+body .work-detail .detail-overview::after {
+  content: var(--dv-ticker);
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: max-content;
+  height: auto;
+  margin: 38px 0 0 calc(var(--dv-pad) * -1);
+  padding: 13px 0;
+  border: 0;
+  box-shadow: none;
+  background: var(--dv-accent);
+  color: #0b0b0c;
+  font: 800 11px / 1 var(--dv-mono);
+  letter-spacing: .24em;
+  white-space: pre;
+  animation: dv-ticker 46s linear infinite;
+}
+body #detail-panel .detail-overview::after,
+body #orbit-detail-panel .detail-overview::after,
+body #globe-work-panel .detail-overview::after,
+body #corridor-work-panel .detail-overview::after,
+body #navigation-work-panel .detail-overview::after,
+body #eight-components-panel .detail-overview::after {
+  content: var(--dv-ticker);
+  background: var(--dv-accent);
+}
+@keyframes dv-ticker { to { transform: translateX(-50%); } }
+
+/* 抬头：只留英文名，编号交给背后那个巨大数字 */
 body .work-detail .detail-eyebrow {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   width: 100%;
-  margin: 0 0 18px;
+  margin: 0 0 22px;
 }
-body .work-detail .detail-eyebrow .detail-index {
-  display: inline-grid;
-  place-items: center;
-  flex: none;
-  min-width: 0;
-  min-height: 0;
-  height: 24px;
-  margin: 0;
-  padding: 0 10px;
-  border: 0;
-  border-radius: 999px;
-  background: var(--dv-accent);
-  color: #fff;
-  box-shadow: none;
-  font: 800 11px/1 var(--dv-mono);
-  letter-spacing: .06em;
-}
+body .work-detail .detail-eyebrow .detail-index { display: none; }
 body .work-detail .detail-eyebrow .english-title {
   order: 0;
   margin: 0;
-  color: var(--dv-mute);
-  font: 600 11px/1.4 var(--dv-mono);
-  letter-spacing: .16em;
+  color: var(--dv-accent);
+  font: 750 11px / 1.4 var(--dv-mono);
+  letter-spacing: .22em;
   text-transform: uppercase;
 }
+body .work-detail .detail-eyebrow .english-title::before {
+  content: "";
+  display: inline-block;
+  width: 26px;
+  height: 2px;
+  margin-right: 12px;
+  vertical-align: middle;
+  background: var(--dv-accent);
+}
 
-/* ── 标题 ── */
+/* 标题 */
 body .work-detail .detail-copy h1 {
   max-width: 100%;
-  margin: 0 0 18px;
-  color: var(--dv-ink);
+  margin: 0 0 24px;
+  color: #fff;
   font-family: var(--dv-sans);
-  font-size: clamp(34px, 3.6vw, 46px);
+  font-size: clamp(44px, 4.4vw, 62px);
   font-weight: 800;
-  line-height: 1.12;
-  letter-spacing: -.025em;
+  line-height: 1.04;
+  letter-spacing: -.045em;
   text-wrap: balance;
 }
 
-/* ── 标签 ── */
+/* 标签：描边胶囊 */
 body .work-detail .detail-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  margin: 0 0 20px;
+  gap: 8px;
+  margin: 0 0 22px;
   padding: 0;
   border: 0;
 }
 body .work-detail .detail-tags .work-tag {
-  padding: 5px 12px;
-  border: 0;
+  padding: 7px 14px;
+  border: 1px solid rgba(244, 242, 237, .22);
   border-radius: 999px;
-  background: var(--dv-tint);
-  color: var(--dv-deep);
+  background: transparent;
+  color: var(--dv-dim);
   box-shadow: none;
-  font: 650 12px/1.3 var(--dv-sans);
-  letter-spacing: .01em;
+  font: 600 12px / 1 var(--dv-sans);
+  letter-spacing: .02em;
   transform: none;
 }
 
-/* ── 正文 ── */
+/* 正文 */
 body .work-detail .detail-description {
   max-width: none;
   margin: 0;
   padding: 0;
   border: 0;
-  color: var(--dv-sub);
+  color: var(--dv-dim);
   font-family: var(--dv-sans);
-  font-size: 15px;
-  line-height: 1.9;
-  letter-spacing: .005em;
+  font-size: 15.5px;
+  line-height: 1.95;
+  letter-spacing: .01em;
   text-wrap: pretty;
 }
 
-/* ── 操作：一个实心主按钮 + 描边次按钮 ── */
+/* ── 操作：一整条实心主按钮，下面两个暗色次按钮 ── */
 body .work-detail .detail-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
   width: 100%;
-  margin: 26px 0 0;
+  margin: 30px 0 0;
   padding: 0;
   border: 0;
 }
@@ -180,184 +255,216 @@ body .work-detail .detail-actions .project-link,
 body .work-detail .detail-actions .creator-link {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  min-height: 42px;
+  gap: 10px;
+  min-width: 0;
   margin: 0;
-  padding: 0 17px;
-  border: 1px solid rgba(20, 20, 19, .14);
-  border-radius: 999px;
-  background: #fff;
-  color: var(--dv-ink);
   box-shadow: none;
-  font: 650 13px/1 var(--dv-sans);
   letter-spacing: 0;
   text-decoration: none;
   transform: none;
-  transition: transform .22s cubic-bezier(.34, 1.56, .64, 1), background .2s, border-color .2s, color .2s;
+  transition: transform .28s cubic-bezier(.2, .8, .2, 1), filter .2s, background .2s, border-color .2s, color .2s;
 }
 body .work-detail .detail-actions .project-link {
-  border-color: var(--dv-ink);
-  background: var(--dv-ink);
-  color: #fff;
-}
-body .work-detail .detail-actions .lab-link {
-  border-color: color-mix(in srgb, var(--dv-accent) 38%, transparent);
-  background: var(--dv-tint);
-  color: var(--dv-deep);
-}
-body .work-detail .detail-actions .project-link:hover,
-body .work-detail .detail-actions .creator-link:hover {
-  transform: translateY(-2px);
-  box-shadow: none;
-}
-body .work-detail .detail-actions .project-link:hover {
-  border-color: var(--dv-accent);
+  grid-column: 1 / -1;
+  min-height: 58px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 20px;
   background: var(--dv-accent);
-  color: #fff;
+  color: #0b0b0c;
+  font: 800 16px / 1 var(--dv-sans);
 }
-body .work-detail .detail-actions .creator-link:hover { border-color: var(--dv-ink); background: #fff; color: var(--dv-ink); }
-body .work-detail .detail-actions .lab-link:hover { border-color: var(--dv-accent); background: var(--dv-tint); color: var(--dv-deep); }
+body .work-detail .detail-actions .creator-link {
+  justify-content: flex-start;
+  min-height: 50px;
+  padding: 0 16px;
+  border: 1px solid rgba(244, 242, 237, .16);
+  border-radius: 16px;
+  background: rgba(244, 242, 237, .05);
+  color: var(--dv-fg);
+  font: 700 13px / 1 var(--dv-sans);
+}
+body .work-detail .detail-actions .creator-link:last-child:nth-child(2) { grid-column: 1 / -1; }
+body .work-detail .detail-actions .lab-link {
+  border-color: color-mix(in srgb, var(--dv-accent) 45%, transparent);
+  background: color-mix(in srgb, var(--dv-accent) 12%, transparent);
+  color: var(--dv-accent);
+}
+body .work-detail .detail-actions svg { flex: none; width: 17px; height: 17px; }
+body .work-detail .detail-actions .link-arrow {
+  margin: 0 0 0 auto;
+  color: inherit;
+  font-size: 17px;
+  opacity: .75;
+  transition: transform .28s cubic-bezier(.2, .8, .2, 1), opacity .2s;
+}
+body .work-detail .detail-actions .project-link:hover { background: var(--dv-accent); color: #0b0b0c; filter: brightness(1.1); transform: translateY(-3px); box-shadow: none; }
+body .work-detail .detail-actions .creator-link:hover { border-color: var(--dv-accent); background: color-mix(in srgb, var(--dv-accent) 14%, transparent); color: var(--dv-fg); transform: translateY(-2px); box-shadow: none; }
+body .work-detail .detail-actions .lab-link:hover { color: var(--dv-accent); }
+body .work-detail .detail-actions .project-link:hover .link-arrow,
+body .work-detail .detail-actions .creator-link:hover .link-arrow { opacity: 1; transform: translate(3px, -3px); }
 body .work-detail .detail-actions .project-link:active,
-body .work-detail .detail-actions .creator-link:active { transform: scale(.96); }
-body .work-detail .detail-actions svg { width: 15px; height: 15px; }
-body .work-detail .detail-actions .link-arrow { margin: 0; color: inherit; font-size: 13px; opacity: .6; }
+body .work-detail .detail-actions .creator-link:active { transform: scale(.97); }
 
-/* ── 章节：用留白与一条细线分隔，标题就是标题 ── */
+/* ==========================================================================
+   章节：小号编号 + 大标题
+   ========================================================================== */
 body .work-detail > .gallery-heading,
 body .work-detail > .detail-feature,
 body .work-detail > .embed-snippet {
   position: relative;
-  margin: 40px 0 0;
-  padding: 30px 0 0;
+  margin-top: 64px;
+  padding: 0;
   border: 0;
-  border-top: 1px solid var(--dv-line);
   background: transparent;
   box-shadow: none;
 }
 body .work-detail .gallery-heading {
   display: flex;
-  align-items: baseline;
+  align-items: flex-end;
   justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 14px;
-  border-bottom: 0;
+  gap: 14px;
+  margin-bottom: 20px;
+  padding: 0;
+  border: 0;
 }
-body .work-detail > .detail-feature > .gallery-heading { margin: 0 0 14px; padding: 0; border: 0; }
+body .work-detail > .detail-feature > .gallery-heading { margin: 0 0 20px; padding: 0; border: 0; }
 body .work-detail .gallery-heading h2,
-body .work-detail .embed-snippet h2 {
+body .work-detail .embed-snippet > h2 {
   margin: 0;
   padding: 0;
   border: 0;
-  color: var(--dv-ink);
+  color: #fff;
   font-family: var(--dv-sans);
-  font-size: 21px;
+  font-size: clamp(24px, 2.3vw, 30px);
   font-weight: 800;
-  line-height: 1.3;
-  letter-spacing: -.015em;
+  line-height: 1.2;
+  letter-spacing: -.03em;
 }
-body .work-detail .embed-snippet h2 { margin-bottom: 14px; }
+body .work-detail .embed-snippet > h2 { margin-bottom: 20px; }
+body .work-detail .gallery-heading h2::before,
+body .work-detail > .detail-feature .gallery-heading h2::before,
+body .work-detail > .embed-snippet > h2::before {
+  counter-increment: dv;
+  content: "0" counter(dv) !important;
+  display: block !important;
+  width: auto;
+  height: auto;
+  margin: 0 0 12px;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--dv-accent);
+  font: 800 11px / 1 var(--dv-mono);
+  letter-spacing: .24em;
+  vertical-align: baseline;
+}
 body .work-detail .gallery-heading > span {
   flex: none;
-  color: var(--dv-mute);
-  font: 600 10px/1 var(--dv-mono);
-  letter-spacing: .16em;
+  padding-bottom: 4px;
+  color: var(--dv-faint);
+  font: 600 10px / 1 var(--dv-mono);
+  letter-spacing: .18em;
 }
 body .work-detail .detail-feature > p:not(.detail-feature-meta),
 body .work-detail .embed-note {
-  margin: 0 0 12px;
-  color: var(--dv-sub);
+  margin: 0 0 14px;
+  color: var(--dv-dim);
   font-family: var(--dv-sans);
-  font-size: 14.5px;
-  line-height: 1.9;
+  font-size: 15px;
+  line-height: 1.95;
   text-wrap: pretty;
 }
-body .work-detail .embed-note { margin: 14px 0 0; color: var(--dv-mute); font-size: 13px; line-height: 1.8; }
+body .work-detail .embed-note { margin: 16px 0 0; color: var(--dv-faint); font-size: 13px; line-height: 1.85; }
 body .work-detail .detail-feature-meta {
-  margin: 16px 0 0;
+  margin: 18px 0 0;
   padding: 0;
   border: 0;
-  color: var(--dv-mute);
-  font: 600 11px/1.6 var(--dv-mono);
-  letter-spacing: .06em;
+  color: var(--dv-faint);
+  font: 600 11px / 1.6 var(--dv-mono);
+  letter-spacing: .08em;
 }
 
-/* ── 要点：两列小卡片 ── */
+/* 要点：暗色卡片 */
 body .work-detail .detail-facts {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
-  margin: 22px 0 0;
+  margin: 24px 0 0;
+  padding: 0;
   border: 0;
 }
 body .work-detail .detail-facts div {
   min-width: 0;
-  padding: 14px 16px 15px;
-  border: 0;
-  border-radius: 16px;
+  padding: 18px 18px 19px;
+  border: 1px solid var(--dv-line);
+  border-radius: 20px;
   background: var(--dv-card);
 }
 body .work-detail .detail-facts span {
   display: block;
-  margin: 0 0 7px;
-  color: var(--dv-mute);
-  font: 650 10px/1.3 var(--dv-mono);
-  letter-spacing: .12em;
+  margin: 0 0 10px;
+  color: var(--dv-accent);
+  font: 700 10px / 1.3 var(--dv-mono);
+  letter-spacing: .14em;
   text-transform: uppercase;
 }
 body .work-detail .detail-facts strong {
   display: block;
-  color: var(--dv-ink);
+  color: #fff;
   font-family: var(--dv-sans);
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 700;
-  line-height: 1.55;
+  line-height: 1.5;
   overflow-wrap: anywhere;
 }
 
-/* ── 场景 / 版本选择 ── */
+/* 场景 / 版本选择 */
 body .work-detail .scene-picker {
   display: flex;
   flex-wrap: nowrap;
   gap: 10px;
-  padding: 3px 3px 16px;
+  padding: 4px 2px 16px;
   scroll-snap-type: x proximity;
 }
 body .work-detail .scene-choice {
-  flex: 0 0 clamp(124px, 42%, 160px);
-  padding: 6px;
+  flex: 0 0 clamp(128px, 42%, 164px);
+  padding: 7px;
   overflow: hidden;
   border: 1px solid var(--dv-line);
-  border-radius: 18px;
-  background: #fff;
+  border-radius: 20px;
+  background: var(--dv-card);
   box-shadow: none;
-  color: var(--dv-ink);
+  color: var(--dv-fg);
   scroll-snap-align: start;
   transform: none;
-  transition: transform .25s cubic-bezier(.34, 1.56, .64, 1), border-color .2s, box-shadow .2s;
+  transition: transform .28s cubic-bezier(.2, .8, .2, 1), border-color .2s, background .2s, box-shadow .2s;
 }
 body .work-detail .scene-choice:hover {
-  border-color: rgba(20, 20, 19, .22);
-  background: #fff;
-  box-shadow: 0 14px 26px -16px rgba(20, 20, 19, .4);
-  transform: translateY(-3px);
+  border-color: rgba(244, 242, 237, .3);
+  background: rgba(244, 242, 237, .09);
+  box-shadow: none;
+  transform: translateY(-4px);
 }
 body .work-detail .scene-choice.is-active {
   border-color: var(--dv-accent);
-  background: #fff;
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--dv-accent) 20%, transparent);
+  background: color-mix(in srgb, var(--dv-accent) 13%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--dv-accent) 22%, transparent);
   transform: none;
 }
-body .work-detail .scene-thumb { border-radius: 12px; }
+body .work-detail .scene-thumb { border-radius: 14px; }
 body .work-detail .scene-choice strong {
   display: block;
-  padding: 10px 6px 4px;
-  font: 700 13px/1.35 var(--dv-sans);
+  padding: 11px 6px 4px;
+  color: #fff;
+  font: 700 13px / 1.35 var(--dv-sans);
   letter-spacing: 0;
 }
-body .work-detail .orbit-scene-note { display: block; padding: 0 6px 6px; color: var(--dv-mute); font: 500 11px/1.4 var(--dv-sans); }
+body .work-detail .orbit-scene-note { display: block; padding: 0 6px 7px; color: var(--dv-faint); font: 500 11px / 1.4 var(--dv-sans); }
 
-/* ── 嵌入代码 ── */
-body .work-detail .embed-snippet { padding-bottom: 0; }
+/* 嵌入代码：黑色代码块 */
+body .work-detail .embed-snippet { padding: 0; border: 0; background: transparent; box-shadow: none; }
 body .work-detail .code-block {
   position: relative;
   display: flex;
@@ -365,90 +472,111 @@ body .work-detail .code-block {
   align-items: stretch;
   max-width: 100%;
   overflow: hidden;
-  border: 0;
-  border-radius: 18px;
-  background: #17181c;
+  border: 1px solid var(--dv-line);
+  border-radius: 20px;
+  background: #060607;
   box-shadow: none;
 }
 body .work-detail .code-block pre,
 body .work-detail .embed-snippet pre {
   margin: 0;
-  padding: 18px 18px 8px;
+  padding: 20px 20px 10px;
   max-width: 100%;
   overflow-x: auto;
   border: 0;
   border-radius: 0;
   background: transparent;
-  color: #ebeae4;
+  color: #ebe9e2;
   box-shadow: none;
-  font: 12.5px/1.75 var(--dv-mono);
+  font: 12.5px / 1.8 var(--dv-mono);
 }
 body .work-detail .code-block code,
 body .work-detail .embed-snippet pre code { overflow-wrap: anywhere; word-break: break-word; }
 body .work-detail .code-copy {
   position: static;
   align-self: flex-end;
-  margin: 0 12px 12px;
-  padding: 7px 14px;
+  margin: 0 14px 14px;
+  padding: 9px 16px;
   border: 0;
   border-radius: 999px;
-  background: rgba(255, 255, 255, .12);
-  color: #fff;
+  background: var(--dv-accent);
+  color: #0b0b0c;
   box-shadow: none;
-  font: 650 12px/1 var(--dv-sans);
+  font: 800 12px / 1 var(--dv-sans);
   cursor: pointer;
-  transition: background .2s, transform .2s;
+  transition: transform .2s, filter .2s;
 }
-body .work-detail .code-copy:hover { background: var(--dv-accent); }
+body .work-detail .code-copy:hover { filter: brightness(1.1); }
 body .work-detail .code-copy:active { transform: scale(.94); }
 
 /* 地球作品里的主题切换按钮 */
 body .work-detail .globe-theme-toggle {
-  margin: 4px 0 8px;
-  padding: 9px 16px;
-  border: 1px solid rgba(20, 20, 19, .14);
+  margin: 6px 0 12px;
+  padding: 11px 18px;
+  border: 1px solid rgba(244, 242, 237, .18);
   border-radius: 999px;
-  background: #fff;
-  color: var(--dv-ink);
+  background: rgba(244, 242, 237, .05);
+  color: var(--dv-fg);
   box-shadow: none;
-  font: 650 12px/1 var(--dv-sans);
+  font: 700 13px / 1 var(--dv-sans);
   cursor: pointer;
 }
-body .work-detail .globe-theme-toggle:hover { border-color: var(--dv-ink); }
+body .work-detail .globe-theme-toggle:hover { border-color: var(--dv-accent); color: var(--dv-accent); }
 
 body .work-detail :focus-visible { outline: 2px solid var(--dv-accent); outline-offset: 3px; }
 
-/* ── 平板 ── */
+/* ==========================================================================
+   入场：介绍区逐行升起，章节整体随后
+   ========================================================================== */
+@keyframes dv-rise {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: none; }
+}
+body.viewing .work-detail.is-active .detail-copy > * { animation: dv-rise .8s cubic-bezier(.2, .8, .2, 1) both; }
+body.viewing .work-detail.is-active .detail-copy > :nth-child(1) { animation-delay: .06s; }
+body.viewing .work-detail.is-active .detail-copy > :nth-child(2) { animation-delay: .12s; }
+body.viewing .work-detail.is-active .detail-copy > :nth-child(3) { animation-delay: .18s; }
+body.viewing .work-detail.is-active .detail-copy > :nth-child(4) { animation-delay: .24s; }
+body.viewing .work-detail.is-active .detail-copy > :nth-child(5) { animation-delay: .3s; }
+body.viewing .work-detail.is-active > :not(.detail-overview) { animation: dv-rise .9s cubic-bezier(.2, .8, .2, 1) .36s both; }
+
+/* ==========================================================================
+   响应式
+   ========================================================================== */
 @media (min-width: 681px) and (max-width: 1099px) {
-  body .work-detail { padding: 28px 24px 40px; }
-  body .work-detail .detail-copy h1 { font-size: clamp(30px, 3.8vw, 38px); }
-  body .work-detail .detail-description { font-size: 14.5px; }
+  body .work-detail { --dv-pad: 28px; }
+  body .work-detail .detail-copy h1 { font-size: clamp(38px, 4.6vw, 50px); }
+  body .work-detail .detail-description { font-size: 15px; }
 }
 
-/* ── 手机：详情接在作品下方，成为页面的下一块 ── */
+/* 手机：详情接在作品下方，成为页面的下一块 */
 @media (max-width: 680px) {
   body .work-detail {
-    padding: 26px 20px max(44px, env(safe-area-inset-bottom));
-    border-radius: 26px;
-    box-shadow: 0 -1px 0 rgba(255, 255, 255, .06), 0 20px 40px -28px rgba(0, 0, 0, .6);
+    --dv-pad: 22px;
+    border-radius: 28px;
+    box-shadow: 0 30px 50px -34px rgba(0, 0, 0, .9);
   }
-  body .work-detail .detail-copy h1 { font-size: clamp(32px, 9vw, 42px); }
+  body .work-detail .detail-overview { padding-top: 32px; border-radius: 28px 28px 0 0; }
+  body .work-detail .detail-overview::before { top: -14px; font-size: 150px; }
+  body .work-detail .detail-copy h1 { font-size: clamp(40px, 12vw, 54px); }
   body .work-detail .detail-description { font-size: 15px; }
-  body .work-detail .detail-actions { gap: 8px; }
-  body .work-detail .detail-actions .project-link,
-  body .work-detail .detail-actions .creator-link { min-height: 44px; }
+  body .work-detail .detail-actions .project-link { min-height: 60px; }
   body .work-detail > .gallery-heading,
   body .work-detail > .detail-feature,
-  body .work-detail > .embed-snippet { margin-top: 34px; padding-top: 26px; }
+  body .work-detail > .embed-snippet { margin-top: 52px; }
   body .work-detail .scene-choice { flex-basis: min(44vw, 170px); }
+  body .work-detail > :last-child { margin-bottom: max(52px, env(safe-area-inset-bottom)); }
 }
 @media (max-width: 380px) {
-  body .work-detail { padding-inline: 16px; }
+  body .work-detail { --dv-pad: 18px; }
   body .work-detail .detail-facts { gap: 8px; }
-  body .work-detail .detail-facts div { padding: 12px 13px; }
+  body .work-detail .detail-facts div { padding: 15px 14px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  body .work-detail .detail-overview::after { animation: none; transform: none; }
+  body.viewing .work-detail.is-active .detail-copy > *,
+  body.viewing .work-detail.is-active > :not(.detail-overview) { animation: none; }
   body .work-detail .detail-actions .project-link,
   body .work-detail .detail-actions .creator-link,
   body .work-detail .scene-choice,
