@@ -235,6 +235,10 @@ body .work-detail > :not(.detail-overview) {
   margin-left: 26px;
   margin-right: 26px;
 }
+/* Keep the sticky/floated chapter rail on the panel edge, outside the text gutter. */
+body .work-detail > :not(.detail-overview).db-rail {
+  margin: calc(-1 * clamp(24px, 3vw, 38px)) 0 calc(-1 * (100dvh - 36px)) calc(-1 * var(--db-gap, 78px));
+}
 body .work-detail > .gallery-heading,
 body .work-detail > .detail-feature,
 body .work-detail > .embed-snippet {
@@ -487,6 +491,7 @@ body .work-detail :focus-visible { outline: 2px solid #a97820; outline-offset: 3
   body .work-detail .detail-copy h1 { font-size: clamp(28px, 8vw, 36px); }
   body .work-detail .detail-description { font-size: 12px; line-height: 1.9; }
   body .work-detail > :not(.detail-overview) { margin-left: 18px; margin-right: 18px; }
+  body .work-detail > :not(.detail-overview).db-rail { margin: 0 0 -100dvh calc(-1 * var(--db-gap, 68px)); }
   body .work-detail > .gallery-heading,
   body .work-detail > .detail-feature,
   body .work-detail > .embed-snippet { margin-top: 29px; }
@@ -502,6 +507,7 @@ body .work-detail :focus-visible { outline: 2px solid #a97820; outline-offset: 3
   body .work-detail .detail-overview { padding-inline: 15px; }
   body .work-detail .detail-overview::before { left: 15px; }
   body .work-detail > :not(.detail-overview) { margin-left: 15px; margin-right: 15px; }
+  body .work-detail > :not(.detail-overview).db-rail { margin: 0 0 -100dvh calc(-1 * var(--db-gap, 68px)); }
   body .work-detail .detail-facts { gap: 0 8px; }
 }
 @media (prefers-reduced-motion: reduce) {
