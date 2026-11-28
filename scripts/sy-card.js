@@ -1,6 +1,5 @@
 /* 3_sy 双轨卡片空间 —— 首页大格子里的状态切换。
-   第六个作品：作品画面嵌在格子里的 iframe，标题栏上三个按钮直接点名它的三种
-   空间状态（EDGE / LEFT / RIGHT）。左右滑动那套交互已经收起来，改成按钮点选。
+   改成上下两个独立作品框，中间空一行，两条轨道并行。
    协议：宿主发 { type: '3sy:preset', index }，作品切到第 index 个状态；
         作品每次切完回 { type: '3sy:state', index, label, peak, curve, tilt }，
         宿主据此高亮按钮并刷新读数。 */
@@ -8,8 +7,10 @@
   'use strict';
 
   const card = document.getElementById('sy-card');
-  const frame = document.getElementById('sy-frame');
-  if (!card || !frame) return;
+  if (!card) return;
+
+  const frames = [...card.querySelectorAll('iframe.sy-frame')];
+  if (!frames.length) return;
 
   const buttons = [...card.querySelectorAll('.sy-state-btn')];
   const codeEl = card.querySelector('.sy-code');
@@ -21,13 +22,15 @@
 
   // 目标 origin 按 iframe 实际地址算，作品换托管位置时不用改这里。
   const ORIGIN = (() => {
-    try { return new URL(frame.getAttribute('src'), location.href).origin; }
+    try { return new URL(frames[0].getAttribute('src'), location.href).origin; }
     catch (_) { return '*'; }
   })();
 
   const post = message => {
-    try { frame.contentWindow?.postMessage(message, ORIGIN); }
-    catch (_) { /* 作品还没加载好就算了 */ }
+    frames.forEach(frame => {
+      try { frame.contentWindow?.postMessage(message, ORIGIN); }
+      catch (_) { /* 作品还没加载好就算了 */ }
+    });
   };
 
   const applyState = data => {
@@ -58,9 +61,9 @@
     });
   });
 
-  // 只认自己那个 iframe 发来的消息
+  // 只认自己那两个 iframe 发来的消息
   window.addEventListener('message', event => {
-    if (event.source !== frame.contentWindow) return;
+    if (!frames.some(frame => frame.contentWindow === event.source)) return;
     const data = event.data;
     if (!data || data.type !== '3sy:state') return;
     applyState(data);
@@ -70,6 +73,6 @@
   // iframe 是懒加载的，可能在脚本注册监听之前就已经加载完 —— 所以除了 load 事件，
   // 还要补几次兜底询问，直到第一次收到状态为止。
   const askState = () => post({ type: '3sy:state' });
-  frame.addEventListener('load', askState);
+  frames.forEach(frame => frame.addEventListener('load', askState));
   [0, 400, 1200, 2600].forEach(delay => setTimeout(askState, delay));
 })();

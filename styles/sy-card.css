@@ -1,50 +1,69 @@
 /* 3_sy 双轨卡片空间 —— 第六个作品。
-   格子皮跟前面五个作品卡片完全一样（米色卡身 + 黑框 + 硬阴影 + 下方标题条），
-   区别只在一个：它占四个格子 —— 宽高各翻倍，在网格里是一块大画面。
-   状态切换放在标题栏上的三个按钮里，不再左右滑动。 */
+   改成上下两个独立作品框，中间空一行，作品内容贯通，
+   角度不变直接放大。每个轨道一个 iframe，两条轨道像一对轨道一样并行。 */
 
-/* 占四格：跨两列、跨两行 */
+/* 卡片本身不再占两行两列，跟普通卡片一样单格 */
 .sy-card {
-  grid-column: span 2;
-  grid-row: span 2;
-  /* 大格子不需要点开，鼠标也别装作可以点 */
+  grid-column: span 1;
+  grid-row: span 1;
   cursor: default;
-  /* 别学普通卡片那样在卡内滚动，整页滚更顺 */
   max-height: none;
   overflow: visible;
-  /* 让大格子正好填满两行两列的面积 */
   --mount-ratio: 1.56;
 }
 
-/* 作品画面容器：跟别的前奏作品框（.preview-mount）长得一样，
-   但不共用那一套 —— 那一套会给每个画面挂加载层和超时提示，
-   3_sy 是完整嵌进来的作品，不走「等作品自己报到」的流程。 */
+/* 双轨道容器：上下排列，中间留空一行 */
+.sy-tracks {
+  display: flex;
+  flex-direction: column;
+  gap: 24px; /* 中间空一行的距离 */
+  width: 100%;
+}
+
+/* 每个轨道：一个独立作品框 */
+.sy-track {
+  position: relative;
+  width: 100%;
+}
+.sy-track-top { aspect-ratio: var(--mount-ratio, 1.56); }
+.sy-track-bottom { aspect-ratio: var(--mount-ratio, 1.56); }
+
+/* 作品框：跟普通卡片的 .preview-mount 长得一样 */
 .sy-mount {
   position: relative;
   display: block;
   box-sizing: content-box;
-  aspect-ratio: var(--mount-ratio, 1.56);
+  width: 100%;
+  height: 100%;
   overflow: hidden;
   border: 2px solid #000;
   cursor: default;
-  /* 作品自己那层底是黑的（底上的 RIPPLE 水印是浅色的），
-     嵌进来时底色让给宿主，所以这里补一层黑底，水印才看得见。 */
   background: #0a0c10;
+  box-shadow: 4px 4px 0 rgba(0,0,0,.45);
 }
 
-.sy-mount iframe {
+/* 轨道间的空行占位 */
+.sy-gap {
+  height: 24px;
+  width: 100%;
+}
+
+/* iframe：放大填满轨道，角度不变 */
+.sy-frame {
   display: block;
   width: 100%;
   height: 100%;
   border: 0;
+  transform-origin: 0 0;
+  transform: scale(1.15); /* 放大，角度不变 */
 }
 
-/* 画面左下角的小读数：像贴在画上的便签 */
+/* 画面左下角的小读数：贴在整张卡片左下角 */
 .sy-hud {
   position: absolute;
   left: 16px;
-  bottom: 44px;
-  z-index: 2;
+  bottom: 120px; /* 调到双轨下方，不压到画面 */
+  z-index: 3;
   display: flex;
   align-items: center;
   gap: 9px;
@@ -72,7 +91,6 @@
   font-size: 10px;
 }
 
-/* 读数右边的小信号条 */
 .sy-sig {
   align-items: flex-end !important;
   gap: 2px !important;
@@ -85,7 +103,6 @@
   opacity: .3;
   animation: sy-sig 1.5s ease-in-out infinite;
 }
-
 .sy-sig i:nth-child(1) { height: 4px;  animation-delay: 0s; }
 .sy-sig i:nth-child(2) { height: 8px;  animation-delay: .12s; }
 .sy-sig i:nth-child(3) { height: 11px; animation-delay: .24s; }
@@ -103,6 +120,7 @@
 .sy-info {
   gap: 12px;
   flex-wrap: wrap;
+  margin-top: 14px;
 }
 
 .sy-info .card-title {
@@ -152,7 +170,6 @@
   outline-offset: 2px;
 }
 
-/* 当前状态：按下去的金色按钮 */
 .sy-state-btn.is-active {
   background: #f4bd3c;
   color: #1b1405;
@@ -175,27 +192,30 @@
   transform: rotate(1deg);
 }
 
-/* 窄屏：两列网格里它本来就占满整行，高度按比例缩下来 */
+/* 窄屏：手机上单列，轨道压缩高度 */
 @media (max-width: 680px) {
   .sy-card {
     --mount-ratio: 1.35;
   }
-
+  .sy-tracks {
+    gap: 16px;
+  }
+  .sy-track-top, .sy-track-bottom {
+    aspect-ratio: var(--mount-ratio, 1.35);
+  }
+  .sy-hud {
+    left: 10px;
+    bottom: 100px;
+    gap: 6px;
+    padding: 4px 7px 5px;
+    font-size: 8px;
+  }
   .sy-info .card-title {
     font-size: 13px;
   }
-
   .sy-state-btn {
     padding: 5px 7px 6px;
     font-size: 9px;
     letter-spacing: 1px;
-  }
-
-  .sy-hud {
-    left: 10px;
-    bottom: 40px;
-    gap: 6px;
-    padding: 4px 7px 5px;
-    font-size: 8px;
   }
 }
