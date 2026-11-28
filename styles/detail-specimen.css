@@ -1,0 +1,512 @@
+/* ==========================================================================
+   GONGSHUI / SPECIMEN DETAIL SYSTEM
+   A quiet, tactile editorial layer for the portfolio's existing detail panels.
+   The artwork remains the hero; the rail remains the navigation.
+   ========================================================================== */
+
+body .work-detail {
+  --spec-paper: #f5ecd9;
+  --spec-paper-soft: #eee3cc;
+  --spec-ink: #211d15;
+  --spec-muted: #756a56;
+  --spec-line: rgba(33, 29, 21, .17);
+  --spec-accent: #d79a28;
+  --dv-bg: var(--spec-paper);
+  --dv-fg: var(--spec-ink);
+  --dv-dim: #5f584b;
+  --dv-faint: #897d67;
+  --dv-line: var(--spec-line);
+  --dv-card: rgba(255,255,255,.32);
+  --dv-accent: var(--spec-accent);
+  color: var(--spec-ink);
+  background: var(--spec-paper);
+  background-image:
+    linear-gradient(rgba(255,255,255,.18), rgba(255,255,255,.18)),
+    radial-gradient(circle at 1px 1px, rgba(52,43,27,.055) .7px, transparent .8px);
+  background-size: auto, 7px 7px;
+  border: 2px solid #080808;
+  border-radius: 5px;
+  box-shadow: 8px 8px 0 rgba(0,0,0,.58), 0 22px 60px rgba(0,0,0,.3);
+  color-scheme: light;
+  scrollbar-color: rgba(33,29,21,.3) transparent;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", sans-serif;
+}
+
+body .work-detail::-webkit-scrollbar { width: 7px; }
+body .work-detail::-webkit-scrollbar-thumb {
+  border: 2px solid var(--spec-paper);
+  border-radius: 0;
+  background: rgba(33,29,21,.3);
+}
+
+/* The intro is a calm title page, not a promotional poster. */
+body .work-detail .detail-overview {
+  position: relative;
+  display: block;
+  margin: 0;
+  padding: 30px 26px 24px;
+  overflow: hidden;
+  border: 0;
+  border-bottom: 1px solid var(--spec-line);
+  border-radius: 0;
+  background: transparent;
+}
+body .work-detail .detail-overview::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 26px;
+  width: 38px;
+  height: 4px;
+  min-height: 0;
+  margin: 0;
+  border: 0;
+  background: var(--spec-accent);
+  box-shadow: 8px 0 0 rgba(215,154,40,.28), 16px 0 0 rgba(215,154,40,.12);
+  pointer-events: none;
+}
+body .work-detail .detail-overview::after,
+body .work-detail .detail-copy::before,
+body .work-detail .detail-copy::after,
+body .work-detail .detail-description::before {
+  content: none !important;
+  display: none !important;
+}
+body .work-detail .detail-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  min-width: 0;
+}
+body .work-detail .detail-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 14px;
+  width: 100%;
+}
+body .work-detail .detail-eyebrow .detail-index {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 25px;
+  height: 19px;
+  margin: 0;
+  padding: 0 5px;
+  border: 1px solid rgba(33,29,21,.3);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--spec-ink);
+  box-shadow: none;
+  font: 700 9px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: .08em;
+}
+body .work-detail .detail-eyebrow .english-title {
+  margin: 0;
+  color: var(--spec-muted);
+  font: 650 9px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: .14em;
+}
+body .work-detail .detail-eyebrow .english-title::before { content: none; }
+body .work-detail .detail-copy h1 {
+  max-width: 100%;
+  margin: 0 0 13px;
+  color: var(--spec-ink);
+  font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: clamp(30px, 3vw, 38px);
+  font-weight: 780;
+  line-height: 1.16;
+  letter-spacing: -.055em;
+  text-wrap: balance;
+}
+body .work-detail .detail-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 16px;
+  padding: 0;
+  border: 0;
+}
+body .work-detail .detail-tags .work-tag {
+  padding: 5px 8px;
+  border: 1px solid rgba(33,29,21,.2);
+  border-radius: 2px;
+  background: rgba(255,255,255,.28);
+  color: #675b46;
+  box-shadow: none;
+  font: 650 9px/1.1 ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: .035em;
+  transform: none;
+}
+body .work-detail .detail-description {
+  max-width: 39em;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: #5c5549;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", sans-serif;
+  font-size: 13px;
+  font-weight: 450;
+  line-height: 1.95;
+  letter-spacing: .012em;
+  text-wrap: pretty;
+}
+
+/* Actions are compact tools. One clear primary action, quiet secondary links. */
+body .work-detail .detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  margin: 20px 0 0;
+  padding: 13px 0 0;
+  border: 0;
+  border-top: 1px solid var(--spec-line);
+}
+body .work-detail .detail-actions .project-link,
+body .work-detail .detail-actions .creator-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  min-width: 0;
+  min-height: 36px;
+  margin: 0;
+  padding: 0 11px;
+  border: 1px solid rgba(33,29,21,.28);
+  border-radius: 3px;
+  background: transparent;
+  color: var(--spec-ink);
+  box-shadow: 2px 2px 0 rgba(33,29,21,.14);
+  font: 750 11px/1.2 -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", sans-serif;
+  letter-spacing: 0;
+  text-decoration: none;
+  transform: none;
+  transition: background .18s ease, color .18s ease, border-color .18s ease, transform .18s ease, box-shadow .18s ease;
+}
+body .work-detail .detail-actions .project-link {
+  min-height: 38px;
+  border-color: #17140f;
+  background: #211d15;
+  color: var(--spec-paper);
+  box-shadow: 3px 3px 0 #c08a25;
+}
+body .work-detail .detail-actions .project-link:hover {
+  background: #332b1d;
+  color: #fff9ec;
+  transform: translate(-1px,-1px);
+  box-shadow: 4px 4px 0 #c08a25;
+}
+body .work-detail .detail-actions .creator-link:hover {
+  border-color: var(--spec-ink);
+  background: rgba(255,255,255,.45);
+  color: var(--spec-ink);
+  transform: translateY(-1px);
+  box-shadow: 2px 3px 0 rgba(33,29,21,.18);
+}
+body .work-detail .detail-actions .lab-link {
+  border-color: rgba(160,111,27,.48);
+  background: rgba(215,154,40,.1);
+  color: #805915;
+}
+body .work-detail .detail-actions .lab-link:hover { background: rgba(215,154,40,.2); color: #5e3f0c; }
+body .work-detail .detail-actions svg { flex: none; width: 14px; height: 14px; }
+body .work-detail .detail-actions .link-arrow {
+  margin: 0 0 0 2px;
+  color: inherit;
+  font-size: 14px;
+  opacity: .72;
+  transition: transform .18s ease, opacity .18s ease;
+}
+body .work-detail .detail-actions a:hover .link-arrow,
+body .work-detail .detail-actions button:hover .link-arrow {
+  opacity: 1;
+  transform: translate(2px,-2px);
+}
+body .work-detail .detail-actions .project-link:active,
+body .work-detail .detail-actions .creator-link:active {
+  transform: translate(1px,1px);
+  box-shadow: none;
+}
+
+/* Chapters: fine rules, compact labels, generous reading rhythm. */
+body .work-detail > :not(.detail-overview) {
+  margin-left: 26px;
+  margin-right: 26px;
+}
+body .work-detail > .gallery-heading,
+body .work-detail > .detail-feature,
+body .work-detail > .embed-snippet {
+  position: relative;
+  margin-top: 34px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+body .work-detail > :last-child { margin-bottom: 42px; }
+body .work-detail .gallery-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+  padding: 0 0 9px;
+  border-bottom: 1px solid var(--spec-line);
+}
+body .work-detail > .detail-feature > .gallery-heading { margin: 0 0 12px; padding: 0 0 9px; }
+body .work-detail .gallery-heading h2,
+body .work-detail .embed-snippet > h2 {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--spec-ink);
+  font-family: "Noto Sans SC", "PingFang SC", sans-serif;
+  font-size: 19px;
+  font-weight: 760;
+  line-height: 1.35;
+  letter-spacing: -.035em;
+}
+body .work-detail .embed-snippet > h2 { margin-bottom: 12px; }
+body .work-detail .gallery-heading h2::before,
+body .work-detail > .detail-feature .gallery-heading h2::before,
+body .work-detail > .embed-snippet > h2::before {
+  counter-increment: dv;
+  content: "0" counter(dv) " /";
+  display: inline-block;
+  width: auto;
+  height: auto;
+  margin: 0 8px 0 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: #a07832;
+  font: 700 9px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: .06em;
+  vertical-align: 2px;
+}
+body .work-detail .gallery-heading > span {
+  flex: none;
+  padding: 0;
+  color: #8a7e68;
+  font: 600 8px/1.2 ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: .1em;
+}
+body .work-detail .detail-feature > p:not(.detail-feature-meta),
+body .work-detail .embed-note {
+  margin: 0 0 11px;
+  color: #625a4c;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", sans-serif;
+  font-size: 12px;
+  line-height: 1.9;
+  text-wrap: pretty;
+}
+body .work-detail .embed-note { margin: 11px 0 0; color: #827762; font-size: 11px; line-height: 1.8; }
+body .work-detail .detail-feature-meta {
+  margin: 14px 0 0;
+  padding: 0;
+  border: 0;
+  color: #897d68;
+  font: 600 9px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: .06em;
+}
+
+/* Facts become a neat catalogue index, not a stack of floating cards. */
+body .work-detail .detail-facts {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 0 14px;
+  margin: 17px 0 0;
+  padding: 0;
+  border: 0;
+  border-top: 1px solid var(--spec-line);
+}
+body .work-detail .detail-facts div {
+  min-width: 0;
+  padding: 12px 0 13px;
+  border: 0;
+  border-bottom: 1px solid var(--spec-line);
+  border-radius: 0;
+  background: transparent;
+}
+body .work-detail .detail-facts span {
+  display: block;
+  margin: 0 0 6px;
+  color: #9a742f;
+  font: 700 8px/1.3 ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: .1em;
+}
+body .work-detail .detail-facts strong {
+  display: block;
+  color: #302a20;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", sans-serif;
+  font-size: 11px;
+  font-weight: 680;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+/* Horizontal scene chooser stays tactile and scrollable. */
+body .work-detail .scene-picker {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 8px;
+  padding: 3px 1px 12px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(33,29,21,.25) transparent;
+}
+body .work-detail .scene-choice {
+  flex: 0 0 clamp(112px, 40%, 148px);
+  padding: 5px;
+  overflow: hidden;
+  border: 1px solid rgba(33,29,21,.2);
+  border-radius: 3px;
+  background: rgba(255,255,255,.32);
+  box-shadow: 2px 2px 0 rgba(33,29,21,.1);
+  color: var(--spec-ink);
+  scroll-snap-align: start;
+  transform: none;
+  transition: transform .18s ease, border-color .18s ease, background .18s ease;
+}
+body .work-detail .scene-choice:hover {
+  border-color: rgba(33,29,21,.6);
+  background: rgba(255,255,255,.58);
+  box-shadow: 2px 3px 0 rgba(33,29,21,.14);
+  transform: translateY(-2px);
+}
+body .work-detail .scene-choice.is-active {
+  border-color: #a97820;
+  background: rgba(215,154,40,.15);
+  box-shadow: 0 0 0 1px #a97820, 2px 3px 0 rgba(33,29,21,.14);
+}
+body .work-detail .scene-thumb { border-radius: 1px; }
+body .work-detail .scene-choice strong {
+  display: block;
+  padding: 8px 4px 3px;
+  color: #302a20;
+  font: 700 10px/1.35 -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", sans-serif;
+  letter-spacing: 0;
+}
+body .work-detail .orbit-scene-note { display: block; padding: 0 4px 5px; color: #827762; font: 500 9px/1.4 sans-serif; }
+
+/* Embed code: paper label, dark sample well. */
+body .work-detail .embed-snippet { padding: 0; border: 0; background: transparent; box-shadow: none; }
+body .work-detail .code-block {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  max-width: 100%;
+  overflow: hidden;
+  border: 1px solid #211d15;
+  border-radius: 3px;
+  background: #211d15;
+  box-shadow: 3px 3px 0 rgba(33,29,21,.16);
+}
+body .work-detail .code-block pre,
+body .work-detail .embed-snippet pre {
+  margin: 0;
+  padding: 14px 14px 8px;
+  max-width: 100%;
+  overflow-x: auto;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #f5ecd9;
+  box-shadow: none;
+  font: 10px/1.75 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+body .work-detail .code-block code,
+body .work-detail .embed-snippet pre code { overflow-wrap: anywhere; word-break: break-word; }
+body .work-detail .code-copy {
+  position: static;
+  align-self: flex-end;
+  margin: 0 10px 10px;
+  padding: 7px 11px;
+  border: 1px solid rgba(245,236,217,.4);
+  border-radius: 2px;
+  background: #d79a28;
+  color: #211d15;
+  box-shadow: none;
+  font: 750 10px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+  cursor: pointer;
+  transition: transform .18s ease, filter .18s ease;
+}
+body .work-detail .code-copy:hover { filter: brightness(1.08); }
+body .work-detail .code-copy:active { transform: translateY(1px); }
+body .work-detail .globe-theme-toggle {
+  margin: 5px 0 10px;
+  padding: 8px 12px;
+  border: 1px solid rgba(33,29,21,.25);
+  border-radius: 2px;
+  background: rgba(255,255,255,.35);
+  color: var(--spec-ink);
+  box-shadow: 2px 2px 0 rgba(33,29,21,.12);
+  font: 700 10px/1.2 sans-serif;
+  cursor: pointer;
+}
+body .work-detail .globe-theme-toggle:hover { border-color: #a97820; color: #805915; }
+body .work-detail :focus-visible { outline: 2px solid #a97820; outline-offset: 3px; }
+
+/* Desktop proportions: align the paper specimen with the artwork stage. */
+@media (min-width: 681px) {
+  body .work-detail {
+    top: 14px;
+    right: 14px;
+    bottom: 14px;
+    width: clamp(420px, 36vw, 500px);
+    min-width: 0;
+    max-width: none;
+  }
+  body .work-detail .detail-overview { padding: 30px 24px 23px; }
+  body .work-detail .detail-overview::before { left: 24px; }
+  body .work-detail > :not(.detail-overview) { margin-left: 24px; margin-right: 24px; }
+}
+@media (min-width: 1100px) {
+  body .work-detail { width: clamp(440px, 35vw, 510px); }
+}
+@media (min-width: 681px) and (max-width: 1099px) {
+  body .work-detail { width: clamp(360px, 40vw, 430px); }
+  body .work-detail .detail-copy h1 { font-size: clamp(28px, 3.5vw, 34px); }
+}
+
+/* Mobile: the page becomes one continuous reading column; keep the rail usable. */
+@media (max-width: 680px) {
+  body .work-detail {
+    --spec-pad: 18px;
+    border-width: 2px;
+    border-radius: 4px;
+    box-shadow: 5px 5px 0 rgba(0,0,0,.48);
+  }
+  body .work-detail .detail-overview { padding: 25px 18px 20px; }
+  body .work-detail .detail-overview::before { left: 18px; }
+  body .work-detail .detail-copy h1 { font-size: clamp(28px, 8vw, 36px); }
+  body .work-detail .detail-description { font-size: 12px; line-height: 1.9; }
+  body .work-detail > :not(.detail-overview) { margin-left: 18px; margin-right: 18px; }
+  body .work-detail > .gallery-heading,
+  body .work-detail > .detail-feature,
+  body .work-detail > .embed-snippet { margin-top: 29px; }
+  body .work-detail .detail-actions { gap: 7px; margin-top: 17px; }
+  body .work-detail .detail-actions .project-link,
+  body .work-detail .detail-actions .creator-link { min-height: 35px; padding-inline: 9px; font-size: 10px; }
+  body .work-detail .detail-facts { gap: 0 10px; }
+  body .work-detail .detail-facts strong { font-size: 10px; }
+  body .work-detail > :last-child { margin-bottom: max(38px, env(safe-area-inset-bottom)); }
+  body .work-detail .scene-choice { flex-basis: min(42vw, 145px); }
+}
+@media (max-width: 380px) {
+  body .work-detail .detail-overview { padding-inline: 15px; }
+  body .work-detail .detail-overview::before { left: 15px; }
+  body .work-detail > :not(.detail-overview) { margin-left: 15px; margin-right: 15px; }
+  body .work-detail .detail-facts { gap: 0 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body .work-detail .detail-actions .project-link,
+  body .work-detail .detail-actions .creator-link,
+  body .work-detail .scene-choice,
+  body .work-detail .code-copy { transition-duration: 1ms !important; }
+}
