@@ -9,6 +9,26 @@
   const card = document.getElementById('sy-card');
   if (!card) return;
 
+  const grid = card.parentElement;
+  const measureGridRow = () => {
+    if (!grid) return;
+    const referenceCard = grid.querySelector('.preview-card:not(.sy-card):not(.hidden)');
+    if (!referenceCard) return;
+    const height = referenceCard.getBoundingClientRect().height;
+    if (height > 0) grid.style.setProperty('--sy-grid-row-height', `${Math.ceil(height)}px`);
+  };
+
+  // Match each implicit grid row to a real neighboring work-card height.
+  // ResizeObserver keeps the three-cell span correct when the gallery changes columns.
+  measureGridRow();
+  const referenceCard = grid?.querySelector('.preview-card:not(.sy-card):not(.hidden)');
+  if (referenceCard && 'ResizeObserver' in window) {
+    const rowObserver = new ResizeObserver(measureGridRow);
+    rowObserver.observe(referenceCard);
+  } else {
+    window.addEventListener('resize', measureGridRow, { passive: true });
+  }
+
   const frames = [...card.querySelectorAll('iframe.sy-frame')];
   if (!frames.length) return;
 
