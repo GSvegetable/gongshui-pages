@@ -2,6 +2,12 @@
    一个作品占据纵向三行：上端 / 留白 / 下端。
    用单一连续视口承载整件作品，轨道不会被拆成两张重复画面。 */
 
+.grid {
+  /* Every implicit row matches the measured height of a normal work card.
+     This gives the tall 3_sy card three real, predictable grid cells. */
+  grid-auto-rows: var(--sy-grid-row-height, auto);
+}
+
 .sy-card {
   grid-column: span 1;
   grid-row: span 3;
@@ -31,8 +37,7 @@
   box-shadow: 4px 4px 0 rgba(0,0,0,.45);
 }
 
-/* 上下两段各占一格，中间明确保留一整格高度的空白。
-   三行等高：上段 / 空白段 / 下段，作品整体因此真正跨过三格。 */
+/* The two artwork windows each occupy one grid cell; the middle grid row is empty. */
 .sy-frame-wrap {
   position: relative;
   display: block;
@@ -41,6 +46,12 @@
   width: 100%;
   height: 100%;
   overflow: hidden;
+  background: #0a0c10;
+}
+
+.sy-gap {
+  min-width: 0;
+  min-height: 0;
   background: #0a0c10;
 }
 
