@@ -1,8 +1,7 @@
 /* 3_sy 双轨卡片空间 —— 第六个作品。
-   改成两个跟普通作品一样大的小框，上下排列，中间被一条轨道条遮挡。
-   轨道顶端与上面框顶端齐平，轨道底端与下面框底端齐平。
-   上面框的底部和下面框的顶部被轨道条遮住，看不见。
-   作品内容贯通，角度不变，直接放大。 */
+   只有一条轨道，但用两个跟普通作品一样大的小框。
+   两个小框上下排列，中间空一个格子的距离（不是紧贴，不是遮挡）。
+   作品内容贯通，角度不变直接放大。 */
 
 /* 卡片本身跟普通作品一样单格 */
 .sy-card {
@@ -13,50 +12,31 @@
   overflow: visible;
 }
 
-/* 轨道容器：上下两个小框都在里面，中间被 sy-bar 遮挡一段 */
+/* 轨道容器：上下两个小框，中间空一个格子距离 */
 .sy-rail {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 24px; /* 中间空一个格子的距离 */
+  width: 100%;
+  padding: 0;
+  border: none;
+  box-shadow: none;
+  background: transparent;
+}
+
+/* 每个作品框：跟普通作品卡片的 .preview-mount 一样大 */
+.sy-frame-wrap {
   position: relative;
   display: block;
   width: 100%;
-  height: clamp(300px, 40vw, 460px); /* 整个轨道的高度 */
+  aspect-ratio: var(--mount-ratio, 1.56);
   overflow: hidden;
   border: 2px solid #000;
   border-radius: 3px;
   background: #0a0c10;
   box-shadow: 4px 4px 0 rgba(0,0,0,.45);
   cursor: default;
-}
-
-/* 中间遮挡条：上面框的底部和下面框的顶部被它遮住 */
-.sy-bar {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 48%;
-  height: 4%; /* 遮挡带，两个框中间的空隙 */
-  background: #0a0c10;
-  z-index: 3;
-  border-left: 2px solid #000;
-  border-right: 2px solid #000;
-}
-
-/* 每个作品框：跟普通作品卡片的 .preview-mount 一样大 */
-.sy-frame-wrap {
-  position: absolute;
-  left: 2px;      /* 和外边框对齐 */
-  right: 2px;
-  width: auto;
-  height: 46%;    /* 每个框占轨道高度的 46% */
-  overflow: hidden;
-  background: #0a0c10;
-}
-
-.sy-frame-top {
-  top: 0;         /* 顶端与轨道顶端齐平，底部被 bar 遮住 */
-}
-
-.sy-frame-bottom {
-  bottom: 0;      /* 底端与轨道底端齐平，顶部被 bar 遮住 */
 }
 
 /* iframe：放大填满框，角度不变 */
@@ -74,7 +54,7 @@
   position: absolute;
   left: 16px;
   bottom: 120px;
-  z-index: 4;
+  z-index: 3;
   display: flex;
   align-items: center;
   gap: 9px;
@@ -203,17 +183,10 @@
   transform: rotate(1deg);
 }
 
-/* 窄屏：手机上轨道压缩高度 */
+/* 窄屏：手机上轨道压缩高度，间距缩小 */
 @media (max-width: 680px) {
   .sy-rail {
-    height: clamp(220px, 60vw, 320px);
-  }
-  .sy-frame-wrap {
-    height: 44%;
-  }
-  .sy-bar {
-    top: 48%;
-    height: 4%;
+    gap: 16px;
   }
   .sy-hud {
     left: 10px;
