@@ -1,114 +1,63 @@
 /* 3_sy 双轨卡片空间 —— 第六个作品。
-   只有一条轨道，但用两个跟普通作品一样大的小框。
-   两个小框上下排列，中间空一个格子的距离（不是紧贴，不是遮挡）。
-   作品内容贯通，角度不变直接放大。 */
+   一个作品占据纵向三行：上端 / 留白 / 下端。
+   用单一连续视口承载整件作品，轨道不会被拆成两张重复画面。 */
 
-/* 卡片本身跟普通作品一样单格 */
 .sy-card {
   grid-column: span 1;
-  grid-row: span 1;
-  cursor: default;
+  grid-row: span 3;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
   max-height: none;
   overflow: visible;
+  cursor: default;
 }
 
-/* 轨道容器：上下两个小框，中间空一个格子距离 */
+/* 这个容器覆盖网格分配给三行的完整高度。 */
 .sy-rail {
   position: relative;
   display: flex;
+  flex: 1 1 auto;
   flex-direction: column;
-  gap: 24px; /* 中间空一个格子的距离 */
+  min-width: 0;
+  min-height: 0;
   width: 100%;
-  padding: 0;
-  border: none;
-  box-shadow: none;
-  background: transparent;
-}
-
-/* 每个作品框：跟普通作品卡片的 .preview-mount 一样大 */
-.sy-frame-wrap {
-  position: relative;
-  display: block;
-  width: 100%;
-  aspect-ratio: var(--mount-ratio, 1.56);
   overflow: hidden;
-  border: 2px solid #000;
+  border: 2px solid #080808;
   border-radius: 3px;
   background: #0a0c10;
   box-shadow: 4px 4px 0 rgba(0,0,0,.45);
-  cursor: default;
 }
 
-/* iframe：放大填满框，角度不变 */
+/* 一个真正连续的作品视口：由项目自身根据更高的 iframe 视口重新排布双轨。 */
+.sy-frame-wrap {
+  position: relative;
+  display: block;
+  flex: 1 1 auto;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: #0a0c10;
+}
+
 .sy-frame {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
   height: 100%;
   border: 0;
-  transform-origin: 0 0;
-  transform: scale(1.2); /* 放大，角度不变 */
+  transform: none;
+  background: transparent;
 }
 
-/* 画面左下角的小读数：贴在整张卡片左下角 */
-.sy-hud {
-  position: absolute;
-  left: 16px;
-  bottom: 120px;
-  z-index: 3;
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  padding: 5px 9px 6px;
-  border: 2px solid #211d15;
-  border-radius: 3px;
-  background: #f5ecd9;
-  color: #5b4a2c;
-  box-shadow: 2px 3px 0 rgba(0, 0, 0, .45);
-  font: 700 9px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  letter-spacing: .9px;
-  transform: rotate(-.7deg);
-}
-
-.sy-hud span {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 3px;
-  white-space: nowrap;
-}
-
-.sy-hud b {
-  color: #1a1712;
-  font-weight: 900;
-  font-size: 10px;
-}
-
-.sy-sig {
-  align-items: flex-end !important;
-  gap: 2px !important;
-  height: 11px;
-}
-
-.sy-sig i {
-  width: 2px;
-  background: #b8922f;
-  opacity: .3;
-  animation: sy-sig 1.5s ease-in-out infinite;
-}
-.sy-sig i:nth-child(1) { height: 4px;  animation-delay: 0s; }
-.sy-sig i:nth-child(2) { height: 8px;  animation-delay: .12s; }
-.sy-sig i:nth-child(3) { height: 11px; animation-delay: .24s; }
-.sy-sig i:nth-child(4) { height: 6px;  animation-delay: .36s; }
-.sy-sig i:nth-child(5) { height: 9px;  animation-delay: .48s; }
-.sy-sig i:nth-child(6) { height: 5px;  animation-delay: .6s; }
-.sy-sig i:nth-child(7) { height: 8px;  animation-delay: .72s; }
-
-@keyframes sy-sig {
-  0%, 100% { opacity: .28; }
-  50% { opacity: .95; }
-}
-
-/* 标题条 */
+/* 标题和状态控制留在整件作品的下沿，不占据轨道视口。 */
 .sy-info {
+  flex: 0 0 auto;
   gap: 12px;
   flex-wrap: wrap;
   margin-top: 14px;
@@ -183,24 +132,28 @@
   transform: rotate(1deg);
 }
 
-/* 窄屏：手机上轨道压缩高度，间距缩小 */
+/* 手机端仍然纵向占三行；压缩标题控制的密度，但不截断轨道视口。 */
 @media (max-width: 680px) {
-  .sy-rail {
-    gap: 16px;
+  .sy-info {
+    gap: 9px;
+    margin-top: 11px;
   }
-  .sy-hud {
-    left: 10px;
-    bottom: 90px;
-    gap: 6px;
-    padding: 4px 7px 5px;
-    font-size: 8px;
-  }
+
   .sy-info .card-title {
     font-size: 13px;
   }
+
   .sy-state-btn {
     padding: 5px 7px 6px;
     font-size: 9px;
     letter-spacing: 1px;
+  }
+}
+
+/* 超窄屏允许状态按钮换行，避免挤压作品视口。 */
+@media (max-width: 390px) {
+  .sy-buttons {
+    width: 100%;
+    margin-left: 0;
   }
 }
