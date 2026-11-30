@@ -692,7 +692,7 @@ body .work-detail > * {
 #liquid-toggle-work-panel .liquid-version-name{font-size:12px;font-weight:650;line-height:1.25}
 #liquid-toggle-work-panel .liquid-version-meta{color:#788394;font:500 8px/1.2 ui-monospace,monospace;letter-spacing:.1em}
 #liquid-toggle-work-panel .liquid-mode-switch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
-#liquid-toggle-work-panel .liquid-mode-switch button{min-width:0;display:flex;align-items:center;justify-content:center;padding:11px 6px;border:1px solid rgba(150,160,178,.22);border-radius:9px;background:rgba(255,255,255,.025);color:#9ba4b3;font:600 11px/1.2 inherit;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+#liquid-toggle-work-panel .liquid-mode-switch button{min-width:0;display:flex;align-items:center;justify-content:center;padding:11px 6px;border:1px solid rgba(150,160,178,.22);border-radius:9px;background:rgba(255,255,255,.025);color:#9ba4b3;font-family:inherit;font-size:11px;font-weight:600;line-height:1.2;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
 #liquid-toggle-work-panel .liquid-mode-switch button.is-active{border-color:rgba(218,226,239,.7);background:rgba(205,216,232,.11);color:#eef1f6}
 #liquid-toggle-work-panel .liquid-version-switch button:focus-visible,#liquid-toggle-work-panel .liquid-mode-switch button:focus-visible{outline:2px solid rgba(220,230,245,.8);outline-offset:3px}
 #liquid-toggle-work-panel [hidden]{display:none!important}
