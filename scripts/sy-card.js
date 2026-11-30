@@ -1,5 +1,5 @@
-/* 3_sy 双轨卡片空间 —— 首页三格纵向展示的状态切换。
-   上下两个预览视口同步状态，中间留出完整一格高度的空白。
+/* 3_sy 双轨卡片空间 —— 首页连续三格纵向展示的状态切换。
+   单一预览视口贯穿上下两个卡片框与中间留白，轨道不再被拆成两份。
    协议：宿主发 { type: '3sy:preset', index }，作品切到第 index 个状态；
         作品每次切完回 { type: '3sy:state', index, label, peak, curve, tilt }，
         宿主据此高亮按钮并刷新读数。 */
@@ -81,7 +81,7 @@
     });
   });
 
-  // 只认自己那两个 iframe 发来的消息
+  // 只认这件作品的连续预览 iframe 发来的消息
   window.addEventListener('message', event => {
     if (!frames.some(frame => frame.contentWindow === event.source)) return;
     const data = event.data;
