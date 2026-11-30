@@ -16,7 +16,7 @@
   <link rel="stylesheet" href="./styles/portfolio-works.css?v=2.0.5" />
   <link rel="stylesheet" href="./styles/responsive.css?v=1.0.4" />
   <link rel="stylesheet" href="./styles/daybreak-rail.css?v=2.5.0" />
-  <link rel="stylesheet" href="./styles/sy-card.css?v=1.4.0" />
+  <link rel="stylesheet" href="./styles/sy-card.css?v=1.5.0" />
   <link rel="stylesheet" href="./styles/detail-horizon.css?v=4.0.0" />
 <script src="./scripts/privacy-cleanup.js?v=1.0.0"></script>
 </head>
@@ -101,10 +101,12 @@
            它没有 data-id，所以不进作品列表：点它不会展开、也没有详情面板。
            源码归属 GSvegetable/gongshui-open-source/projects/3-sy；这里用嵌入模式 ?embed=1。 -->
       <article class="preview-card sy-card" id="sy-card" aria-label="3_sy 双轨卡片空间">
-        <div class="sy-rail">
-          <iframe class="sy-frame" title="3_sy 双轨卡片连续预览" src="https://gsvegetable.github.io/gongshui-open-source/3-sy/?embed=1" loading="lazy" referrerpolicy="no-referrer" tabindex="-1"></iframe>
-          <div class="sy-frame-outline sy-frame-outline--top" aria-hidden="true"></div>
-          <div class="sy-frame-outline sy-frame-outline--bottom" aria-hidden="true"></div>
+        <div class="sy-scroll" aria-label="双轨场景，可左右滑动查看完整轨道">
+          <div class="sy-scene">
+            <iframe class="sy-frame" title="3_sy 双轨卡片连续预览" src="https://gsvegetable.github.io/gongshui-open-source/3-sy/?embed=1" loading="lazy" referrerpolicy="no-referrer" tabindex="-1"></iframe>
+            <div class="sy-frame-outline sy-frame-outline--top" aria-hidden="true"></div>
+            <div class="sy-frame-outline sy-frame-outline--bottom" aria-hidden="true"></div>
+          </div>
         </div>
 
         <div class="card-info sy-info">
@@ -344,11 +346,11 @@
     </button>
   </div>
   <!-- v2.13.3: reliable globe theme control and touch-feedback cleanup -->
-  <div class="site-version" aria-label="网站版本">v2.24.1</div>
+  <div class="site-version" aria-label="网站版本">v2.24.2</div>
 
   <script src="./scripts/main.js?v=2.13.10"></script>
   <script src="./scripts/daybreak-rail.js?v=2.4.1"></script>
-  <script src="./scripts/sy-card.js?v=1.3.0"></script>
+  <script src="./scripts/sy-card.js?v=1.4.0"></script>
   <script src="./scripts/portfolio-actions.js?v=1.1.0"></script>
   <script src="./scripts/nav-history.js?v=1.0.0"></script>
   <script src="./scripts/compare.js?v=1.3.2"></script>
