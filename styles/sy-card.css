@@ -166,3 +166,13 @@
 @media (prefers-reduced-motion: reduce) {
   .sy-frame-outline { transition: none; }
 }
+
+
+/* Overflow guard is exposed for diagnostics; the layout fit is applied inside the iframe. */
+.sy-card[data-track-overflow] .sy-frame-outline {
+  border-color: #d69a35;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sy-frame-outline { transition: none; }
+}
