@@ -1,3 +1,18 @@
+## v2.24.0（2026-11-30）
+
+### Added
+- 新增第六个常规目录作品「水银液态开关 / Liquid Mercury Toggle」，以独立 iframe 接入首页，支持搜索、收藏、详情页与完整体验入口。
+- 在作品详情中补充 WebGL2 metaball 渲染、固定步长物理、Canvas 2D 降级与独立嵌入方式说明。
+
+### Changed
+- 将水银开关作为独立源码项目发布在 gongshui-open-source，网站只保留卡片、详情内容和宿主加载状态适配。
+- 网站版本升至 v2.24.0；作品预览宿主适配脚本缓存升至 2.5.0。
+
+### Validation
+- 核对首页作品卡片、详情面板、收藏与搜索所需的 data-id / data-detail 结构。
+- 加入 iframe ready 握手，避免作品仍在初始化时被误判为加载完成。
+- GitHub Pages 部署与线上设备验收以合并后的 Actions 结果为准。
+
 ## v2.23.1（2026-11-29）
 
 ### Fixed
