@@ -17,7 +17,7 @@
   <link rel="stylesheet" href="./styles/responsive.css?v=1.0.4" />
   <link rel="stylesheet" href="./styles/daybreak-rail.css?v=2.5.0" />
   <link rel="stylesheet" href="./styles/sy-card.css?v=1.7.0" />
-  <link rel="stylesheet" href="./styles/detail-horizon.css?v=4.0.4" />
+  <link rel="stylesheet" href="./styles/detail-horizon.css?v=4.0.5" />
 <script src="./scripts/privacy-cleanup.js?v=1.0.0"></script>
 </head>
 <body>
@@ -174,6 +174,15 @@
         </div>
         <p class="liquid-version-note" id="liquid-version-note" aria-live="polite">当前使用粒子流体引擎：粒子密度约束、压力修正、黏性与表面张力近似共同驱动液体形变。</p>
       </div>
+      <div class="liquid-detail-section liquid-mode-section" id="liquid-mode-controls" hidden>
+        <div class="liquid-section-top"><span>ORIGINAL MODE</span><span class="liquid-section-index">LEGACY / 1.7.3</span></div>
+        <div class="liquid-mode-switch" role="group" aria-label="切换原始版本的三种物理模式">
+          <button type="button" data-liquid-mode="return" class="is-active" aria-pressed="true"><span>01</span><b>回流</b></button>
+          <button type="button" data-liquid-mode="pulse" aria-pressed="false"><span>02</span><b>脉冲</b></button>
+          <button type="button" data-liquid-mode="gyro" aria-pressed="false"><span>03</span><b>陀螺仪</b></button>
+        </div>
+        <p class="liquid-version-note" id="liquid-mode-note" aria-live="polite">自动回流：飞溅液滴短暂停留后回到开关主体。</p>
+      </div>
       <div class="liquid-detail-section liquid-method-note">
         <div class="liquid-section-top"><span>SIMULATION NOTES</span><span class="liquid-section-index">REAL-TIME / 120 HZ</span></div>
         <p>新版本使用 Position Based Fluids 粒子约束求解，GPU Metaball 着色器负责连续液面与金属反射。它是实时物理近似，不宣称达到实验室级水银流体精度；重点是让运动、惯性、碰撞与液面形变由粒子状态共同决定，而不是播放预设动画。</p>
@@ -204,7 +213,7 @@
     </button>
   </div>
   <!-- v2.13.3: reliable globe theme control and touch-feedback cleanup -->
-  <div class="site-version" aria-label="网站版本">v2.24.5</div>
+  <div class="site-version" aria-label="网站版本">v2.24.6</div>
 
   <script src="./scripts/main.js?v=2.13.10"></script>
   <script src="./scripts/daybreak-rail.js?v=2.4.1"></script>
@@ -223,6 +232,6 @@
   <script src="./scripts/home-page.js?v=1.0.7"></script>
 
 
-  <script src="./scripts/portfolio-preview.js?v=2.5.3"></script>
+  <script src="./scripts/portfolio-preview.js?v=2.5.4"></script>
 </body>
 </html>
