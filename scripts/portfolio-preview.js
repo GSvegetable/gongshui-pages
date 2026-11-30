@@ -9,6 +9,8 @@
   };
   const instances = Object.create(null);
   let pendingGlobeWork = '';
+  // The liquid engine selection is shared by the detail controls and embed loader.
+  let pendingLiquidVersion = 'sph';
   let pendingGlobeNight = false;
   let hasPendingGlobeNight = false;
   let globeNightRevision = 0;
@@ -230,7 +232,10 @@
         setMountState(mount, 'error', '作品内部页面加载失败');
         return;
       }
-      if (kind === 'liquid' && typeof detail.api.setVersion === 'function') detail.api.setVersion(pendingLiquidVersion);
+      if (kind === 'liquid' && typeof detail.api.setVersion === 'function') {
+        detail.api.setVersion(pendingLiquidVersion);
+        if (pendingLiquidVersion === 'legacy') detail.api.setMode(pendingLiquidMode);
+      }
       if (kind === 'navigation' || kind === 'eight') {
         requestAnimationFrame(() => requestAnimationFrame(() => setMountState(mount, 'ready')));
       } else {
@@ -306,6 +311,12 @@
   applyNavigationSettings();
 
 
+  let pendingLiquidMode = 'return';
+  const liquidModeControls = document.getElementById('liquid-mode-controls');
+  const syncLiquidModeVisibility = version => {
+    if (liquidModeControls) liquidModeControls.hidden = version !== 'legacy';
+  };
+
   const liquidVersionNotes = {
     legacy: '原始版本 1.7.3：保留弹簧动力学、Metaball 融合场、拖尾与预设液滴回流行为。',
     sph: '粒子流体 2.0.0：由粒子密度约束、压力修正、黏性与表面张力近似共同驱动液体形变。'
@@ -315,7 +326,11 @@
       const version = button.dataset.liquidVersion === 'legacy' ? 'legacy' : 'sph';
       pendingLiquidVersion = version;
       const api = instances.liquid;
-      if (api && typeof api.setVersion === 'function') api.setVersion(version);
+      if (api && typeof api.setVersion === 'function') {
+        api.setVersion(version);
+        if (version === 'legacy') api.setMode(pendingLiquidMode);
+      }
+      syncLiquidModeVisibility(version);
       document.querySelectorAll('[data-liquid-version]').forEach(item => {
         const active = item.dataset.liquidVersion === version;
         item.classList.toggle('is-active', active);
@@ -332,38 +347,22 @@
     gyro: '陀螺仪：倾斜设备只改变胶囊外独立液滴的运动，开关主体不受影响。'
   };
   document.querySelectorAll('[data-liquid-mode]').forEach(button => {
-    button.addEventListener('click', async () => {
+    button.addEventListener('click', () => {
       const mode = button.dataset.liquidMode;
+      if (!['return', 'pulse', 'gyro'].includes(mode)) return;
+      pendingLiquidMode = mode;
       const api = instances.liquid;
+      if (api && typeof api.setMode === 'function') api.setMode(mode);
+      document.querySelectorAll('[data-liquid-mode]').forEach(item => {
+        const active = item.dataset.liquidMode === mode;
+        item.classList.toggle('is-active', active);
+        item.setAttribute('aria-pressed', String(active));
+      });
       const note = document.getElementById('liquid-mode-note');
-      if (!api || !api.iframe || !api.iframe.contentWindow) {
-        if (note) note.textContent = '水银开关仍在载入，请稍后再试。';
-        return;
-      }
-      try {
-        if (mode === 'gyro') {
-          const bridge = api.iframe.contentWindow.gongshuiLiquidToggle;
-          const ok = bridge && await bridge.enableGyro();
-          if (!ok) {
-            if (note) note.textContent = '无法读取设备姿态：请使用支持陀螺仪的设备，并允许传感器权限。';
-            return;
-          }
-        } else {
-          const bridge = api.iframe.contentWindow.gongshuiLiquidToggle;
-          if (bridge && typeof bridge.setMode === 'function') bridge.setMode(mode);
-          else api.setMode(mode);
-        }
-        document.querySelectorAll('[data-liquid-mode]').forEach(item => {
-          const active = item === button;
-          item.classList.toggle('is-active', active);
-          item.setAttribute('aria-pressed', String(active));
-        });
-        if (note) note.textContent = liquidModeNotes[mode];
-      } catch (_) {
-        if (note) note.textContent = '模式切换失败，请重新载入作品后再试。';
-      }
+      if (note) note.textContent = liquidModeNotes[mode] + (mode === 'gyro' ? ' 如未响应，请检查浏览器的设备动作权限。' : '');
     });
   });
+  syncLiquidModeVisibility(pendingLiquidVersion);
 
   // Preserve the website's existing main.js integration point; it now delegates
   // to the independent component API rather than reaching into the artwork iframe.
