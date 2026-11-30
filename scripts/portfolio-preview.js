@@ -191,7 +191,8 @@
 
   const liveReadySignals = {
     globe: 'gongshui:contributors-globe:ready',
-    corridor: 'gongshui:bookmark-hall:ready'
+    corridor: 'gongshui:bookmark-hall:ready',
+    liquid: 'gongshui:liquid-toggle:ready'
   };
   window.addEventListener('message', event => {
     if (event.origin !== 'https://gsvegetable.github.io' || !event.data) return;
@@ -211,7 +212,7 @@
       'contributors-globe': 'globe',
       'bookmark-hall': 'corridor',
       'navigation-interaction': 'navigation',
-      'eight-components': 'eight'
+      'liquid-toggle': 'liquid'
     })[detail.kind];
     if (!kind || instances[kind] === detail.api) return;
     const mount = document.querySelector('[data-live-preview="' + kind + '"]');
@@ -246,11 +247,11 @@
   };
 
   window.addEventListener('gongshui:embed:ready', event => registerEmbed(event.detail));
-  ['globe', 'corridor', 'navigation', 'eight'].forEach(kind => {
+  ['globe', 'corridor', 'navigation', 'liquid'].forEach(kind => {
     const mount = document.querySelector('[data-live-preview="' + kind + '"]');
     if (mount && mount.gongshuiEmbed) {
       registerEmbed({
-        kind: kind === 'globe' ? 'contributors-globe' : kind === 'corridor' ? 'bookmark-hall' : kind === 'navigation' ? 'navigation-interaction' : 'eight-components',
+        kind: kind === 'globe' ? 'contributors-globe' : kind === 'corridor' ? 'bookmark-hall' : kind === 'navigation' ? 'navigation-interaction' : 'liquid-toggle',
         element: mount,
         iframe: mount.gongshuiEmbed.iframe,
         api: mount.gongshuiEmbed
