@@ -35,6 +35,9 @@ jobs:
           grep -q 'contributors-globe/embed.js' index.html
           grep -q 'bookmark-hall/embed.js' index.html
           grep -q 'navigation-interaction/embed.js' index.html
+          grep -q 'liquid-toggle/embed.js' index.html
+          grep -q 'liquid-toggle:ready' scripts/portfolio-preview.js
+          grep -q "'liquid-toggle': 'liquid'" scripts/portfolio-preview.js
           grep -q 'https://gsvegetable.github.io' index.html
           grep -q 'gongshui:embed:ready' scripts/portfolio-preview.js
           grep -q 'onOpenWork' scripts/portfolio-preview.js
