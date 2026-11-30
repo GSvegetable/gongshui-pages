@@ -28,8 +28,7 @@
     card.style.setProperty('--sy-scene-gap', `${gap}px`);
     card.style.setProperty('--sy-stage-height', `${height * 3 + gap * 2}px`);
 
-    // Reserve a wide, transparent travel canvas. The visible viewport stays responsive;
-    // the iframe scene, both standard-size windows and rails move together inside it.
+    // Keep a long, transparent travel canvas, but never use its width as the artwork scale basis.
     const sceneWidth = Math.max(scroll.clientWidth * 2.4, width * 2 + gap);
     scene.style.width = `${sceneWidth}px`;
   };
@@ -41,6 +40,7 @@
     resizeFrame = requestAnimationFrame(() => {
       resizeFrame = 0;
       measure();
+      syncViewport();
     });
   };
 
@@ -70,6 +70,14 @@
     });
   };
 
+  const syncViewport = () => {
+    const width = scroll.clientWidth;
+    const fitWidth = Math.max(80, (parseFloat(getComputedStyle(card).getPropertyValue('--sy-slot-width')) || width) - 16);
+    const frameHeight = parseFloat(getComputedStyle(card).getPropertyValue('--sy-slot-height')) || 190;
+    const gap = parseFloat(getComputedStyle(card).getPropertyValue('--sy-scene-gap')) || GAP_FALLBACK;
+    post({ type: '3sy:viewport', width, fitWidth, frameHeight, gap });
+  };
+
   const applyState = data => {
     const index = Number(data.index);
     if (!Number.isFinite(index)) return;
@@ -80,15 +88,25 @@
     });
     if (codeEl) codeEl.textContent = `ST-0${index + 1}${data.label ? ` ${data.label}` : ''}`;
 
-    // 两个标准尺寸窗口跟随轨道横移 35%；轨道位移更大，因此三态仍有明显越界变化。
-    if (Number.isFinite(data.frameShiftPx)) {
-      const shift = data.frameShiftPx;
-      card.querySelectorAll('.sy-frame-outline').forEach(outline => {
-        outline.style.left = `${shift}px`;
-      });
+    // 依据 iframe 内实际渲染出的卡片边界定位两个窗口，不再使用固定跟随比例。
+    const bounds = data.frameBounds;
+    if (bounds && bounds.top && bounds.bottom) {
+      const slotWidth = parseFloat(getComputedStyle(card).getPropertyValue('--sy-slot-width')) || 0;
+      const safeWidth = Math.max(0, slotWidth - 16);
+      const topCenter = bounds.top.center;
+      const bottomCenter = bounds.bottom.center;
+      const topLeft = topCenter - slotWidth / 2;
+      const bottomLeft = bottomCenter - slotWidth / 2;
 
-      // 视口跟随窗口移动，手机上可横向拖动查看，不把整条轨道裁掉。
-      const center = shift + (parseFloat(getComputedStyle(card).getPropertyValue('--sy-slot-width')) || 0) / 2;
+      card.querySelector('.sy-frame-outline--top').style.left = `${topLeft}px`;
+      card.querySelector('.sy-frame-outline--bottom').style.left = `${bottomLeft}px`;
+
+      // 越界检测：任一窗口内轨道实际宽度超过可用宽度时，标记并请求更紧的布局。
+      const overflow = Math.max(bounds.top.width, bounds.bottom.width) > safeWidth;
+      card.toggleAttribute('data-track-overflow', overflow);
+
+      // 横向视口跟随两组轨道中心；框与轨道同处一个长舞台，滚动时一起移动。
+      const center = (topCenter + bottomCenter) / 2;
       const maxScroll = Math.max(0, scene.scrollWidth - scroll.clientWidth);
       const targetScroll = Math.max(0, Math.min(maxScroll, center - scroll.clientWidth / 2));
       scroll.scrollTo({ left: targetScroll, behavior: 'smooth' });
@@ -109,6 +127,13 @@
   });
 
   const askState = () => post({ type: '3sy:state' });
-  frames.forEach(frame => frame.addEventListener('load', askState));
-  [0, 400, 1200, 2600].forEach(delay => setTimeout(askState, delay));
+  frames.forEach(frame => frame.addEventListener('load', () => {
+    syncViewport();
+    askState();
+  }));
+  syncViewport();
+  [0, 400, 1200, 2600].forEach(delay => setTimeout(() => {
+    syncViewport();
+    askState();
+  }, delay));
 })();
