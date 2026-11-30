@@ -65,6 +65,8 @@
 .sy-frame-outline {
   position: absolute;
   left: 0;
+  transition: left 680ms cubic-bezier(.22, 1, .36, 1);
+  will-change: left;
   width: var(--sy-slot-width, 280px);
   height: var(--sy-slot-height, 190px);
   border: 2px solid #080808;
@@ -159,4 +161,8 @@
 
 @media (prefers-reduced-motion:reduce) {
   .sy-state-btn { transition:none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sy-frame-outline { transition: none; }
 }
