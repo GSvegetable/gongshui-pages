@@ -682,3 +682,24 @@ body .work-detail > * {
   content: none !important;
 }
 \n/* PRESSURE — restrained warm-metal accent for the tactile button study. */\nbody #pressure-button-work-panel { --px-accent:#e5b873; --px-accent-dim:#a47b43; }\n
+
+/* Liquid Mercury Toggle — compact engine selector */
+#liquid-toggle-work-panel .liquid-detail-shell{display:grid;gap:22px;padding-bottom:28px}
+#liquid-toggle-work-panel .liquid-kicker{margin:0 0 12px;color:#788395;font:600 9px/1.4 ui-monospace,monospace;letter-spacing:.2em}
+#liquid-toggle-work-panel .detail-copy h1{margin-bottom:6px}
+#liquid-toggle-work-panel .english-title{letter-spacing:.18em;font-size:9px}
+#liquid-toggle-work-panel .detail-description{font-size:13px;line-height:1.8}
+#liquid-toggle-work-panel .liquid-detail-section{border-top:1px solid rgba(150,160,178,.2);padding-top:15px}
+#liquid-toggle-work-panel .liquid-section-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;color:#788395;font:600 9px/1.4 ui-monospace,monospace;letter-spacing:.14em}
+#liquid-toggle-work-panel .liquid-section-index{color:#a1a9b7;letter-spacing:.08em}
+#liquid-toggle-work-panel .liquid-version-switch{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#liquid-toggle-work-panel .liquid-version-switch button{min-width:0;display:grid;grid-template-columns:25px 1fr;grid-template-rows:auto auto;align-items:center;column-gap:8px;row-gap:3px;padding:11px 10px;border:1px solid rgba(150,160,178,.23);border-radius:10px;background:rgba(255,255,255,.025);color:#9ba4b3;text-align:left;font:inherit;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+#liquid-toggle-work-panel .liquid-version-switch button:hover{border-color:rgba(205,215,230,.48);background:rgba(255,255,255,.055)}
+#liquid-toggle-work-panel .liquid-version-switch button.is-active{border-color:rgba(218,226,239,.72);background:linear-gradient(145deg,rgba(205,216,232,.13),rgba(255,255,255,.045));color:#eef1f6;box-shadow:inset 0 0 0 1px rgba(225,232,242,.06)}
+#liquid-toggle-work-panel .liquid-version-number{grid-row:1/3;color:#778394;font:500 11px/1 ui-monospace,monospace}
+#liquid-toggle-work-panel .liquid-version-name{font-size:12px;font-weight:650;line-height:1.25}
+#liquid-toggle-work-panel .liquid-version-meta{color:#788394;font:500 8px/1.2 ui-monospace,monospace;letter-spacing:.1em}
+#liquid-toggle-work-panel .liquid-version-note,#liquid-toggle-work-panel .liquid-method-note>p{margin:10px 0 0;color:#858e9d;font-size:11px;line-height:1.75}
+#liquid-toggle-work-panel .liquid-method-note>p{margin-top:0}
+#liquid-toggle-work-panel .project-link{font-size:11px;padding:9px 12px}
+@media(max-width:520px){#liquid-toggle-work-panel .liquid-version-switch{gap:6px}#liquid-toggle-work-panel .liquid-version-switch button{padding:10px 8px;column-gap:6px}}
