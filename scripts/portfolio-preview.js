@@ -230,6 +230,7 @@
         setMountState(mount, 'error', '作品内部页面加载失败');
         return;
       }
+      if (kind === 'liquid' && typeof detail.api.setVersion === 'function') detail.api.setVersion(pendingLiquidVersion);
       if (kind === 'navigation' || kind === 'eight') {
         requestAnimationFrame(() => requestAnimationFrame(() => setMountState(mount, 'ready')));
       } else {
@@ -303,6 +304,27 @@
     if (navigationControls.status) navigationControls.status.textContent = '已恢复默认设置';
   });
   applyNavigationSettings();
+
+
+  const liquidVersionNotes = {
+    legacy: '原始版本 1.7.3：保留弹簧动力学、Metaball 融合场、拖尾与预设液滴回流行为。',
+    sph: '粒子流体 2.0.0：由粒子密度约束、压力修正、黏性与表面张力近似共同驱动液体形变。'
+  };
+  document.querySelectorAll('[data-liquid-version]').forEach(button => {
+    button.addEventListener('click', () => {
+      const version = button.dataset.liquidVersion === 'legacy' ? 'legacy' : 'sph';
+      pendingLiquidVersion = version;
+      const api = instances.liquid;
+      if (api && typeof api.setVersion === 'function') api.setVersion(version);
+      document.querySelectorAll('[data-liquid-version]').forEach(item => {
+        const active = item.dataset.liquidVersion === version;
+        item.classList.toggle('is-active', active);
+        item.setAttribute('aria-pressed', String(active));
+      });
+      const note = document.getElementById('liquid-version-note');
+      if (note) note.textContent = liquidVersionNotes[version];
+    });
+  });
 
   const liquidModeNotes = {
     return: '自动回流：飞溅液滴短暂停留后回到开关主体。',
