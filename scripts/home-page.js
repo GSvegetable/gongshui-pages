@@ -346,6 +346,8 @@
       ['feature.corridor.description', '#corridor-work-panel > .detail-feature:first-of-type > p:first-of-type'],
       ['feature.navigation.title', '#navigation-feature-title'],
       ['feature.navigation.description', '#navigation-work-panel > .detail-feature:first-of-type > p:first-of-type'],
+      ['feature.pressure.title', '#pressure-feature-title'],
+      ['feature.pressure.description', '#pressure-button-work-panel > .detail-feature:first-of-type > p:first-of-type'],
       ['compass.view.title', '#compass-view-title'],
       ['compass.view.note', '.compass-view-note'],
       ['embed.title', '#detail-panel .embed-snippet h2'],
