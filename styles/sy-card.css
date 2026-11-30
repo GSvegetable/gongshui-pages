@@ -1,58 +1,39 @@
-/* 3_sy 双轨卡片空间 —— 第六个作品。
-   一个作品占据纵向三行：上端 / 留白 / 下端。
-   用单一连续视口承载整件作品，轨道不会被拆成两张重复画面。 */
+/* 3_sy 双轨卡片空间 —— 单一连续轨道 + 两个独立卡片窗口。
+   整个作品占两列、三行；中间一行保持空白，但轨道渲染不间断。 */
 
 .grid {
-  /* Every implicit row matches the measured height of a normal work card.
-     This gives the tall 3_sy card three real, predictable grid cells. */
   grid-auto-rows: var(--sy-grid-row-height, auto);
 }
 
 .sy-card {
-  grid-column: span 1;
+  grid-column: span 2;
   grid-row: span 3;
+  position: relative;
   align-self: stretch;
-  display: flex;
-  flex-direction: column;
+  display: block;
+  width: auto;
   min-width: 0;
   min-height: 0;
   max-height: none;
   overflow: visible;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
   cursor: default;
 }
 
-/* 这个容器覆盖网格分配给三行的完整高度。 */
+/* One scene fills all three grid rows, so both rails remain physically continuous. */
 .sy-rail {
-  position: relative;
-  display: grid;
-  grid-template-rows: repeat(3, minmax(0, 1fr));
-  flex: 1 1 auto;
-  min-width: 0;
-  min-height: 0;
-  width: 100%;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
   overflow: hidden;
-  border: 2px solid #080808;
-  border-radius: 3px;
-  background: #0a0c10;
-  box-shadow: 4px 4px 0 rgba(0,0,0,.45);
-}
-
-/* The two artwork windows each occupy one grid cell; the middle grid row is empty. */
-.sy-frame-wrap {
-  position: relative;
-  display: block;
-  min-width: 0;
-  min-height: 0;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  background: #0a0c10;
-}
-
-.sy-gap {
-  min-width: 0;
-  min-height: 0;
-  background: #0a0c10;
+  background: #090b0e;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
 }
 
 .sy-frame {
@@ -62,109 +43,137 @@
   width: 100%;
   height: 100%;
   border: 0;
-  transform: none;
   background: transparent;
 }
 
-/* 标题和状态控制留在整件作品的下沿，不占据轨道视口。 */
+/* These are the two visible work-card frames. The middle grid row stays open. */
+.sy-frame-outline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: var(--sy-grid-row-height, 220px);
+  border: 2px solid #f5ecd9;
+  border-radius: 3px;
+  box-shadow:
+    0 0 0 2px #080808,
+    5px 6px 0 rgba(0, 0, 0, .38);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.sy-frame-outline--top { top: 0; }
+.sy-frame-outline--bottom { bottom: 0; }
+
+/* Compact controls stay attached to the same work without adding a fourth grid row. */
 .sy-info {
-  flex: 0 0 auto;
-  gap: 12px;
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
   flex-wrap: wrap;
-  margin-top: 14px;
+  gap: 8px;
+  max-width: calc(100% - 24px);
+  margin: 0;
+  padding: 7px 8px;
+  border: 1px solid rgba(245, 236, 217, .22);
+  border-radius: 4px;
+  background: rgba(8, 10, 13, .78);
+  color: #f5ecd9;
+  box-shadow: 0 5px 18px rgba(0, 0, 0, .22);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  pointer-events: none;
 }
 
 .sy-info .card-title {
-  font-size: 15px;
+  color: #f5ecd9;
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
 }
 
 .sy-buttons {
   display: inline-flex;
-  gap: 7px;
-  margin-left: auto;
+  align-items: center;
+  gap: 6px;
+  pointer-events: auto;
 }
 
 .sy-state-btn {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 5px 10px 6px;
-  border: 2px solid #211d15;
+  min-height: 28px;
+  padding: 5px 8px;
+  border: 1px solid rgba(245, 236, 217, .42);
   border-radius: 3px;
-  background: #f5ecd9;
-  color: #3a2c12;
-  box-shadow: 2px 3px 0 #211d15;
-  font: 900 10px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  letter-spacing: 1.4px;
+  background: rgba(245, 236, 217, .94);
+  color: #211d15;
+  font: 900 9px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  letter-spacing: .8px;
   cursor: pointer;
-  transition: transform 120ms var(--ease), box-shadow 120ms var(--ease),
-              background var(--dur) var(--ease), color var(--dur) var(--ease);
+  transition: transform 120ms ease, background 160ms ease, color 160ms ease;
 }
 
 .sy-state-btn em {
   font-style: normal;
   font-size: 8px;
-  opacity: .55;
+  opacity: .58;
 }
 
-.sy-state-btn:hover {
-  background: #f7efdc;
-}
-
-.sy-state-btn:active {
-  transform: translate(2px, 3px);
-  box-shadow: 0 0 0 #211d15;
-}
-
+.sy-state-btn:hover { background: #fffaf0; }
+.sy-state-btn:active { transform: translateY(1px); }
 .sy-state-btn:focus-visible {
-  outline: 2px solid #b8922f;
+  outline: 2px solid #f4bd3c;
   outline-offset: 2px;
 }
-
 .sy-state-btn.is-active {
   background: #f4bd3c;
   color: #1b1405;
-  transform: translateY(1px);
-  box-shadow: 1px 2px 0 #211d15;
+  border-color: #f4bd3c;
 }
 
-.sy-state-btn.is-active em { opacity: .7; }
-
-/* 状态码 */
 .sy-code {
-  padding: 4px 7px 5px;
-  border: 2px solid #211d15;
+  padding: 4px 6px;
+  border: 1px solid rgba(245, 236, 217, .3);
   border-radius: 3px;
-  background: #f4d78e;
-  color: #3a2c12;
-  font: 900 9px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  letter-spacing: 1.2px;
+  color: rgba(245, 236, 217, .76);
+  font: 800 8px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  letter-spacing: .8px;
   white-space: nowrap;
-  transform: rotate(1deg);
 }
 
-/* 手机端仍然纵向占三行；压缩标题控制的密度，但不截断轨道视口。 */
 @media (max-width: 680px) {
   .sy-info {
-    gap: 9px;
-    margin-top: 11px;
+    right: 8px;
+    bottom: 8px;
+    gap: 6px;
+    max-width: calc(100% - 16px);
+    padding: 6px;
   }
-
-  .sy-info .card-title {
-    font-size: 13px;
-  }
-
+  .sy-info .card-title { display: none; }
   .sy-state-btn {
-    padding: 5px 7px 6px;
-    font-size: 9px;
-    letter-spacing: 1px;
+    min-height: 26px;
+    padding: 5px 6px;
+    font-size: 8px;
+    letter-spacing: .5px;
   }
+  .sy-code { font-size: 7px; }
 }
 
-/* 超窄屏允许状态按钮换行，避免挤压作品视口。 */
 @media (max-width: 390px) {
-  .sy-buttons {
-    width: 100%;
-    margin-left: 0;
-  }
+  .sy-info { gap: 5px; }
+  .sy-state-btn { padding-inline: 5px; }
+}
+
+/* A one-column viewport should still use the full available width. */
+@media (max-width: 560px) {
+  .sy-card { grid-column: span 2; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sy-state-btn { transition: none; }
 }
