@@ -681,3 +681,4 @@ body .work-detail > * {
   display: none !important;
   content: none !important;
 }
+\n/* PRESSURE — restrained warm-metal accent for the tactile button study. */\nbody #pressure-button-work-panel { --px-accent:#e5b873; --px-accent-dim:#a47b43; }\n
