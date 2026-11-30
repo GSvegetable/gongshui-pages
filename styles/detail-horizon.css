@@ -685,7 +685,7 @@ body .work-detail > * {
 
 /* Liquid Mercury Toggle — only the version and legacy-mode controls. */
 #liquid-toggle-work-panel .liquid-detail-shell{display:grid;gap:10px;padding:0}
-#liquid-toggle-work-panel .liquid-version-switch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#liquid-toggle-work-panel .liquid-version-switch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 #liquid-toggle-work-panel .liquid-version-switch button{min-width:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;padding:13px 12px;border:1px solid rgba(150,160,178,.23);border-radius:11px;background:rgba(255,255,255,.025);color:#9ba4b3;text-align:left;font:inherit;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
 #liquid-toggle-work-panel .liquid-version-switch button:hover{border-color:rgba(205,215,230,.48);background:rgba(255,255,255,.055)}
 #liquid-toggle-work-panel .liquid-version-switch button.is-active{border-color:rgba(218,226,239,.72);background:linear-gradient(145deg,rgba(205,216,232,.13),rgba(255,255,255,.045));color:#eef1f6;box-shadow:inset 0 0 0 1px rgba(225,232,242,.06)}
@@ -696,7 +696,7 @@ body .work-detail > * {
 #liquid-toggle-work-panel .liquid-mode-switch button.is-active{border-color:rgba(218,226,239,.7);background:rgba(205,216,232,.11);color:#eef1f6}
 #liquid-toggle-work-panel .liquid-version-switch button:focus-visible,#liquid-toggle-work-panel .liquid-mode-switch button:focus-visible{outline:2px solid rgba(220,230,245,.8);outline-offset:3px}
 #liquid-toggle-work-panel [hidden]{display:none!important}
-@media(max-width:380px){#liquid-toggle-work-panel .liquid-version-switch,#liquid-toggle-work-panel .liquid-mode-switch{gap:5px}#liquid-toggle-work-panel .liquid-version-switch button{padding:11px 8px}#liquid-toggle-work-panel .liquid-mode-switch button{padding:10px 3px}}
+@media(max-width:380px){#liquid-toggle-work-panel .liquid-version-switch,#liquid-toggle-work-panel .liquid-mode-switch{gap:5px}#liquid-toggle-work-panel .liquid-version-switch button{padding:10px 6px}#liquid-toggle-work-panel .liquid-mode-switch button{padding:10px 3px}}
 /* Restore the Liquid Mercury detail content: the legacy empty-panel rule intentionally hides
    direct children of other work panels, but must not suppress this populated panel. */
 body #liquid-toggle-work-panel.work-detail > .liquid-detail-shell {
@@ -709,5 +709,5 @@ body #liquid-toggle-work-panel .liquid-mode-switch {
   display: grid !important;
 }
 body #liquid-toggle-work-panel .liquid-mode-switch { grid-template-columns: repeat(3,minmax(0,1fr)); }
-body #liquid-toggle-work-panel .liquid-version-switch { grid-template-columns: repeat(2,minmax(0,1fr)); }
+body #liquid-toggle-work-panel .liquid-version-switch { grid-template-columns: repeat(3,minmax(0,1fr)); }
 body #liquid-toggle-work-panel .liquid-mode-section[hidden] { display: none !important; }

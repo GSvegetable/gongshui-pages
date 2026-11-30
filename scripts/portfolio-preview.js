@@ -10,7 +10,7 @@
   const instances = Object.create(null);
   let pendingGlobeWork = '';
   // The liquid engine selection is shared by the detail controls and embed loader.
-  let pendingLiquidVersion = 'math';
+  let pendingLiquidVersion = 'math2';
   let pendingGlobeNight = false;
   let hasPendingGlobeNight = false;
   let globeNightRevision = 0;
@@ -319,11 +319,12 @@
 
   const liquidVersionNotes = {
     legacy: '原始版本 1.7.3：原样保留弹簧动力学、Metaball 融合场、拖尾与原有交互。',
-    math: '数学版本 3.1.0：以原版为底层，加入液滴质量与动量守恒、空气阻力、黏性阻力、重力、表面张力回流和质量加权碰撞。'
+    math: '数学版本 3.1.0：保留原有质量、动量、阻力、重力、表面张力与液滴碰撞模型。',
+    math2: '数学版本 2.0：加入自旋与角动量交换、自适应物理子步进，以及动能、势能和耗散能诊断。'
   };
   document.querySelectorAll('[data-liquid-version]').forEach(button => {
     button.addEventListener('click', () => {
-      const version = button.dataset.liquidVersion === 'legacy' ? 'legacy' : 'math';
+      const version = ['legacy','math','math2'].includes(button.dataset.liquidVersion) ? button.dataset.liquidVersion : 'math2';
       pendingLiquidVersion = version;
       const api = instances.liquid;
       if (api && typeof api.setVersion === 'function') {
