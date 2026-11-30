@@ -28,8 +28,9 @@
     card.style.setProperty('--sy-scene-gap', `${gap}px`);
     card.style.setProperty('--sy-stage-height', `${height * 3 + gap * 2}px`);
 
-    // Scene is at least two standard card widths, giving the complete track room to travel.
-    const sceneWidth = Math.max(scroll.clientWidth, width * 2 + gap);
+    // Reserve a wide, transparent travel canvas. The visible viewport stays responsive;
+    // the iframe scene, both standard-size windows and rails move together inside it.
+    const sceneWidth = Math.max(scroll.clientWidth * 2.4, width * 2 + gap);
     scene.style.width = `${sceneWidth}px`;
   };
 
@@ -78,6 +79,20 @@
       button.setAttribute('aria-pressed', active ? 'true' : 'false');
     });
     if (codeEl) codeEl.textContent = `ST-0${index + 1}${data.label ? ` ${data.label}` : ''}`;
+
+    // 两个标准尺寸窗口跟随轨道横移 35%；轨道位移更大，因此三态仍有明显越界变化。
+    if (Number.isFinite(data.frameShiftPx)) {
+      const shift = data.frameShiftPx;
+      card.querySelectorAll('.sy-frame-outline').forEach(outline => {
+        outline.style.left = `${shift}px`;
+      });
+
+      // 视口跟随窗口移动，手机上可横向拖动查看，不把整条轨道裁掉。
+      const center = shift + (parseFloat(getComputedStyle(card).getPropertyValue('--sy-slot-width')) || 0) / 2;
+      const maxScroll = Math.max(0, scene.scrollWidth - scroll.clientWidth);
+      const targetScroll = Math.max(0, Math.min(maxScroll, center - scroll.clientWidth / 2));
+      scroll.scrollTo({ left: targetScroll, behavior: 'smooth' });
+    }
   };
 
   buttons.forEach(button => {
