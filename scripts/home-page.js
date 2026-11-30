@@ -314,8 +314,8 @@
       ['card.daylight.aria', '#lighthouse-card', 'aria-label'],
       ['card.orbit.aria', '#pixel-orbit-card', 'aria-label'],
 
-      ['card.globe', '#contributors-globe-card .card-title'],['card.corridor', '#bookmarks-corridor-card .card-title'],['card.navigation', '#navigation-system-card .card-title'],
-      ['card.globe.aria', '#contributors-globe-card', 'aria-label'],['card.corridor.aria', '#bookmarks-corridor-card', 'aria-label'],['card.navigation.aria', '#navigation-system-card', 'aria-label'],
+      ['card.globe', '#contributors-globe-card .card-title'],['card.corridor', '#bookmarks-corridor-card .card-title'],['card.navigation', '#navigation-system-card .card-title'],['card.pressure','#pressure-button-card .card-title'],
+      ['card.globe.aria', '#contributors-globe-card', 'aria-label'],['card.corridor.aria', '#bookmarks-corridor-card', 'aria-label'],['card.navigation.aria', '#navigation-system-card', 'aria-label'],['card.pressure.aria','#pressure-button-card','aria-label'],
       ['detail.globe', '#globe-work-title'],['detail.corridor', '#corridor-work-title'],['detail.navigation', '#navigation-work-title'],['detail.pressure','#pressure-work-title'],
       ['detail.globe.description', '#globe-work-panel .detail-description'],['detail.corridor.description', '#corridor-work-panel .detail-description'],['detail.navigation.description', '#navigation-work-panel .detail-description'],['detail.pressure.description','#pressure-button-work-panel .detail-description'],
       ['tag.interaction', '#globe-work-panel .portfolio-tag:first-child'],['tag.visualization', '#globe-work-panel .portfolio-tag:last-child'],
