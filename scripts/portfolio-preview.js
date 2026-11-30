@@ -319,11 +319,12 @@
 
   const liquidVersionNotes = {
     legacy: '原始版本 1.7.3：保留弹簧动力学、Metaball 融合场、拖尾与预设液滴回流行为。',
-    sph: '粒子流体 2.0.0：由粒子密度约束、压力修正、黏性与表面张力近似共同驱动液体形变。'
+    sph: '粒子流体 2.0.1：由粒子密度约束、压力修正、黏性与表面张力近似共同驱动液体形变。',
+    math: '数学版本 3.0.0：二维 WCSPH，使用核密度、Tait 状态方程、压力梯度、黏性、表面张力、重力与空气阻力。'
   };
   document.querySelectorAll('[data-liquid-version]').forEach(button => {
     button.addEventListener('click', () => {
-      const version = button.dataset.liquidVersion === 'legacy' ? 'legacy' : 'sph';
+      const version = ['legacy', 'sph', 'math'].includes(button.dataset.liquidVersion) ? button.dataset.liquidVersion : 'sph';
       pendingLiquidVersion = version;
       const api = instances.liquid;
       if (api && typeof api.setVersion === 'function') {
