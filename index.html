@@ -90,7 +90,7 @@
         <div class="preview-mount portfolio-live-mount">
           <div class="portfolio-live-placeholder"><span class="portfolio-live-mark">MERCURY / LIVE</span><span>液态金属 · 实时物理交互</span></div>
           <div data-live-preview="liquid" data-liquid-toggle-embed data-embed-fill></div>
-          <script src="https://gsvegetable.github.io/gongshui-open-source/liquid-toggle/embed.js?v=1.7.2" data-loading="eager" data-label="Liquid Mercury Toggle · 水银液态开关"></script>
+          <script src="https://gsvegetable.github.io/gongshui-open-source/liquid-toggle/embed.js?v=1.7.3" data-loading="eager" data-label="Liquid Mercury Toggle · 水银液态开关"></script>
         </div>
         <div class="card-info"><span class="card-title">水银液态开关</span></div>
       </article>
@@ -310,6 +310,15 @@
         <button class="creator-link" type="button" data-creator-work="liquid-toggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"></circle><path d="M3.4 19.6c0-3.1 2.5-5.2 5.6-5.2s5.6 2.1 5.6 5.2"></path><path d="M16.1 5.6a3.2 3.2 0 0 1 0 6"></path><path d="M17.6 14.6c1.9.7 3 2.4 3 5"></path></svg><span class="creator-link-label">查看开发者</span><span class="link-arrow">→</span></button>
       </div>
     </div></div>
+    <section class="detail-feature liquid-mode-settings" aria-labelledby="liquid-mode-title">
+      <div class="gallery-heading"><h2 id="liquid-mode-title">交互模式</h2><span>PHYSICS / CONTROL</span></div>
+      <div class="detail-actions liquid-mode-actions" role="group" aria-label="切换水银开关模式">
+        <button class="creator-link liquid-mode-btn is-active" type="button" data-liquid-mode="return" aria-pressed="true">自动回流</button>
+        <button class="creator-link liquid-mode-btn" type="button" data-liquid-mode="pulse" aria-pressed="false">脉冲</button>
+        <button class="creator-link liquid-mode-btn" type="button" data-liquid-mode="gyro" aria-pressed="false">陀螺仪</button>
+      </div>
+      <p class="embed-note liquid-mode-note" id="liquid-mode-note" role="status" aria-live="polite">自动回流：飞溅液滴短暂停留后回到开关主体。</p>
+    </section>
     <section class="detail-feature">
       <div class="gallery-heading"><h2>金属表面，流体行为</h2><span>METABALL PHYSICS</span></div>
       <p>开关主体由多个隐式场融合成连续水银表面。反射环境、边缘高光与细微抖动共同塑造金属质感；拖动时，主液滴会被拉长，撞上边缘后产生压缩与回弹。脉冲模式会在每次切换时注入惯性冲击，让水银涌动、挤压并回弹。</p>
@@ -365,6 +374,6 @@
   <script src="./scripts/home-page.js?v=1.0.5"></script>
 
 
-  <script src="./scripts/portfolio-preview.js?v=2.5.0"></script>
+  <script src="./scripts/portfolio-preview.js?v=2.5.1"></script>
 </body>
 </html>
