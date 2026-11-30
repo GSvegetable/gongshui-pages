@@ -285,6 +285,24 @@
     color: var(--px-fg);
     font: 700 10.5px/1 var(--px-sans);
   }
+  body .work-detail .liquid-mode-actions {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin: 0;
+  }
+  body .work-detail .liquid-mode-actions .liquid-mode-btn {
+    min-height: 44px;
+    padding: 0 8px;
+    white-space: nowrap;
+    font-size: 11px;
+  }
+  body .work-detail .liquid-mode-actions .liquid-mode-btn.is-active {
+    border-color: var(--px-accent);
+    background: var(--px-accent);
+    color: #101010;
+    box-shadow: 3px 3px 0 var(--px-shadow);
+  }
+  body .work-detail .liquid-mode-note { margin-top: 16px; }
   body .work-detail .detail-actions .creator-link:last-child:nth-child(2) { grid-column: 1 / -1; }
   body .work-detail .detail-actions .lab-link {
     border-color: var(--px-accent);
