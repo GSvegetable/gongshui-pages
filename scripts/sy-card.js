@@ -12,6 +12,8 @@
   if (!grid || !scroll || !scene || !frames.length) return;
 
   const GAP_FALLBACK = 24;
+  let fitOverride = null;
+  let lastFitBase = 0;
   const measure = () => {
     const reference = [...grid.querySelectorAll('.preview-card:not(.sy-card):not(.hidden)')]
       .find(el => el.getBoundingClientRect().width > 0);
@@ -22,6 +24,10 @@
     const gap = parseFloat(gridStyle.rowGap) || GAP_FALLBACK;
     const width = Math.max(1, rect.width);
     const height = Math.max(1, rect.height);
+    if (Math.abs(width - lastFitBase) > 2) {
+      fitOverride = null;
+      lastFitBase = width;
+    }
 
     card.style.setProperty('--sy-slot-width', `${width}px`);
     card.style.setProperty('--sy-slot-height', `${height}px`);
@@ -72,7 +78,8 @@
 
   const syncViewport = () => {
     const width = scroll.clientWidth;
-    const fitWidth = Math.max(80, (parseFloat(getComputedStyle(card).getPropertyValue('--sy-slot-width')) || width) - 16);
+    const fitBase = Math.max(80, (parseFloat(getComputedStyle(card).getPropertyValue('--sy-slot-width')) || width) - 16);
+    const fitWidth = fitOverride || fitBase;
     const frameHeight = parseFloat(getComputedStyle(card).getPropertyValue('--sy-slot-height')) || 190;
     const gap = parseFloat(getComputedStyle(card).getPropertyValue('--sy-scene-gap')) || GAP_FALLBACK;
     post({ type: '3sy:viewport', width, fitWidth, frameHeight, gap });
@@ -102,8 +109,15 @@
       card.querySelector('.sy-frame-outline--bottom').style.left = `${bottomLeft}px`;
 
       // 越界检测：任一窗口内轨道实际宽度超过可用宽度时，标记并请求更紧的布局。
-      const overflow = Math.max(bounds.top.width, bounds.bottom.width) > safeWidth;
+      const measuredWidth = Math.max(bounds.top.width, bounds.bottom.width);
+      const overflow = measuredWidth > safeWidth + 1;
       card.toggleAttribute('data-track-overflow', overflow);
+      if (overflow) {
+        // 若实际渲染边界仍越框，逐轮降低内部 dp 比例，直到两条轨道完全落入卡片窗口。
+        const currentFit = fitOverride || safeWidth;
+        fitOverride = Math.max(48, currentFit * (safeWidth / measuredWidth) * 0.96);
+        syncViewport();
+      }
 
       // 横向视口跟随两组轨道中心；框与轨道同处一个长舞台，滚动时一起移动。
       const center = (topCenter + bottomCenter) / 2;
