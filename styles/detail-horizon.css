@@ -658,3 +658,26 @@
     body.viewing .work-detail.is-active .detail-copy > *,
     body.viewing .work-detail.is-active > :not(.detail-overview) { animation: none; }
   }
+
+/* Empty detail panels: retain the black companion area, remove all panel chrome. */
+body .work-detail {
+  background: #000 !important;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  scrollbar-width: none !important;
+}
+body .work-detail::-webkit-scrollbar,
+body .work-detail::-webkit-scrollbar-track,
+body .work-detail::-webkit-scrollbar-thumb {
+  display: none !important;
+  width: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+}
+body .work-detail::before,
+body .work-detail::after,
+body .work-detail > * {
+  display: none !important;
+  content: none !important;
+}
