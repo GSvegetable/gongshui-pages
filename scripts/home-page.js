@@ -215,7 +215,7 @@
       'card.daylight':'Pixel Daylight Switch','card.orbit':'Pixel Orbit',
 
       'card.globe':'Contributors Globe','card.corridor':'The Bookmark Hall','card.navigation':'Navigation Interaction System','card.pressure':'FOLD Origami Switch',
-      'card.globe.aria':'Contributors Globe の詳細を開く','card.corridor.aria':'Bookmark Hall の詳細を開く','card.navigation.aria':'Navigation Interaction System の詳細を開く',
+      'card.globe.aria':'Contributors Globe の詳細を開く','card.corridor.aria':'Bookmark Hall の詳細を開く','card.navigation.aria':'Navigation Interaction System の詳細を開く','card.pressure.aria':'FOLD 折り紙スイッチの詳細を開く',
       'detail.globe':'Contributors Globe','detail.corridor':'The Bookmark Hall','detail.navigation':'Navigation Interaction System','detail.pressure':'FOLD',
       'detail.globe.description':'オープンソースの貢献者を、探索できる地球上に表示します。地球を回転し、旗やアバターを確認し、作者を検索して、その人の作品へ直接移動できます。',
       'detail.corridor.description':'ブックマークの一覧を、歩いて進める空間へ。Canvas 2D のレイキャスティングで回廊をリアルタイムに描き、保存した作品を壁の額縁として展示します。',
