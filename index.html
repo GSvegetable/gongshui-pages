@@ -91,7 +91,7 @@
         <div class="preview-mount portfolio-live-mount">
           <div class="portfolio-live-placeholder"><span class="portfolio-live-mark">MERCURY / LIVE</span><span>液态金属 · 实时物理交互</span></div>
           <div data-live-preview="liquid" data-liquid-toggle-embed data-embed-fill></div>
-          <script src="https://gsvegetable.github.io/gongshui-open-source/liquid-toggle/embed.js?v=1.7.3" data-loading="eager" data-label="Liquid Mercury Toggle · 水银液态开关"></script>
+          <script src="https://gsvegetable.github.io/gongshui-open-source/liquid-toggle/embed.js?v=2.0.0" data-engine="sph" data-version="2.0.0" data-loading="eager" data-label="Liquid Mercury Toggle · 水银液态开关"></script>
         </div>
         <div class="card-info"><span class="card-title">水银液态开关</span></div>
       </article>
@@ -154,6 +154,31 @@
 
 
   <section class="work-detail portfolio-detail" id="liquid-toggle-work-panel" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="liquid-detail-shell">
+      <div class="detail-overview">
+        <div class="detail-copy">
+          <p class="liquid-kicker">INTERACTIVE FLUID / 02.0</p>
+          <h1>水银液态开关</h1>
+          <p class="english-title">LIQUID MERCURY TOGGLE</p>
+          <p class="detail-description">一枚由实时粒子流体驱动的液态金属开关。拖动或点击，让银色液体在轨道中移动、受惯性影响并自然形变。这里保留了原始版本，也提供全新的粒子流体引擎，可以随时切换体验。</p>
+          <div class="detail-actions">
+            <a class="project-link" href="https://github.com/GSvegetable/gongshui-open-source/tree/main/projects/liquid-toggle" target="_blank" rel="noopener noreferrer"><span>查看项目源码</span></a>
+          </div>
+        </div>
+      </div>
+      <div class="liquid-detail-section">
+        <div class="liquid-section-top"><span>ENGINE SELECT</span><span class="liquid-section-index">01 — 02</span></div>
+        <div class="liquid-version-switch" role="group" aria-label="切换水银开关物理引擎">
+          <button type="button" data-liquid-version="legacy" aria-pressed="false"><span class="liquid-version-number">01</span><span class="liquid-version-name">原始版本</span><span class="liquid-version-meta">SPRING / 1.7.3</span></button>
+          <button type="button" data-liquid-version="sph" class="is-active" aria-pressed="true"><span class="liquid-version-number">02</span><span class="liquid-version-name">粒子流体</span><span class="liquid-version-meta">PBF / 2.0.0</span></button>
+        </div>
+        <p class="liquid-version-note" id="liquid-version-note" aria-live="polite">当前使用粒子流体引擎：粒子密度约束、压力修正、黏性与表面张力近似共同驱动液体形变。</p>
+      </div>
+      <div class="liquid-detail-section liquid-method-note">
+        <div class="liquid-section-top"><span>SIMULATION NOTES</span><span class="liquid-section-index">REAL-TIME / 120 HZ</span></div>
+        <p>新版本使用 Position Based Fluids 粒子约束求解，GPU Metaball 着色器负责连续液面与金属反射。它是实时物理近似，不宣称达到实验室级水银流体精度；重点是让运动、惯性、碰撞与液面形变由粒子状态共同决定，而不是播放预设动画。</p>
+      </div>
+    </div>
   </section>
 
     <div class="work-extras" id="work-extras" hidden>
@@ -179,7 +204,7 @@
     </button>
   </div>
   <!-- v2.13.3: reliable globe theme control and touch-feedback cleanup -->
-  <div class="site-version" aria-label="网站版本">v2.24.4</div>
+  <div class="site-version" aria-label="网站版本">v2.24.5</div>
 
   <script src="./scripts/main.js?v=2.13.10"></script>
   <script src="./scripts/daybreak-rail.js?v=2.4.1"></script>
