@@ -10,7 +10,7 @@
   const instances = Object.create(null);
   let pendingGlobeWork = '';
   // The liquid engine selection is shared by the detail controls and embed loader.
-  let pendingLiquidVersion = 'sph';
+  let pendingLiquidVersion = 'math';
   let pendingGlobeNight = false;
   let hasPendingGlobeNight = false;
   let globeNightRevision = 0;
@@ -318,13 +318,12 @@
   };
 
   const liquidVersionNotes = {
-    legacy: '原始版本 1.7.3：保留弹簧动力学、Metaball 融合场、拖尾与预设液滴回流行为。',
-    sph: '粒子流体 2.0.1：由粒子密度约束、压力修正、黏性与表面张力近似共同驱动液体形变。',
-    math: '数学版本 3.0.0：二维 WCSPH，使用核密度、Tait 状态方程、压力梯度、黏性、表面张力、重力与空气阻力。'
+    legacy: '原始版本 1.7.3：原样保留弹簧动力学、Metaball 融合场、拖尾与原有交互。',
+    math: '数学版本 3.1.0：以原版为底层，加入液滴质量与动量守恒、空气阻力、黏性阻力、重力、表面张力回流和质量加权碰撞。'
   };
   document.querySelectorAll('[data-liquid-version]').forEach(button => {
     button.addEventListener('click', () => {
-      const version = ['legacy', 'sph', 'math'].includes(button.dataset.liquidVersion) ? button.dataset.liquidVersion : 'sph';
+      const version = button.dataset.liquidVersion === 'legacy' ? 'legacy' : 'math';
       pendingLiquidVersion = version;
       const api = instances.liquid;
       if (api && typeof api.setVersion === 'function') {
