@@ -302,6 +302,45 @@
   });
   applyNavigationSettings();
 
+  const liquidModeNotes = {
+    return: '自动回流：飞溅液滴短暂停留后回到开关主体。',
+    pulse: '脉冲：每次切换都会注入惯性冲击，水银向四周飞散、回弹，再逐渐回流。',
+    gyro: '陀螺仪：倾斜设备只改变胶囊外独立液滴的运动，开关主体不受影响。'
+  };
+  document.querySelectorAll('[data-liquid-mode]').forEach(button => {
+    button.addEventListener('click', async () => {
+      const mode = button.dataset.liquidMode;
+      const api = instances.liquid;
+      const note = document.getElementById('liquid-mode-note');
+      if (!api || !api.iframe || !api.iframe.contentWindow) {
+        if (note) note.textContent = '水银开关仍在载入，请稍后再试。';
+        return;
+      }
+      try {
+        if (mode === 'gyro') {
+          const bridge = api.iframe.contentWindow.gongshuiLiquidToggle;
+          const ok = bridge && await bridge.enableGyro();
+          if (!ok) {
+            if (note) note.textContent = '无法读取设备姿态：请使用支持陀螺仪的设备，并允许传感器权限。';
+            return;
+          }
+        } else {
+          const bridge = api.iframe.contentWindow.gongshuiLiquidToggle;
+          if (bridge && typeof bridge.setMode === 'function') bridge.setMode(mode);
+          else api.setMode(mode);
+        }
+        document.querySelectorAll('[data-liquid-mode]').forEach(item => {
+          const active = item === button;
+          item.classList.toggle('is-active', active);
+          item.setAttribute('aria-pressed', String(active));
+        });
+        if (note) note.textContent = liquidModeNotes[mode];
+      } catch (_) {
+        if (note) note.textContent = '模式切换失败，请重新载入作品后再试。';
+      }
+    });
+  });
+
   // Preserve the website's existing main.js integration point; it now delegates
   // to the independent component API rather than reaching into the artwork iframe.
   window.siteGlobe = {
