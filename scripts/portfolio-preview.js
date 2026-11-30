@@ -151,7 +151,7 @@
       const iframe = mount && mount.querySelector('iframe');
       const knownProject = id === 'contributors-globe' ? PROJECTS.globe
         : id === 'bookmarks-corridor' ? PROJECTS.corridor
-        : id === 'navigation-system' ? PROJECTS.navigation : '';
+        : id === 'navigation-system' ? PROJECTS.navigation : id === 'pressure-button' ? PROJECT_ROOT + 'pressure-button/' : '';
       const src = knownProject || (iframe && iframe.getAttribute('src')) || '';
       byId.set(id, {
         id,
@@ -192,7 +192,7 @@
   const liveReadySignals = {
     globe: 'gongshui:contributors-globe:ready',
     corridor: 'gongshui:bookmark-hall:ready',
-    liquid: 'gongshui:liquid-toggle:ready'
+    liquid: 'gongshui:liquid-toggle:ready',\n    pressure: 'gongshui:pressure-button:ready'
   };
   window.addEventListener('message', event => {
     if (event.origin !== 'https://gsvegetable.github.io' || !event.data) return;
@@ -247,11 +247,11 @@
   };
 
   window.addEventListener('gongshui:embed:ready', event => registerEmbed(event.detail));
-  ['globe', 'corridor', 'navigation', 'liquid'].forEach(kind => {
+  ['globe', 'corridor', 'navigation', 'liquid', 'pressure'].forEach(kind => {
     const mount = document.querySelector('[data-live-preview="' + kind + '"]');
     if (mount && mount.gongshuiEmbed) {
       registerEmbed({
-        kind: kind === 'globe' ? 'contributors-globe' : kind === 'corridor' ? 'bookmark-hall' : kind === 'navigation' ? 'navigation-interaction' : 'liquid-toggle',
+        kind: kind === 'globe' ? 'contributors-globe' : kind === 'corridor' ? 'bookmark-hall' : kind === 'navigation' ? 'navigation-interaction' : kind === 'liquid' ? 'liquid-toggle' : 'pressure-button',
         element: mount,
         iframe: mount.gongshuiEmbed.iframe,
         api: mount.gongshuiEmbed
