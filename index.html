@@ -90,7 +90,7 @@
         <div class="preview-mount portfolio-live-mount">
           <div class="portfolio-live-placeholder"><span class="portfolio-live-mark">MERCURY / LIVE</span><span>液态金属 · 实时物理交互</span></div>
           <div data-live-preview="liquid" data-liquid-toggle-embed data-embed-fill></div>
-          <script src="https://gsvegetable.github.io/gongshui-open-source/liquid-toggle/embed.js?v=1.6.2" data-loading="eager" data-label="Liquid Mercury Toggle · 水银液态开关"></script>
+          <script src="https://gsvegetable.github.io/gongshui-open-source/liquid-toggle/embed.js?v=1.7.0" data-loading="eager" data-label="Liquid Mercury Toggle · 水银液态开关"></script>
         </div>
         <div class="card-info"><span class="card-title">水银液态开关</span></div>
       </article>
@@ -303,7 +303,7 @@
       <p class="detail-eyebrow"><span class="detail-index" aria-hidden="true">06</span><span class="english-title">LIQUID MERCURY TOGGLE</span></p>
       <h1 id="liquid-toggle-work-title">水银液态开关</h1>
       <div class="detail-tags"><span class="work-tag portfolio-tag">WebGL</span><span class="work-tag portfolio-tag">物理交互</span><span class="work-tag portfolio-tag">Web Component</span></div>
-      <p class="detail-description">把一个简单的开关做成一滴可以被推动的水银。金属表面会随拖动拉伸、挤压与回弹，撞击时溅出细小液滴。支持自动回流、飞溅停留融合，以及由设备陀螺仪驱动的重力模式。</p>
+      <p class="detail-description">把一个简单的开关做成一滴可以被推动的水银。金属表面会随拖动拉伸、挤压与回弹，撞击时溅出细小液滴。支持自动回流、脉冲惯性反馈，以及只作用于外部液滴的陀螺仪模式。</p>
       <div class="detail-actions">
         <a class="project-link" href="https://github.com/GSvegetable/gongshui-open-source/tree/main/projects/liquid-toggle" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.1c-3.1.67-3.76-1.32-3.76-1.32-.5-1.28-1.23-1.62-1.23-1.62-1.01-.69.08-.68.08-.68 1.12.08 1.7 1.15 1.7 1.15.99 1.69 2.6 1.2 3.23.92.1-.72.39-1.2.7-1.48-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.21 1.15-2.99-.12-.28-.5-1.42.11-2.95 0 0 .94-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.11-1.44 3.05-1.14 3.05-1.14.61 1.53.23 2.67.11 2.95.72.78 1.15 1.77 1.15 2.99 0 4.29-2.61 5.23-5.1 5.51.4.35.75 1.03.75 2.08v3.08c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg><span>查看项目</span><span class="link-arrow">↗</span></a>
         <a class="creator-link lab-link" href="https://gsvegetable.github.io/gongshui-open-source/liquid-toggle/" target="_blank" rel="noopener noreferrer" aria-label="打开水银液态开关独立体验"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5.5 9.2A2 2 0 0 0 6.2 21h11.6a2 2 0 0 0 1.7-2.8L14 9V3"/><path d="M8 15h8"/></svg><span>完整体验</span><span class="link-arrow">↗</span></a>
@@ -312,13 +312,13 @@
     </div></div>
     <section class="detail-feature">
       <div class="gallery-heading"><h2>金属表面，流体行为</h2><span>METABALL PHYSICS</span></div>
-      <p>开关主体由多个隐式场融合成连续水银表面。反射环境、边缘高光与细微抖动共同塑造金属质感；拖动时，主液滴会被拉长，撞上边缘后产生压缩与回弹，分离的小液滴则会短暂停留并自动回流。</p>
+      <p>开关主体由多个隐式场融合成连续水银表面。反射环境、边缘高光与细微抖动共同塑造金属质感；拖动时，主液滴会被拉长，撞上边缘后产生压缩与回弹。脉冲模式会在每次切换时注入惯性冲击，让水银涌动、挤压并回弹。</p>
       <p>渲染优先使用 WebGL2，物理以固定步长推进；停止操作且液滴归位后，动画循环会自动休眠。无法使用 WebGL2 时会切换到 Canvas 2D 的轻量外观，保留开关本身的操作。</p>
       <div class="detail-facts"><div><span>渲染方式</span><strong>WebGL2 · Metaballs</strong></div><div><span>物理系统</span><strong>120 Hz 固定步长</strong></div><div><span>输入方式</span><strong>点击 · 拖动 · 键盘</strong></div><div><span>组件形式</span><strong>零依赖 Web Component</strong></div></div>
     </section>
     <section class="embed-snippet" aria-labelledby="embed-liquid-toggle-title">
       <h2 id="embed-liquid-toggle-title">嵌入你的网页</h2>
-      <div class="code-block"><pre><code>&lt;script src="https://gsvegetable.github.io/gongshui-open-source/liquid-toggle/embed.js?v=1.6.2"&gt;&lt;/script&gt;</code></pre><button class="code-copy" type="button" data-copy-code>复制</button></div>
+      <div class="code-block"><pre><code>&lt;script src="https://gsvegetable.github.io/gongshui-open-source/liquid-toggle/embed.js?v=1.7.0"&gt;&lt;/script&gt;</code></pre><button class="code-copy" type="button" data-copy-code>复制</button></div>
       <p class="embed-note">默认嵌入完整交互预览。若需要直接使用组件，可加载 liquid-toggle.js 并在页面中放置 &lt;liquid-toggle&gt; 元素。</p>
     </section>
   </section>
