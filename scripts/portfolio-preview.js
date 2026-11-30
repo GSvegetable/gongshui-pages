@@ -192,7 +192,8 @@
   const liveReadySignals = {
     globe: 'gongshui:contributors-globe:ready',
     corridor: 'gongshui:bookmark-hall:ready',
-    liquid: 'gongshui:liquid-toggle:ready',\n    pressure: 'gongshui:pressure-button:ready'
+    liquid: 'gongshui:liquid-toggle:ready',
+    pressure: 'gongshui:pressure-button:ready'
   };
   window.addEventListener('message', event => {
     if (event.origin !== 'https://gsvegetable.github.io' || !event.data) return;
@@ -212,7 +213,8 @@
       'contributors-globe': 'globe',
       'bookmark-hall': 'corridor',
       'navigation-interaction': 'navigation',
-      'liquid-toggle': 'liquid'
+      'liquid-toggle': 'liquid',
+      'pressure-button': 'pressure'
     })[detail.kind];
     if (!kind || instances[kind] === detail.api) return;
     const mount = document.querySelector('[data-live-preview="' + kind + '"]');
