@@ -704,10 +704,6 @@ body #liquid-toggle-work-panel.work-detail > .liquid-detail-shell {
   visibility: visible !important;
   opacity: 1 !important;
 }
-body #liquid-toggle-work-panel.work-detail > .liquid-detail-shell > * {
-  display: block !important;
-  visibility: visible !important;
-}
 body #liquid-toggle-work-panel .liquid-version-switch,
 body #liquid-toggle-work-panel .liquid-mode-switch {
   display: grid !important;
