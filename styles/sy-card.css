@@ -1,20 +1,17 @@
-/* 3_sy 双轨卡片空间 —— 单一连续轨道 + 两个独立卡片窗口。
-   整个作品占两列、三行；中间一行保持空白，但轨道渲染不间断。 */
-
-.grid {
-  grid-auto-rows: var(--sy-grid-row-height, auto);
-}
+/* 3_sy 双轨卡片空间 · 独立横向舞台
+   不改变全站 grid 的列宽、行高或 gap。
+   两个窗口按普通 preview-card 的真实尺寸测量；场景内容与窗口一起横向滚动。 */
 
 .sy-card {
-  grid-column: span 2;
-  grid-row: span 3;
+  grid-column: 1 / -1;
+  grid-row: auto;
   position: relative;
-  align-self: stretch;
   display: block;
-  width: auto;
+  width: 100%;
+  height: var(--sy-stage-height, 560px);
   min-width: 0;
-  min-height: 0;
   max-height: none;
+  align-self: stretch;
   overflow: visible;
   padding: 0;
   border: 0;
@@ -24,18 +21,35 @@
   cursor: default;
 }
 
-/* One scene fills all three grid rows, so both rails remain physically continuous. */
-.sy-rail {
+/* 这是一整行独立舞台，不是网格卡片本身。横向滚动时场景、轨道和框一起移动。 */
+.sy-scroll {
   position: absolute;
   inset: 0;
-  z-index: 0;
-  overflow: hidden;
-  background: #090b0e;
-  border: 0;
-  border-radius: 0;
-  box-shadow: none;
+  width: 100%;
+  height: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  overscroll-behavior-y: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(245,236,217,.32) transparent;
+  touch-action: pan-x pan-y;
+  background: transparent;
 }
 
+.sy-scene {
+  position: relative;
+  width: max(100%, calc(var(--sy-slot-width, 280px) * 2 + var(--sy-scene-gap, 24px)));
+  height: 100%;
+  margin-inline: auto;
+  flex: 0 0 auto;
+  overflow: hidden;
+  background: transparent;
+  isolation: isolate;
+}
+
+/* 嵌入页面的 body / app / stage 均透明；只绘制真实轨道，不铺黑色画布。 */
 .sy-frame {
   position: absolute;
   inset: 0;
@@ -44,32 +58,35 @@
   height: 100%;
   border: 0;
   background: transparent;
+  pointer-events: none;
 }
 
-/* These are the two visible work-card frames. The middle grid row stays open. */
+/* 两个窗口严格使用普通作品卡片的实测宽高；中间区域不绘制任何底色。 */
 .sy-frame-outline {
   position: absolute;
   left: 0;
-  right: 0;
-  height: var(--sy-grid-row-height, 220px);
-  border: 2px solid #f5ecd9;
+  width: var(--sy-slot-width, 280px);
+  height: var(--sy-slot-height, 190px);
+  border: 2px solid #080808;
   border-radius: 3px;
+  background: transparent;
   box-shadow:
-    0 0 0 2px #080808,
-    5px 6px 0 rgba(0, 0, 0, .38);
+    inset 0 0 0 5px #f5ecd9,
+    0 8px 20px rgba(0,0,0,.12);
   pointer-events: none;
-  z-index: 2;
+  z-index: 3;
 }
 
 .sy-frame-outline--top { top: 0; }
-.sy-frame-outline--bottom { bottom: 0; }
+.sy-frame-outline--bottom {
+  top: calc((var(--sy-slot-height, 190px) + var(--sy-scene-gap, 24px)) * 2);
+}
 
-/* Compact controls stay attached to the same work without adding a fourth grid row. */
 .sy-info {
   position: absolute;
   right: 12px;
   bottom: 12px;
-  z-index: 4;
+  z-index: 5;
   display: flex;
   align-items: center;
   justify-content: flex-end;
@@ -78,14 +95,14 @@
   max-width: calc(100% - 24px);
   margin: 0;
   padding: 7px 8px;
-  border: 1px solid rgba(245, 236, 217, .22);
+  border: 1px solid rgba(245,236,217,.22);
   border-radius: 4px;
-  background: rgba(8, 10, 13, .78);
+  background: rgba(8,10,13,.82);
   color: #f5ecd9;
-  box-shadow: 0 5px 18px rgba(0, 0, 0, .22);
+  box-shadow: 0 5px 18px rgba(0,0,0,.22);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  pointer-events: none;
+  pointer-events: auto;
 }
 
 .sy-info .card-title {
@@ -95,85 +112,51 @@
   white-space: nowrap;
 }
 
-.sy-buttons {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  pointer-events: auto;
-}
+.sy-buttons { display:inline-flex; align-items:center; gap:6px; }
 
 .sy-state-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  min-height: 28px;
-  padding: 5px 8px;
-  border: 1px solid rgba(245, 236, 217, .42);
-  border-radius: 3px;
-  background: rgba(245, 236, 217, .94);
-  color: #211d15;
-  font: 900 9px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  letter-spacing: .8px;
-  cursor: pointer;
-  transition: transform 120ms ease, background 160ms ease, color 160ms ease;
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  min-height:28px;
+  padding:5px 8px;
+  border:1px solid rgba(245,236,217,.42);
+  border-radius:3px;
+  background:rgba(245,236,217,.94);
+  color:#211d15;
+  font:900 9px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  letter-spacing:.8px;
+  cursor:pointer;
+  transition:transform 120ms ease,background 160ms ease,color 160ms ease;
 }
-
-.sy-state-btn em {
-  font-style: normal;
-  font-size: 8px;
-  opacity: .58;
-}
-
-.sy-state-btn:hover { background: #fffaf0; }
-.sy-state-btn:active { transform: translateY(1px); }
-.sy-state-btn:focus-visible {
-  outline: 2px solid #f4bd3c;
-  outline-offset: 2px;
-}
-.sy-state-btn.is-active {
-  background: #f4bd3c;
-  color: #1b1405;
-  border-color: #f4bd3c;
-}
+.sy-state-btn em { font-style:normal; font-size:8px; opacity:.58; }
+.sy-state-btn:hover { background:#fffaf0; }
+.sy-state-btn:active { transform:translateY(1px); }
+.sy-state-btn:focus-visible { outline:2px solid #f4bd3c; outline-offset:2px; }
+.sy-state-btn.is-active { background:#f4bd3c; color:#1b1405; border-color:#f4bd3c; }
 
 .sy-code {
-  padding: 4px 6px;
-  border: 1px solid rgba(245, 236, 217, .3);
-  border-radius: 3px;
-  color: rgba(245, 236, 217, .76);
-  font: 800 8px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  letter-spacing: .8px;
-  white-space: nowrap;
+  padding:4px 6px;
+  border:1px solid rgba(245,236,217,.3);
+  border-radius:3px;
+  color:rgba(245,236,217,.76);
+  font:800 8px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  letter-spacing:.8px;
+  white-space:nowrap;
 }
 
-@media (max-width: 680px) {
-  .sy-info {
-    right: 8px;
-    bottom: 8px;
-    gap: 6px;
-    max-width: calc(100% - 16px);
-    padding: 6px;
-  }
-  .sy-info .card-title { display: none; }
-  .sy-state-btn {
-    min-height: 26px;
-    padding: 5px 6px;
-    font-size: 8px;
-    letter-spacing: .5px;
-  }
-  .sy-code { font-size: 7px; }
+@media (max-width:680px) {
+  .sy-info { right:8px; bottom:8px; gap:6px; max-width:calc(100% - 16px); padding:6px; }
+  .sy-info .card-title { display:none; }
+  .sy-state-btn { min-height:26px; padding:5px 6px; font-size:8px; letter-spacing:.5px; }
+  .sy-code { font-size:7px; }
 }
 
-@media (max-width: 390px) {
-  .sy-info { gap: 5px; }
-  .sy-state-btn { padding-inline: 5px; }
+@media (max-width:390px) {
+  .sy-info { gap:5px; }
+  .sy-state-btn { padding-inline:5px; }
 }
 
-/* A one-column viewport should still use the full available width. */
-@media (max-width: 560px) {
-  .sy-card { grid-column: span 2; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .sy-state-btn { transition: none; }
+@media (prefers-reduced-motion:reduce) {
+  .sy-state-btn { transition:none; }
 }
