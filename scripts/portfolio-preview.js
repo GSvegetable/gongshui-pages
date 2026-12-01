@@ -126,7 +126,13 @@
           pingPreview(frame);
         }, { once: true });
         frame.addEventListener('error', () => setMountState(mount, 'error', '作品画面加载失败'), { once: true });
-        watchVisibleMount(mount, () => setMountState(mount, 'error', '作品加载超时，请稍后重试'));
+        // Native lazy iframes may deliberately wait until they are much closer
+        // to the viewport than our observer's rootMargin. Do not start the
+        // 15s visibility timeout for load-on-document embeds: it can expire
+        // before the browser even schedules their navigation.
+        if (!frame.hasAttribute('data-ready-on-load')) {
+          watchVisibleMount(mount, () => setMountState(mount, 'error', '作品加载超时，请稍后重试'));
+        }
       } else {
         setMountState(mount, 'ready');
       }
