@@ -16,7 +16,6 @@
   <link rel="stylesheet" href="./styles/portfolio-works.css?v=2.0.6" />
   <link rel="stylesheet" href="./styles/responsive.css?v=1.0.4" />
   <link rel="stylesheet" href="./styles/daybreak-rail.css?v=2.5.0" />
-  <link rel="stylesheet" href="./styles/sy-card.css?v=1.7.0" />
   <link rel="stylesheet" href="./styles/detail-horizon.css?v=4.2.0" />
 <script src="./scripts/privacy-cleanup.js?v=1.0.0"></script>
 </head>
@@ -97,29 +96,12 @@
       </article>
 
       
-      <!-- 第六个作品：3_sy 双轨卡片空间。
-           单个连续场景横跨两列、三行；上方与下方各有一个独立卡片框，
-           中间完整留空一行，双轨在同一个 iframe 中连续穿过留白。
-           它没有 data-id，所以不进作品列表：点它不会展开、也没有详情面板。
-           源码归属 GSvegetable/gongshui-open-source/projects/3-sy；这里用嵌入模式 ?embed=1。 -->
-      <article class="preview-card sy-card" id="sy-card" aria-label="3_sy 双轨卡片空间">
-        <div class="sy-scroll" aria-label="双轨场景，可左右滑动查看完整轨道">
-          <div class="sy-scene">
-            <iframe class="sy-frame" title="3_sy 双轨卡片连续预览" src="https://gsvegetable.github.io/gongshui-open-source/3-sy/?embed=1" loading="lazy" referrerpolicy="no-referrer" tabindex="-1"></iframe>
-            <div class="sy-frame-outline sy-frame-outline--top" aria-hidden="true"></div>
-            <div class="sy-frame-outline sy-frame-outline--bottom" aria-hidden="true"></div>
-          </div>
+      <!-- 作品 7：双轨卡片空间。使用与其他作品相同的标准卡片结构。 -->
+      <article class="preview-card portfolio-card" id="dual-track-card-space-card" data-id="dual-track-card-space" data-tags="双轨 卡片 空间 交互 轨道" data-en="Dual-Track Card Space" data-detail="dual-track-card-space-panel" tabindex="0" aria-label="打开双轨卡片空间作品详情">
+        <div class="preview-mount">
+          <iframe class="portfolio-live-frame" src="https://gsvegetable.github.io/gongshui-open-source/3-sy/?embed=1" title="双轨卡片空间作品展示" loading="lazy" referrerpolicy="no-referrer" allow="fullscreen"></iframe>
         </div>
-
-        <div class="card-info sy-info">
-          <span class="card-title">3_sy 双轨卡片空间</span>
-          <div class="sy-buttons" role="group" aria-label="切换 3_sy 的空间状态">
-            <button type="button" class="sy-state-btn" data-index="0"><em>01</em>EDGE</button>
-            <button type="button" class="sy-state-btn" data-index="1"><em>02</em>LEFT</button>
-            <button type="button" class="sy-state-btn is-active" data-index="2" aria-pressed="true"><em>03</em>RIGHT</button>
-          </div>
-          <span class="sy-code" id="sy-code">ST-03 RIGHT</span>
-        </div>
+        <div class="card-info"><span class="card-title">双轨卡片空间</span></div>
       </article>
 
       <!-- 以后加新作品：整块复制上面的 <article class="preview-card">，改 id / data-id / 标题 / 内容；
@@ -152,6 +134,20 @@
   <section class="work-detail portfolio-detail" id="navigation-work-panel" role="dialog" aria-modal="true" aria-hidden="true">
   </section>
 
+
+  <section class="work-detail portfolio-detail" id="dual-track-card-space-panel" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="detail-overview">
+      <div class="detail-copy">
+        <h1>双轨卡片空间</h1>
+        <p class="english-title">DUAL-TRACK CARD SPACE</p>
+        <p class="detail-description">以两条连续轨道连接上下两个卡片窗口。切换不同空间状态，观察卡片沿轨道移动与定位。</p>
+        <div class="detail-actions">
+          <a class="project-link" href="https://gsvegetable.github.io/gongshui-open-source/3-sy/?embed=1" target="_blank" rel="noopener noreferrer">打开作品 <span class="link-arrow">↗</span></a>
+          <a class="creator-link" href="https://github.com/GSvegetable/gongshui-open-source/tree/main/projects/3-sy" target="_blank" rel="noopener noreferrer">查看源代码 ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <section class="work-detail portfolio-detail" id="liquid-toggle-work-panel" role="dialog" aria-modal="true" aria-hidden="true">
     <div class="liquid-detail-shell">
@@ -198,7 +194,6 @@
 
   <script src="./scripts/main.js?v=2.13.10"></script>
   <script src="./scripts/daybreak-rail.js?v=2.4.1"></script>
-  <script src="./scripts/sy-card.js?v=1.6.0"></script>
   <script src="./scripts/portfolio-actions.js?v=1.1.0"></script>
   <script src="./scripts/nav-history.js?v=1.0.0"></script>
   <script src="./scripts/compare.js?v=1.3.2"></script>
