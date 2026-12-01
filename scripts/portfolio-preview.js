@@ -320,7 +320,7 @@
   const liquidVersionNotes = {
     legacy: '原始版本 1.7.3：原样保留弹簧动力学、Metaball 融合场、拖尾与原有交互。',
     math: '数学版本 3.1.0：保留原有质量、动量、阻力、重力、表面张力与液滴碰撞模型。',
-    math2: '数学版本 2.0：加入自旋与角动量交换、自适应物理子步进，以及动能、势能和耗散能诊断。',
+    math2: '数学版本 2.0.4：改进银色金属反射、静止表面稳定性与自适应物理步进。',
     v4: '第四版 4.0.0：独立的弹簧驱动水银主体、液滴飞溅与回流、WebGL2 金属渲染及 Canvas 2D 兼容回退。'
   };
   document.querySelectorAll('[data-liquid-version]').forEach(button => {
