@@ -1289,3 +1289,25 @@ body.is-bookmarks #bookmarks-view {
   padding: 0 !important;
   background: #000 !important;
 }
+
+
+/* First-paint gallery layout guard.
+   The interactive column calculator runs near the end of the document. Never
+   let the browser paint the gallery as a single full-width column before it
+   has run: use the same responsive starting shape in CSS, then let JS refine it. */
+.grid {
+  grid-template-columns: repeat(var(--gallery-columns, auto-fit), minmax(min(100%, 280px), 1fr));
+}
+@media (max-width: 680px) {
+  .grid {
+    grid-template-columns: repeat(var(--gallery-columns, 2), minmax(0, 1fr));
+  }
+}
+@media (min-width: 681px) and (max-width: 1099px) {
+  .grid {
+    grid-template-columns: repeat(var(--gallery-columns, 3), minmax(0, 1fr));
+  }
+}
+@media (pointer: coarse) and (min-width: 681px) and (min-height: 600px) {
+  .grid { --gallery-columns: 3; }
+}
