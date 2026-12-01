@@ -117,6 +117,10 @@
       }
       if (frame) {
         frame.addEventListener('load', () => {
+          if (frame.hasAttribute('data-ready-on-load')) {
+            setMountState(mount, 'ready');
+            return;
+          }
           const label = mount.querySelector('.card-load-label');
           if (label && mount.classList.contains('is-loading')) label.textContent = '作品文档已载入，正在等待首帧';
           pingPreview(frame);
