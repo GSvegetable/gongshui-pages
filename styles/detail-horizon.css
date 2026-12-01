@@ -681,7 +681,10 @@ body .work-detail > * {
   display: none !important;
   content: none !important;
 }
-\n/* PRESSURE — restrained warm-metal accent for the tactile button study. */\nbody #pressure-button-work-panel { --px-accent:#e5b873; --px-accent-dim:#a47b43; }\n
+
+/* PRESSURE — restrained warm-metal accent for the tactile button study. */
+body #pressure-button-work-panel { --px-accent:#e5b873; --px-accent-dim:#a47b43; }
+
 
 /* Liquid Mercury Toggle — only the version and legacy-mode controls. */
 #liquid-toggle-work-panel .liquid-detail-shell{display:grid;gap:10px;padding:0}
@@ -711,3 +714,9 @@ body #liquid-toggle-work-panel .liquid-mode-switch {
 body #liquid-toggle-work-panel .liquid-mode-switch { grid-template-columns: repeat(3,minmax(0,1fr)); }
 body #liquid-toggle-work-panel .liquid-version-switch { grid-template-columns: repeat(3,minmax(0,1fr)); }
 body #liquid-toggle-work-panel .liquid-mode-section[hidden] { display: none !important; }
+
+
+/* Four-version selector: a balanced 2×2 grid keeps all labels readable. */
+body #liquid-toggle-work-panel .liquid-version-switch {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+}
