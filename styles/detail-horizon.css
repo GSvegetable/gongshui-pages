@@ -720,3 +720,37 @@ body #liquid-toggle-work-panel .liquid-mode-section[hidden] { display: none !imp
 body #liquid-toggle-work-panel .liquid-version-switch {
   grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
 }
+
+
+/* Mercury version selector — quiet fog-grey segmented tiles. */
+body #liquid-toggle-work-panel .liquid-version-switch{
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  gap:7px;padding:3px;border:1px solid rgba(190,200,216,.12);
+  border-radius:15px;background:rgba(190,200,216,.035);
+}
+body #liquid-toggle-work-panel .liquid-version-switch button{
+  min-height:62px;align-items:center;gap:7px;padding:9px 4px;
+  border:1px solid transparent;border-radius:11px;background:transparent;
+  color:#929baa;text-align:center;
+  transition:background .18s ease,border-color .18s ease,color .18s ease,transform .18s ease;
+}
+body #liquid-toggle-work-panel .liquid-version-switch button:hover{
+  border-color:rgba(205,215,230,.16);background:rgba(205,215,230,.055);
+}
+body #liquid-toggle-work-panel .liquid-version-switch button.is-active{
+  border-color:rgba(210,220,235,.22);
+  background:linear-gradient(155deg,rgba(210,220,235,.16),rgba(210,220,235,.075));
+  color:#f0f2f6;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 3px 12px rgba(0,0,0,.16);
+}
+body #liquid-toggle-work-panel .liquid-version-index{
+  color:#707b8c;font:600 8px/1 ui-monospace,monospace;letter-spacing:.12em;
+}
+body #liquid-toggle-work-panel .liquid-version-switch button.is-active .liquid-version-index{color:#cbd2de}
+body #liquid-toggle-work-panel .liquid-version-name{
+  font-size:11px;font-weight:650;line-height:1.2;white-space:nowrap;
+}
+@media(max-width:380px){
+  body #liquid-toggle-work-panel .liquid-version-switch{gap:4px}
+  body #liquid-toggle-work-panel .liquid-version-switch button{min-height:58px;padding:8px 2px}
+  body #liquid-toggle-work-panel .liquid-version-name{font-size:10px}
+}
