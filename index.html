@@ -17,6 +17,7 @@
   <link rel="stylesheet" href="./styles/responsive.css?v=1.0.4" />
   <link rel="stylesheet" href="./styles/daybreak-rail.css?v=2.5.0" />
   <link rel="stylesheet" href="./styles/detail-horizon.css?v=4.2.4" />
+  <link rel="stylesheet" href="./styles/liquid-panel.css?v=1.0.0" />
 <script src="./scripts/privacy-cleanup.js?v=1.0.0"></script>
 </head>
 <body>
@@ -151,6 +152,49 @@
   </section>
 
   <section class="work-detail portfolio-detail" id="liquid-toggle-work-panel" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="lp-shell">
+      <header class="lp-head">
+        <p class="lp-eyebrow">LIQUID MERCURY TOGGLE</p>
+        <h2 class="lp-title">水银液态开关</h2>
+        <p class="lp-sub">液态金属 · 实时物理交互</p>
+      </header>
+
+      <section class="lp-live" aria-label="实时状态">
+        <div class="lp-live-head"><span class="lp-label">LIVE</span><i class="lp-pulse" aria-hidden="true"></i></div>
+        <div class="lp-tube" data-lp-tube data-on="false" aria-hidden="true"><i class="lp-blob"></i></div>
+        <dl class="lp-stats" aria-live="polite">
+          <div><dt>状态</dt><dd data-lp-state data-on="false">OFF</dd></div>
+          <div><dt>切换</dt><dd data-lp-count>0</dd></div>
+          <div><dt>引擎</dt><dd data-lp-engine>2.0.4</dd></div>
+        </dl>
+      </section>
+
+      <section class="lp-block" aria-label="引擎版本">
+        <h3 class="lp-label">ENGINE · 引擎版本</h3>
+        <div class="lp-engines" role="group" aria-label="引擎版本">
+          <button class="lp-engine" type="button" data-liquid-version="legacy" aria-pressed="false"><b>原始版</b><span>1.7.3</span></button>
+          <button class="lp-engine" type="button" data-liquid-version="math" aria-pressed="false"><b>数学版</b><span>3.1.0</span></button>
+          <button class="lp-engine is-active" type="button" data-liquid-version="math2" aria-pressed="true"><b>数学版</b><span>2.0.4</span></button>
+          <button class="lp-engine" type="button" data-liquid-version="v4" aria-pressed="false"><b>第四版</b><span>4.0.0</span></button>
+        </div>
+        <p class="lp-note" id="liquid-version-note">数学版本 2.0.4：改进银色金属反射、静止表面稳定性与自适应物理步进。</p>
+      </section>
+
+      <section class="lp-block" id="liquid-mode-controls" aria-label="原始版模式" hidden>
+        <h3 class="lp-label">MODE · 原始版模式</h3>
+        <div class="lp-modes" role="group" aria-label="原始版模式">
+          <button class="lp-mode is-active" type="button" data-liquid-mode="return" aria-pressed="true">回流</button>
+          <button class="lp-mode" type="button" data-liquid-mode="pulse" aria-pressed="false">脉冲</button>
+          <button class="lp-mode" type="button" data-liquid-mode="gyro" aria-pressed="false">陀螺仪</button>
+        </div>
+        <p class="lp-note" id="liquid-mode-note">自动回流：飞溅液滴短暂停留后回到开关主体。</p>
+      </section>
+
+      <nav class="lp-actions" aria-label="作品链接">
+        <a class="lp-btn lp-btn-primary" href="https://github.com/GSvegetable/gongshui-open-source/tree/main/projects/liquid-toggle" target="_blank" rel="noopener noreferrer">查看源码 <span aria-hidden="true">↗</span></a>
+        <button class="lp-btn" type="button" data-lp-contributors>查看贡献者</button>
+      </nav>
+    </div>
   </section>
 
     <div class="work-extras" id="work-extras" hidden>
@@ -176,7 +220,7 @@
     </button>
   </div>
   <!-- v2.13.3: reliable globe theme control and touch-feedback cleanup -->
-  <div class="site-version" aria-label="网站版本">v2.24.9</div>
+  <div class="site-version" aria-label="网站版本">v2.25.0</div>
 
   <script src="./scripts/main.js?v=2.13.10"></script>
   <script src="./scripts/daybreak-rail.js?v=2.4.1"></script>
@@ -195,5 +239,6 @@
 
 
   <script src="./scripts/portfolio-preview.js?v=2.6.3"></script>
+  <script src="./scripts/liquid-panel.js?v=1.0.0"></script>
 </body>
 </html>
