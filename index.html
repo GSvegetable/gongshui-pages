@@ -166,6 +166,42 @@
         </div>
       </div>
     </div>
+    <section class="liquid-embed-builder" aria-labelledby="liquid-embed-title">
+      <div class="liquid-embed-heading">
+        <span class="liquid-embed-kicker">EMBED / INTEGRATION</span>
+        <h2 id="liquid-embed-title">把水银开关嵌入你的网站</h2>
+        <p>不用下载源码，也不用安装依赖。选择版本和参数，复制下面两行代码，粘贴到网页中即可使用。</p>
+      </div>
+      <div class="liquid-embed-options">
+        <label>作品版本
+          <select id="liquid-embed-version">
+            <option value="legacy">原始版本 · 1.7.3</option>
+            <option value="math">数学版本 · 3.1.0</option>
+            <option value="math2" selected>数学版本 2.0 · 2.0.4</option>
+            <option value="v4">第四版 · 4.0.0</option>
+          </select>
+        </label>
+        <label>宽度
+          <input id="liquid-embed-width" type="text" value="100%" maxlength="32" spellcheck="false">
+        </label>
+        <label>高度
+          <input id="liquid-embed-height" type="text" value="180px" maxlength="32" spellcheck="false">
+        </label>
+        <label>高光颜色
+          <input id="liquid-embed-glow" type="color" value="#cbd5e1">
+        </label>
+      </div>
+      <div class="liquid-embed-toggles">
+        <label><input id="liquid-embed-checked" type="checkbox"> 初始开启</label>
+        <label><input id="liquid-embed-disabled" type="checkbox"> 禁用交互</label>
+      </div>
+      <div class="liquid-embed-code-head">
+        <span>HTML / EMBED CODE</span>
+        <button type="button" id="liquid-embed-copy">复制代码</button>
+      </div>
+      <textarea id="liquid-embed-code" readonly spellcheck="false" aria-label="可复制的水银开关嵌入代码"></textarea>
+      <p class="liquid-embed-footnote" id="liquid-embed-status" aria-live="polite">代码会随上方参数自动更新。容器宽高也可以在你自己的网站 CSS 中继续调整。</p>
+    </section>
   </section>
 
     <div class="work-extras" id="work-extras" hidden>
