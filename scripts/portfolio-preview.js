@@ -376,6 +376,70 @@
   });
   syncLiquidModeVisibility(pendingLiquidVersion);
 
+  // Live embed-code builder for the Liquid Mercury detail panel.
+  const liquidEmbedFields = {
+    version: document.getElementById('liquid-embed-version'),
+    width: document.getElementById('liquid-embed-width'),
+    height: document.getElementById('liquid-embed-height'),
+    glow: document.getElementById('liquid-embed-glow'),
+    checked: document.getElementById('liquid-embed-checked'),
+    disabled: document.getElementById('liquid-embed-disabled'),
+    code: document.getElementById('liquid-embed-code'),
+    copy: document.getElementById('liquid-embed-copy'),
+    status: document.getElementById('liquid-embed-status')
+  };
+  const safeEmbedDimension = (value, fallback) => {
+    const clean = String(value || '').trim();
+    return /^(auto|[0-9]+(?:\.[0-9]+)?(?:px|%|vw|vh|rem|em))$/i.test(clean) ? clean : fallback;
+  };
+  const refreshLiquidEmbedCode = () => {
+    const f = liquidEmbedFields;
+    if (!f.code || !f.version || !f.width || !f.height || !f.glow) return;
+    const version = ['legacy','math','math2','v4'].includes(f.version.value) ? f.version.value : 'math2';
+    const width = safeEmbedDimension(f.width.value, '100%');
+    const height = safeEmbedDimension(f.height.value, '180px');
+    const attrs = [
+      'data-target="mercury-toggle-embed"',
+      'data-engine="' + version + '"',
+      'data-width="' + width + '"',
+      'data-height="' + height + '"',
+      'data-glow="' + f.glow.value + '"'
+    ];
+    if (f.checked && f.checked.checked) attrs.push('data-checked="true"');
+    if (f.disabled && f.disabled.checked) attrs.push('data-disabled="true"');
+    f.code.value = '<div id="mercury-toggle-embed"></div>\n' +
+      '<script src="https://gsvegetable.github.io/gongshui-open-source/liquid-toggle/embed.js" ' +
+      attrs.join(' ') + '></script>';
+  };
+  Object.values(liquidEmbedFields).forEach(field => {
+    if (field && field.addEventListener && field !== liquidEmbedFields.code && field !== liquidEmbedFields.copy && field !== liquidEmbedFields.status) {
+      field.addEventListener('input', refreshLiquidEmbedCode);
+      field.addEventListener('change', refreshLiquidEmbedCode);
+    }
+  });
+  if (liquidEmbedFields.copy) liquidEmbedFields.copy.addEventListener('click', async () => {
+    const f = liquidEmbedFields;
+    if (!f.code) return;
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(f.code.value);
+      } else {
+        f.code.focus();
+        f.code.select();
+        if (!document.execCommand('copy')) throw new Error('copy failed');
+      }
+      if (f.status) f.status.textContent = '已复制。把代码粘贴到你网页的 HTML 中即可显示水银开关。';
+      f.copy.textContent = '已复制';
+      window.setTimeout(() => { f.copy.textContent = '复制代码'; }, 1600);
+    } catch (_) {
+      f.code.focus();
+      f.code.select();
+      if (f.status) f.status.textContent = '自动复制不可用，代码已选中，请手动复制。';
+    }
+  });
+  refreshLiquidEmbedCode();
+
+
   // Preserve the website's existing main.js integration point; it now delegates
   // to the independent component API rather than reaching into the artwork iframe.
   window.siteGlobe = {
