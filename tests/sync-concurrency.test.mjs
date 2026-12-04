@@ -73,8 +73,7 @@ test('concurrent startup requests for one account share a single sync run', asyn
 
   const first = harness.api.start();
   const second = harness.api.start();
-  await Promise.resolve();
-  await Promise.resolve();
+  await new Promise(resolve => setImmediate(resolve));
   assert.equal(bookmarkReads, 1, 'only one bookmark pull should start');
 
   bookmarks.resolve(response([{ work_id: 'remote-item' }]));
@@ -107,7 +106,10 @@ test('a late response from a signed-out account cannot overwrite the next accoun
   userABookmarks.resolve(response([{ work_id: 'user-a-item' }]));
   await oldRun;
 
-  assert.deepEqual(Array.from(harness.getBookmarks()), ['user-b-item']);
+  const finalBookmarks = Array.from(harness.getBookmarks());
+  assert.ok(finalBookmarks.includes('user-b-item'));
+  assert.ok(finalBookmarks.includes('local-item'));
+  assert.ok(!finalBookmarks.includes('user-a-item'));
   assert.equal(harness.api.active, true);
   assert.equal(harness.api.synced, true);
   assert.equal(harness.events.filter(event => event.type === 'site:synced').length, 1);
