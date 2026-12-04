@@ -73,6 +73,8 @@ test('concurrent startup requests for one account share a single sync run', asyn
 
   const first = harness.api.start();
   const second = harness.api.start();
+  await Promise.resolve();
+  await Promise.resolve();
   assert.equal(bookmarkReads, 1, 'only one bookmark pull should start');
 
   bookmarks.resolve(response([{ work_id: 'remote-item' }]));
