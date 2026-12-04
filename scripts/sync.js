@@ -168,30 +168,33 @@
     // 收藏：本地先改，再同步到云端
     async setBookmark(workId, on) {
       if (!state.active || state.limited) return;
+      const userId = state.userId;
       try {
-        if (on) await pushBookmarks([workId]);
+        if (on) await pushBookmarks([workId], userId);
         else await removeBookmark(workId);
+        if (state.userId !== userId) return;
         // 基线跟着一起改，否则下一次同步会把它当成"本地新增"再传一遍
-        const base = readBaseline();
+        const base = readBaseline(userId);
         const next = on
           ? base.concat(base.indexOf(workId) === -1 ? [workId] : [])
           : base.filter(id => id !== workId);
-        writeBaseline(next);
+        writeBaseline(next, userId);
         state.error = null;
       } catch (error) {
-        state.error = error.message;
+        if (state.userId === userId) state.error = error.message;
       }
     },
 
     // 偏好：把本地当前值整份写上去（jsonb 覆盖写）
     async patchPrefs(patch) {
       if (!state.active || state.limited) return;
+      const userId = state.userId;
       try {
         const merged = Object.assign(readLocalPrefs(), patch || {});
-        await savePrefs(merged);
-        state.error = null;
+        await savePrefs(merged, userId);
+        if (state.userId === userId) state.error = null;
       } catch (error) {
-        state.error = error.message;
+        if (state.userId === userId) state.error = error.message;
       }
     },
 
