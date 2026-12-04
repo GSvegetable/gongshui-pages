@@ -36,12 +36,12 @@
   // 三方对比（本地 / 云端 / 上次快照）才能分清
   // 「本地新增」和「云端已删」——只比两方的话，
   // 云端删掉的东西会被本地当成新增再传回去，删除就永远传不过来。
-  const baselineKey = () => 'site-sync-baseline:' + (state.userId || 'anonymous');
-  const readBaseline = () => {
-    try { return JSON.parse(localStorage.getItem(baselineKey()) || '[]'); } catch (_) { return []; }
+  const baselineKey = userId => 'site-sync-baseline:' + (userId || 'anonymous');
+  const readBaseline = (userId = state.userId) => {
+    try { return JSON.parse(localStorage.getItem(baselineKey(userId)) || '[]'); } catch (_) { return []; }
   };
-  const writeBaseline = list => {
-    try { localStorage.setItem(baselineKey(), JSON.stringify(list)); } catch (_) {}
+  const writeBaseline = (list, userId = state.userId) => {
+    try { localStorage.setItem(baselineKey(userId), JSON.stringify(list)); } catch (_) {}
   };
 
   const rest = async (path, options = {}) => {
@@ -85,12 +85,12 @@
     return (rows || []).map(row => row.work_id);
   };
 
-  const pushBookmarks = async ids => {
+  const pushBookmarks = async (ids, userId = state.userId) => {
     if (!ids.length) return;
     await rest('user_bookmarks', {
       method: 'POST',
       headers: { Prefer: 'resolution=ignore-duplicates,return=minimal' },
-      body: ids.map(work_id => ({ user_id: state.userId, work_id }))
+      body: ids.map(work_id => ({ user_id: userId, work_id }))
     });
   };
 
@@ -143,15 +143,21 @@
     return (rows && rows[0] && rows[0].data) || {};
   };
 
-  const savePrefs = async prefs => {
+  const savePrefs = async (prefs, userId = state.userId) => {
     await rest('user_preferences', {
       method: 'POST',
       headers: { Prefer: 'resolution=merge-duplicates,return=minimal' },
-      body: { user_id: state.userId, data: prefs }
+      body: { user_id: userId, data: prefs }
     });
   };
 
   /* ---------- 对外接口 ---------- */
+
+  // A login restore and an auth-state notification can arrive together.
+  // Share one run per user and invalidate it immediately when the account changes.
+  let startPromise = null;
+  let startUserId = null;
+  let runRevision = 0;
 
   const api = {
     get active() { return state.active; },
@@ -162,91 +168,130 @@
     // 收藏：本地先改，再同步到云端
     async setBookmark(workId, on) {
       if (!state.active || state.limited) return;
+      const userId = state.userId;
       try {
-        if (on) await pushBookmarks([workId]);
+        if (on) await pushBookmarks([workId], userId);
         else await removeBookmark(workId);
+        if (state.userId !== userId) return;
         // 基线跟着一起改，否则下一次同步会把它当成"本地新增"再传一遍
-        const base = readBaseline();
+        const base = readBaseline(userId);
         const next = on
           ? base.concat(base.indexOf(workId) === -1 ? [workId] : [])
           : base.filter(id => id !== workId);
-        writeBaseline(next);
+        writeBaseline(next, userId);
         state.error = null;
       } catch (error) {
-        state.error = error.message;
+        if (state.userId === userId) state.error = error.message;
       }
     },
 
     // 偏好：把本地当前值整份写上去（jsonb 覆盖写）
     async patchPrefs(patch) {
       if (!state.active || state.limited) return;
+      const userId = state.userId;
       try {
         const merged = Object.assign(readLocalPrefs(), patch || {});
-        await savePrefs(merged);
-        state.error = null;
+        await savePrefs(merged, userId);
+        if (state.userId === userId) state.error = null;
       } catch (error) {
-        state.error = error.message;
+        if (state.userId === userId) state.error = error.message;
       }
     },
 
-    // 登录后拉一次：远端为准，本地多出来的补上去
-    async start() {
-      if (!cloud || !window.siteAuth) return;
+    // 登录后拉一次：同一账号只允许一轮同步提交，旧账号的晚到结果不能污染新账号。
+    start() {
+      if (!cloud || !window.siteAuth) return Promise.resolve();
       const user = window.siteAuth.getUser();
-      if (!user || !user.id || user.id === 'local:' + user.email) return;
+      if (!user || !user.id || user.id === 'local:' + user.email) return Promise.resolve();
 
-      state.userId = user.id;
+      if (startPromise && startUserId === user.id) return startPromise;
+
+      const userId = user.id;
+      const revision = ++runRevision;
+      const isCurrent = () => revision === runRevision
+        && state.userId === userId
+        && window.siteAuth.getUser()?.id === userId;
+
+      startUserId = userId;
+      state.userId = userId;
       state.active = true;
+      state.synced = false;
+      state.limited = false;
+      state.error = null;
 
-      // 被风控标记的账号：不碰云端（数据库那边也会拦，这里只是别白费力气）
-      if (window.siteRisk && typeof window.siteRisk.status === 'function') {
-        const risky = await window.siteRisk.status();
-        if (risky) {
-          state.limited = true;
+      const run = (async () => {
+        try {
+          // 被风控标记的账号：不碰云端（数据库那边也会拦，这里只是别白费力气）
+          if (window.siteRisk && typeof window.siteRisk.status === 'function') {
+            const risky = await window.siteRisk.status();
+            if (!isCurrent()) return;
+            if (risky) {
+              state.limited = true;
+              state.active = false;
+              return;
+            }
+          }
+
+          const remote = await pullBookmarks();
+          if (!isCurrent()) return;
+          const local = (typeof AppState !== 'undefined' && AppState.bookmarks) ? AppState.bookmarks.slice() : [];
+          const base = readBaseline(userId);
+
+          // 本地有、云端没有的，分两类：
+          //   快照里有 → 别人那边把它删了，跟着删（删除得以跨设备传播）
+          //   快照里没有 → 本地新增，往云端补传
+          const localOnly = local.filter(id => remote.indexOf(id) === -1);
+          const fresh = localOnly.filter(id => base.indexOf(id) === -1);
+          const deletedRemotely = localOnly.filter(id => base.indexOf(id) !== -1);
+          if (fresh.length) {
+            await pushBookmarks(fresh, userId);
+            if (!isCurrent()) return;
+          }
+
+          const merged = remote.concat(fresh);
+          if (!isCurrent()) return;
+          if (typeof AppState !== 'undefined') AppState.bookmarks = merged;
+          if (typeof saveBookmarks === 'function') saveBookmarks();
+          writeBaseline(merged, userId);
+
+          const remotePrefs = await pullPrefs();
+          if (!isCurrent()) return;
+          applyLocalPrefs(remotePrefs);
+
+          // 本地有、远端没有的偏好，补上去
+          const localPrefs = readLocalPrefs();
+          const missing = {};
+          Object.keys(PREF_KEYS).forEach(name => {
+            if (localPrefs[name] != null && remotePrefs[name] == null) missing[name] = localPrefs[name];
+          });
+          if (Object.keys(missing).length) {
+            await savePrefs(Object.assign({}, remotePrefs, missing), userId);
+            if (!isCurrent()) return;
+          }
+
+          state.error = null;
+          state.synced = true;
+          window.dispatchEvent(new CustomEvent('site:synced', { detail: { bookmarks: merged, deletedRemotely } }));
+        } catch (error) {
+          if (!isCurrent()) return;
+          state.error = error && error.message ? error.message : '同步失败';
           state.active = false;
-          return;
         }
-      }
+      })();
 
-      try {
-        const remote = await pullBookmarks();
-        const local = (typeof AppState !== 'undefined' && AppState.bookmarks) ? AppState.bookmarks.slice() : [];
-        const base = readBaseline();
-
-        // 本地有、云端没有的，分两类：
-        //   快照里有 → 别人那边把它删了，跟着删（删除得以跨设备传播）
-        //   快照里没有 → 本地新增，往云端补传
-        const localOnly = local.filter(id => remote.indexOf(id) === -1);
-        const fresh = localOnly.filter(id => base.indexOf(id) === -1);
-        const deletedRemotely = localOnly.filter(id => base.indexOf(id) !== -1);
-        if (fresh.length) await pushBookmarks(fresh);
-
-        const merged = remote.concat(fresh);
-        if (typeof AppState !== 'undefined') AppState.bookmarks = merged;
-        if (typeof saveBookmarks === 'function') saveBookmarks();
-        writeBaseline(merged);
-
-        const remotePrefs = await pullPrefs();
-        applyLocalPrefs(remotePrefs);
-
-        // 本地有、远端没有的偏好，补上去
-        const localPrefs = readLocalPrefs();
-        const missing = {};
-        Object.keys(PREF_KEYS).forEach(name => {
-          if (localPrefs[name] != null && remotePrefs[name] == null) missing[name] = localPrefs[name];
-        });
-        if (Object.keys(missing).length) await savePrefs(Object.assign({}, remotePrefs, missing));
-
-        state.error = null;
-        state.synced = true;
-        window.dispatchEvent(new CustomEvent('site:synced', { detail: { bookmarks: merged, deletedRemotely } }));
-      } catch (error) {
-        state.error = error.message;
-        state.active = false;
-      }
+      startPromise = run;
+      return run.finally(() => {
+        if (startPromise === run) {
+          startPromise = null;
+          startUserId = null;
+        }
+      });
     },
 
     stop() {
+      ++runRevision;
+      startPromise = null;
+      startUserId = null;
       state.active = false;
       state.synced = false;
       state.limited = false;
