@@ -62,8 +62,8 @@ test('concurrent startup requests for one account share a single sync run', asyn
   const bookmarks = deferred();
   let bookmarkReads = 0;
   const harness = createHarness({
-    fetchImpl: async url => {
-      if (String(url).includes('user_bookmarks')) {
+    fetchImpl: async (url, options = {}) => {
+      if (String(url).includes('user_bookmarks') && (!options.method || options.method === 'GET')) {
         bookmarkReads++;
         return bookmarks.promise;
       }
