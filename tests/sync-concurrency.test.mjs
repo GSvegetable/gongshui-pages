@@ -79,7 +79,7 @@ test('concurrent startup requests for one account share a single sync run', asyn
   bookmarks.resolve(response([{ work_id: 'remote-item' }]));
   await Promise.all([first, second]);
   assert.equal(bookmarkReads, 1);
-  assert.deepEqual(Array.from(harness.getBookmarks()), ['remote-item']);
+  assert.deepEqual(Array.from(harness.getBookmarks()), ['remote-item', 'local-item']);
   assert.equal(harness.api.synced, true);
 });
 
