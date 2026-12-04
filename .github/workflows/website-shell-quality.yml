@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - "index.html"
+      - "vercel.json"
       - "scripts/portfolio-preview.js"
       - "styles/portfolio-works.css"
       - "docs/ARCHITECTURE.md"
@@ -12,6 +13,7 @@ on:
     branches: [main]
     paths:
       - "index.html"
+      - "vercel.json"
       - "scripts/portfolio-preview.js"
       - "styles/portfolio-works.css"
       - "docs/ARCHITECTURE.md"
@@ -51,3 +53,34 @@ jobs:
           ! grep -q 'styles/bookmarks-corridor.css' index.html
           grep -q 'id="bookmarks-view"' index.html
           ! grep -q 'data-nav-sample=' index.html
+      - name: Verify deployed Content Security Policy allows required embeds
+        run: |
+          node --input-type=module <<'NODE'
+          import { readFileSync } from 'node:fs';
+
+          const config = JSON.parse(readFileSync('vercel.json', 'utf8'));
+          const globalHeaders = config.headers.find((entry) => entry.source === '/(.*)')?.headers ?? [];
+          const policy = globalHeaders.find((header) => header.key.toLowerCase() === 'content-security-policy')?.value ?? '';
+          const directives = Object.fromEntries(
+            policy.split(';').map((part) => {
+              const [name, ...values] = part.trim().split(/\s+/);
+              return [name, values];
+            })
+          );
+
+          const requiredOrigin = 'https://gsvegetable.github.io';
+          for (const directive of ['script-src', 'frame-src']) {
+            if (!directives[directive]?.includes(requiredOrigin)) {
+              console.error(`FAIL ${directive} must allow ${requiredOrigin}`);
+              process.exitCode = 1;
+            } else {
+              console.log(`PASS ${directive} allows required project origin`);
+            }
+          }
+
+          const html = readFileSync('index.html', 'utf8');
+          if (!html.includes(requiredOrigin)) {
+            console.error('FAIL index.html no longer references the expected project origin');
+            process.exitCode = 1;
+          }
+          NODE
