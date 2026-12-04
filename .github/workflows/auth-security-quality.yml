@@ -7,6 +7,8 @@ on:
       - "scripts/login-page.js"
       - "scripts/risk.js"
       - "scripts/fingerprint.js"
+      - "scripts/sync.js"
+      - "tests/sync-concurrency.test.mjs"
       - "supabase/functions/**"
       - "supabase/migrations/**"
       - ".github/workflows/auth-security-quality.yml"
@@ -31,6 +33,8 @@ jobs:
           node --check scripts/login-page.js
           node --check scripts/risk.js
           node --check scripts/fingerprint.js
+          node --check scripts/sync.js
+          node --test tests/sync-concurrency.test.mjs
       - name: Type-check authentication Edge Functions
         run: |
           deno check supabase/functions/link-account/index.ts
