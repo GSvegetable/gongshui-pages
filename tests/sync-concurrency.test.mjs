@@ -97,6 +97,7 @@ test('a late response from a signed-out account cannot overwrite the next accoun
   });
 
   const oldRun = harness.api.start();
+  await new Promise(resolve => setImmediate(resolve));
   harness.setUser({ id: 'user-b', email: 'b@example.com' });
   harness.api.stop();
   const newRun = harness.api.start();
