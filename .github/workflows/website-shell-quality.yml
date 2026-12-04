@@ -63,7 +63,7 @@ jobs:
           const policy = globalHeaders.find((header) => header.key.toLowerCase() === 'content-security-policy')?.value ?? '';
           const directives = Object.fromEntries(
             policy.split(';').map((part) => {
-              const [name, ...values] = part.trim().split(/\\s+/);
+              const [name, ...values] = part.trim().split(/\s+/);
               return [name, values];
             })
           );
