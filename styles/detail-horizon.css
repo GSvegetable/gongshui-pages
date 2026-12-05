@@ -676,8 +676,7 @@ body .work-detail::-webkit-scrollbar-thumb {
   border: 0 !important;
 }
 body .work-detail::before,
-body .work-detail::after,
-body .work-detail > * {
+body .work-detail::after {
   display: none !important;
   content: none !important;
 }
