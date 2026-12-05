@@ -79,6 +79,7 @@
       if (pendingScene === scene) {
         pendingScene = null;
         selected = activeScene;
+        try { localStorage.setItem(storageKey, activeScene); } catch (_) {}
         updateButtons(activeScene);
       }
       if (preloadWaitingFor === scene) {
@@ -119,6 +120,7 @@
       next.classList.add('is-visible');
       sendActive(scene);
       updateButtons(scene);
+      try { localStorage.setItem(storageKey, scene); } catch (_) {}
       return;
     }
 
@@ -179,7 +181,6 @@
     if (!valid.has(scene)) return;
     selected = scene;
     updateButtons(scene);
-    try { localStorage.setItem(storageKey, scene); } catch (_) {}
     activate(scene);
   }));
 
