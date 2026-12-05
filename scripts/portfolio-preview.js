@@ -69,12 +69,12 @@
       loader.querySelector('.card-load-label').textContent = message || '暂时无法载入，请稍后重试';
     }
   };
-  const watchVisibleMount = (mount, onTimeout) => {
+  const watchVisibleMount = (mount, onTimeout, delay = 15000) => {
     let started = false;
     const start = () => {
       if (started || mount.classList.contains('is-loaded')) return;
       started = true;
-      loadingTimers.set(mount, window.setTimeout(onTimeout, 15000));
+      loadingTimers.set(mount, window.setTimeout(onTimeout, delay));
     };
     if (!('IntersectionObserver' in window)) { start(); return; }
     const observer = new IntersectionObserver(entries => {
@@ -112,27 +112,31 @@
       const frame = mount.querySelector('iframe');
       getLoader(mount);
       if (live) {
-        watchVisibleMount(mount, () => setMountState(mount, 'error', '作品初始化超时，请刷新页面重试'));
+        watchVisibleMount(mount, () => setMountState(mount, 'error', '作品初始化超时，请刷新页面重试'), 25000);
         return; // Live embeds report readiness through gongshui:embed:ready.
       }
       if (frame) {
+        const needsHandshake = frame.matches('[data-pds-preview], [data-composition-frame]');
         frame.addEventListener('load', () => {
-          if (frame.hasAttribute('data-ready-on-load')) {
+          // Only the two host-controlled pixel previews need a postMessage
+          // handshake. Ordinary standalone pages (including pure-black Red)
+          // are ready as soon as their iframe document fires load.
+          if (frame.hasAttribute('data-ready-on-load') || !needsHandshake) {
             setMountState(mount, 'ready');
             return;
           }
           const label = mount.querySelector('.card-load-label');
-          if (label && mount.classList.contains('is-loading')) label.textContent = '作品文档已载入，正在等待首帧';
+          if (label && mount.classList.contains('is-loading')) label.textContent = '作品文档已载入，正在确认画面就绪';
           pingPreview(frame);
         }, { once: true });
         frame.addEventListener('error', () => setMountState(mount, 'error', '作品画面加载失败'), { once: true });
-        // Native lazy iframes may deliberately wait until they are much closer
-        // to the viewport than our observer's rootMargin. Do not start the
-        // 15s visibility timeout for load-on-document embeds: it can expire
-        // before the browser even schedules their navigation.
-        if (!frame.hasAttribute('data-ready-on-load')) {
-          watchVisibleMount(mount, () => setMountState(mount, 'error', '作品加载超时，请稍后重试'));
-        }
+        // Ordinary documents get a longer navigation window. Only PDS / Orbit
+        // wait for their explicit ready message after document load.
+        watchVisibleMount(
+          mount,
+          () => setMountState(mount, 'error', needsHandshake ? '作品初始化超时，请稍后重试' : '作品文档加载超时，请检查网络后重试'),
+          needsHandshake ? 25000 : 35000
+        );
       } else {
         setMountState(mount, 'ready');
       }
@@ -144,7 +148,6 @@
     v4: 'https://gsvegetable.github.io/gongshui-open-source/chrome-cube/',
     v3: 'https://gsvegetable.github.io/gongshui-open-source/chrome-cube/versions/v3/'
   };
-  const chromeCubeProjectLink = document.querySelector('#chrome-cube-work-panel .project-link');
   document.querySelectorAll('[data-chrome-cube-version]').forEach(button => {
     button.addEventListener('click', () => {
       const version = button.dataset.chromeCubeVersion === 'v3' ? 'v3' : 'v4';
@@ -157,11 +160,6 @@
         item.classList.toggle('is-active', active);
         item.setAttribute('aria-pressed', String(active));
       });
-      if (chromeCubeProjectLink) {
-        chromeCubeProjectLink.href = chromeCubeLinks[version];
-        const label = version === 'v4' ? '打开当前版本 V4' : '打开历史版本 V3';
-        chromeCubeProjectLink.innerHTML = label + ' <span class="link-arrow">↗</span>';
-      }
     });
   });
 
