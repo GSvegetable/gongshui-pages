@@ -7,7 +7,7 @@
 
   /* ★ 全站动画的唯一节奏：卡片、遮罩、详情面板、导航、搜索框全部读这两个值。
      JS 也是从这里读的，所以大家永远同速度、同节奏。想整体变快/变慢，只改这里。 */
-  --dur: 460ms;
+  --dur: 300ms;
   --ease: cubic-bezier(.22, .8, .2, 1);
   --site-search-w: 380px;
 }
@@ -293,7 +293,7 @@ main { min-height: calc(100vh + 420px); padding: 94px 24px 180px; }
   border: 0;
   background: transparent;
   opacity: 0;
-  transition: opacity var(--dur) var(--ease);
+  transition: opacity 140ms ease-out;
 }
 .orbit-frame-stack > iframe.is-visible { opacity: 1; }
 
@@ -1311,3 +1311,6 @@ body.is-bookmarks #bookmarks-view {
 @media (pointer: coarse) and (min-width: 681px) and (min-height: 600px) {
   .grid { --gallery-columns: 3; }
 }
+
+/* Off-screen artwork is paused without touching its source or visual implementation. */
+.preview-card.site-preview-paused .preview-mount > :not(script):not(style) { display: none !important; }
