@@ -86,6 +86,10 @@
       'bookmark.remove': 'Remove',
       'card.daylight': 'Pixel Daylight Switch',
       'card.orbit': 'Pixel Orbit',
+      'card.chrome-cube': 'Chrome Cube',
+      'card.chrome-cube.aria': 'Open Chrome Cube details',
+      'detail.chrome-cube': 'Chrome Cube',
+      'detail.chrome-cube.description': 'A real-time reflective cube study built with Three.js. Explore studio lighting and chrome reflections in the current V4 version, with V3 preserved as an earlier iteration.',
 
       'card.globe': 'Contributors Globe','card.corridor': 'The Bookmark Hall','card.navigation': 'Navigation Interaction System','card.pressure':'FOLD Origami Switch',
       'card.globe.aria': 'Open Contributors Globe details','card.corridor.aria': 'Open Bookmark Hall details','card.navigation.aria': 'Open Navigation Interaction System details','card.pressure.aria':'Open FOLD origami switch details',
@@ -313,6 +317,8 @@
       ['empty.title', '#empty-state .empty-title'],
       ['card.daylight', '#lighthouse-card .card-title'],
       ['card.orbit', '#pixel-orbit-card .card-title'],
+      ['card.chrome-cube', '#chrome-cube-card .card-title'],
+      ['card.chrome-cube.aria', '#chrome-cube-card', 'aria-label'],
       ['card.daylight.aria', '#lighthouse-card', 'aria-label'],
       ['card.orbit.aria', '#pixel-orbit-card', 'aria-label'],
 
@@ -320,6 +326,8 @@
       ['card.globe.aria', '#contributors-globe-card', 'aria-label'],['card.corridor.aria', '#bookmarks-corridor-card', 'aria-label'],['card.navigation.aria', '#navigation-system-card', 'aria-label'],['card.pressure.aria','#pressure-button-card','aria-label'],
       ['detail.globe', '#globe-work-title'],['detail.corridor', '#corridor-work-title'],['detail.navigation', '#navigation-work-title'],['detail.pressure','#pressure-work-title'],
       ['detail.globe.description', '#globe-work-panel .detail-description'],['detail.corridor.description', '#corridor-work-panel .detail-description'],['detail.navigation.description', '#navigation-work-panel .detail-description'],['detail.pressure.description','#pressure-button-work-panel .detail-description'],
+      ['detail.chrome-cube', '#chrome-cube-work-panel h1'],
+      ['detail.chrome-cube.description', '#chrome-cube-work-panel .detail-description'],
       ['tag.interaction', '#globe-work-panel .portfolio-tag:first-child'],['tag.visualization', '#globe-work-panel .portfolio-tag:last-child'],
       ['tag.spatial', '#corridor-work-panel .portfolio-tag:first-child'],['tag.pixelart', '#corridor-work-panel .portfolio-tag:last-child'],
       ['tag.interface', '#navigation-work-panel .portfolio-tag:first-child'],['tag.micro', '#navigation-work-panel .portfolio-tag:last-child'],

@@ -41,3 +41,5 @@
 .navigation-settings-note{margin:10px 0 0;color:#74654e;font-size:10px;font-weight:700;line-height:1.65}
 @media(max-width:560px){.navigation-settings{padding:12px}.navigation-settings-grid{grid-template-columns:1fr}.navigation-setting-row{min-height:48px}.navigation-setting-row select{width:min(60%,230px)}}
 \n/* PRESSURE preview: keep the compact circular mechanism centred in its mount. */\n.pressure-mount{--mount-ratio:1.18;background:#0b0d10}\n.pressure-mount .portfolio-live-placeholder{background:radial-gradient(ellipse at 50% 48%,#28231b,#0b0d10 70%)}\n.pressure-mount .portfolio-live-mark{color:#e5b873}\n
+/* Chrome Cube uses a cool studio-gray preview, matching its standalone V4 scene. */
+.chrome-cube-mount{background:radial-gradient(ellipse at 50% 42%,#b6b7bc 0%,#9b9ca1 52%,#6c6d73 100%)}
