@@ -111,9 +111,17 @@
       <!-- 作品 8：Chrome Cube，默认展示 V4，详情中可打开 V3 历史版本。 -->
       <article class="preview-card portfolio-card" id="chrome-cube-card" data-id="chrome-cube" data-tags="Chrome Cube 镀铬 立方体 3D Three.js 反射 金属" data-en="Chrome Cube" data-detail="chrome-cube-work-panel" tabindex="0" aria-label="打开 Chrome Cube 作品详情">
         <div class="preview-mount portfolio-live-mount chrome-cube-mount">
-          <iframe class="portfolio-live-frame" src="https://gsvegetable.github.io/gongshui-open-source/chrome-cube/" title="Chrome Cube V4 镀铬立方体展示" loading="lazy" referrerpolicy="no-referrer" allow="fullscreen"></iframe>
+          <iframe class="portfolio-live-frame" data-ready-on-load src="https://gsvegetable.github.io/gongshui-open-source/chrome-cube/" title="Chrome Cube V4 镀铬立方体展示" loading="lazy" referrerpolicy="no-referrer" allow="fullscreen"></iframe>
         </div>
         <div class="card-info"><span class="card-title">Chrome Cube</span></div>
+      </article>
+
+      <!-- 作品 9：Marimba 声音与视觉乐器。 -->
+      <article class="preview-card portfolio-card" id="marimba-card" data-id="marimba" data-tags="Marimba 马林巴琴 声音 音乐 音频 视觉 交互" data-en="Marimba" data-detail="marimba-work-panel" tabindex="0" aria-label="打开 Marimba 作品详情">
+        <div class="preview-mount portfolio-live-mount marimba-mount">
+          <iframe class="portfolio-live-frame" data-ready-on-load src="https://gsvegetable.github.io/gongshui-open-source/marimba/" title="Marimba 声音与视觉乐器" loading="lazy" referrerpolicy="no-referrer" allow="autoplay; fullscreen"></iframe>
+        </div>
+        <div class="card-info"><span class="card-title">Marimba</span></div>
       </article>
 
       <!-- 以后加新作品：整块复制上面的 <article class="preview-card">，改 id / data-id / 标题 / 内容；
@@ -167,10 +175,27 @@
         <h1>Chrome Cube</h1>
         <p class="english-title">CHROME CUBE</p>
         <p class="detail-description">以 Three.js 构建的实时镀铬立方体视觉实验。通过旋转视角观察环境反射、柔和曲面与摄影棚灯光的变化。</p>
+        <div class="chrome-cube-version-switch" role="group" aria-label="切换 Chrome Cube 版本">
+          <button class="chrome-version-button is-active" type="button" data-chrome-cube-version="v4" data-i18n="chrome.v4" aria-pressed="true">V4 当前版</button>
+          <button class="chrome-version-button" type="button" data-chrome-cube-version="v3" data-i18n="chrome.v3" aria-pressed="false">V3 历史版</button>
+        </div>
         <div class="detail-actions">
           <a class="project-link" href="https://gsvegetable.github.io/gongshui-open-source/chrome-cube/" target="_blank" rel="noopener noreferrer">打开当前版本 V4 <span class="link-arrow">↗</span></a>
-          <a class="creator-link" href="https://gsvegetable.github.io/gongshui-open-source/chrome-cube/versions/v3/" target="_blank" rel="noopener noreferrer">查看历史版本 V3 ↗</a>
           <a class="creator-link" href="https://github.com/GSvegetable/gongshui-open-source/tree/main/projects/chrome-cube" target="_blank" rel="noopener noreferrer">查看源代码 ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="work-detail portfolio-detail" id="marimba-work-panel" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="detail-overview">
+      <div class="detail-copy">
+        <h1>Marimba</h1>
+        <p class="english-title">SOUND / VISUAL INSTRUMENT</p>
+        <p class="detail-description">一件可以触摸演奏的声音与视觉实验。轻触或滑过琴键，音符会化作金色与冰蓝色的丝带，在黑色空间中留下流动的轨迹。声音由浏览器实时生成。</p>
+        <div class="detail-actions">
+          <a class="project-link" href="https://gsvegetable.github.io/gongshui-open-source/marimba/" target="_blank" rel="noopener noreferrer">打开作品 <span class="link-arrow">↗</span></a>
+          <a class="creator-link" href="https://github.com/GSvegetable/gongshui-open-source/tree/main/projects/marimba" target="_blank" rel="noopener noreferrer">查看源代码 ↗</a>
         </div>
       </div>
     </div>
