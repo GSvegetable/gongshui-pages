@@ -52,3 +52,14 @@
 .chrome-version-button.is-active{background:#e8e8e8;border-color:#e8e8e8;color:#171717}
 .chrome-version-button:focus-visible{outline:2px solid #d6ad5b;outline-offset:3px}
 .marimba-mount{background:#08080a}
+
+
+/* Compact, consistent version controls for works with multiple editions. */
+.work-version-panel{display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:clamp(18px,3vw,28px)}
+.work-version-panel h2{margin:0;font-size:clamp(18px,2vw,23px);font-weight:650;letter-spacing:-.02em}
+.work-version-switch{display:flex;flex-wrap:wrap;gap:8px}
+.work-version-button{min-height:38px;padding:0 14px;border:1px solid rgba(255,255,255,.2);border-radius:5px;background:rgba(255,255,255,.055);color:inherit;font:600 12px/1.2 inherit;cursor:pointer;transition:background .16s,border-color .16s,color .16s}
+.work-version-button:hover{background:rgba(255,255,255,.13)}
+.work-version-button.is-active{background:#e8e8e8;border-color:#e8e8e8;color:#171717}
+.work-version-button:focus-visible{outline:2px solid #d6ad5b;outline-offset:3px}
+.work-version-panel .creator-link{margin-top:2px}
