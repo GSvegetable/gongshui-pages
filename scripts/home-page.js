@@ -326,6 +326,8 @@
       ['card.globe.aria', '#contributors-globe-card', 'aria-label'],['card.corridor.aria', '#bookmarks-corridor-card', 'aria-label'],['card.navigation.aria', '#navigation-system-card', 'aria-label'],['card.pressure.aria','#pressure-button-card','aria-label'],
       ['detail.globe', '#globe-work-title'],['detail.corridor', '#corridor-work-title'],['detail.navigation', '#navigation-work-title'],['detail.pressure','#pressure-work-title'],
       ['detail.globe.description', '#globe-work-panel .detail-description'],['detail.corridor.description', '#corridor-work-panel .detail-description'],['detail.navigation.description', '#navigation-work-panel .detail-description'],['detail.pressure.description','#pressure-button-work-panel .detail-description'],
+      ['detail.chrome-cube', '#chrome-cube-work-panel h1'],
+      ['detail.chrome-cube.description', '#chrome-cube-work-panel .detail-description'],
       ['tag.interaction', '#globe-work-panel .portfolio-tag:first-child'],['tag.visualization', '#globe-work-panel .portfolio-tag:last-child'],
       ['tag.spatial', '#corridor-work-panel .portfolio-tag:first-child'],['tag.pixelart', '#corridor-work-panel .portfolio-tag:last-child'],
       ['tag.interface', '#navigation-work-panel .portfolio-tag:first-child'],['tag.micro', '#navigation-work-panel .portfolio-tag:last-child'],
