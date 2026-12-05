@@ -210,7 +210,7 @@
       button.addEventListener('click', () => {
         const version = button.dataset.chromeCubeVersion === 'v3' ? 'v3' : 'v4';
         updateChromeButtons(version);
-        if (version === chromeActive) return;
+        if (version === chromeActive) { chromePending = null; updateChromeButtons(version); return; }
         const frame = ensureChromeFrame(version);
         if (chromeLoaded.has(version)) activateChromeCube(version);
         else chromePending = version;
@@ -234,16 +234,27 @@
   // rendering parameters untouched, while preventing hidden WebGL/Canvas loops
   // from competing with the preview the visitor is actually looking at.
   if ('IntersectionObserver' in window) {
+    const inViewport = new WeakMap();
+    const updatePreviewActivity = card => {
+      const keepRunning = card.classList.contains('is-open') ||
+        card.classList.contains('is-animating') ||
+        card.classList.contains('is-closing');
+      card.classList.toggle('site-preview-paused', !inViewport.get(card) && !keepRunning);
+    };
     const previewVisibility = new IntersectionObserver(entries => {
       entries.forEach(entry => {
-        const card = entry.target;
-        const keepRunning = card.classList.contains('is-open') ||
-          card.classList.contains('is-animating') ||
-          card.classList.contains('is-closing');
-        card.classList.toggle('site-preview-paused', !entry.isIntersecting && !keepRunning);
+        inViewport.set(entry.target, entry.isIntersecting);
+        updatePreviewActivity(entry.target);
       });
     }, { rootMargin: '420px 0px' });
-    document.querySelectorAll('.preview-card').forEach(card => previewVisibility.observe(card));
+    const previewCards = document.querySelectorAll('.preview-card');
+    previewCards.forEach(card => previewVisibility.observe(card));
+    if ('MutationObserver' in window) {
+      const stateObserver = new MutationObserver(records => {
+        records.forEach(record => updatePreviewActivity(record.target));
+      });
+      previewCards.forEach(card => stateObserver.observe(card, { attributes: true, attributeFilter: ['class'] }));
+    }
     document.addEventListener('click', event => {
       const card = event.target.closest?.('.preview-card');
       if (card) card.classList.remove('site-preview-paused');
