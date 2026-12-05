@@ -10,7 +10,8 @@
 
   const SCENE_VERSION = '1.4.1';
   const buttons = [...panel.querySelectorAll('[data-orbit-version]')];
-  const storageKey = 'pixel-orbit-home-scene-v2';
+  // v3 intentionally ignores v2 selections, which older code could persist before a scene had actually activated.
+  const storageKey = 'pixel-orbit-home-scene-v3';
   const valid = new Set(['countryside', 'planet', 'world']);
   const composition = card.dataset.composition === 'full' ? 'full' : 'art';
   const sourceFor = scene =>
