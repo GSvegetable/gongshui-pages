@@ -43,3 +43,12 @@
 \n/* PRESSURE preview: keep the compact circular mechanism centred in its mount. */\n.pressure-mount{--mount-ratio:1.18;background:#0b0d10}\n.pressure-mount .portfolio-live-placeholder{background:radial-gradient(ellipse at 50% 48%,#28231b,#0b0d10 70%)}\n.pressure-mount .portfolio-live-mark{color:#e5b873}\n
 /* Chrome Cube uses a cool studio-gray preview, matching its standalone V4 scene. */
 .chrome-cube-mount{background:radial-gradient(ellipse at 50% 42%,#b6b7bc 0%,#9b9ca1 52%,#6c6d73 100%)}
+
+
+/* Chrome Cube version selector in the detail panel. */
+.chrome-cube-version-switch{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+.chrome-version-button{min-height:38px;padding:0 15px;border:1px solid rgba(255,255,255,.22);border-radius:3px;background:rgba(255,255,255,.06);color:inherit;font:700 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;cursor:pointer;transition:background .16s,border-color .16s,color .16s}
+.chrome-version-button:hover{background:rgba(255,255,255,.13)}
+.chrome-version-button.is-active{background:#e8e8e8;border-color:#e8e8e8;color:#171717}
+.chrome-version-button:focus-visible{outline:2px solid #d6ad5b;outline-offset:3px}
+.marimba-mount{background:#08080a}

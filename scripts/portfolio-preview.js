@@ -138,6 +138,33 @@
       }
     });
   };
+  // Chrome Cube versions are switched in-place from the work detail panel.
+  const chromeCubeFrame = document.querySelector('#chrome-cube-card iframe');
+  const chromeCubeLinks = {
+    v4: 'https://gsvegetable.github.io/gongshui-open-source/chrome-cube/',
+    v3: 'https://gsvegetable.github.io/gongshui-open-source/chrome-cube/versions/v3/'
+  };
+  const chromeCubeProjectLink = document.querySelector('#chrome-cube-work-panel .project-link');
+  document.querySelectorAll('[data-chrome-cube-version]').forEach(button => {
+    button.addEventListener('click', () => {
+      const version = button.dataset.chromeCubeVersion === 'v3' ? 'v3' : 'v4';
+      if (chromeCubeFrame && chromeCubeFrame.getAttribute('src') !== chromeCubeLinks[version]) {
+        chromeCubeFrame.setAttribute('src', chromeCubeLinks[version]);
+        chromeCubeFrame.title = 'Chrome Cube ' + version.toUpperCase() + ' 镀铬立方体展示';
+      }
+      document.querySelectorAll('[data-chrome-cube-version]').forEach(item => {
+        const active = item.dataset.chromeCubeVersion === version;
+        item.classList.toggle('is-active', active);
+        item.setAttribute('aria-pressed', String(active));
+      });
+      if (chromeCubeProjectLink) {
+        chromeCubeProjectLink.href = chromeCubeLinks[version];
+        const label = version === 'v4' ? '打开当前版本 V4' : '打开历史版本 V3';
+        chromeCubeProjectLink.innerHTML = label + ' <span class="link-arrow">↗</span>';
+      }
+    });
+  });
+
   initArtworkLoading();
   // Re-ping in case an eager iframe finished before this script installed its listener.
   previewFrames.forEach(pingPreview);
