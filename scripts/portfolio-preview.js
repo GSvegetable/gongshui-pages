@@ -258,27 +258,6 @@
     }
   });
 
-  // Siri Glass ships two editions: the faithful replica and a parameter-driven
-  // build of the same renderer. The replica stays the site's main preview.
-  createVersionSwitcher({
-    frame: document.querySelector('#siri-glass-card iframe'),
-    mount: document.querySelector('#siri-glass-card .preview-mount'),
-    panel: document.getElementById('siri-glass-work-panel'),
-    attr: 'data-siri-version',
-    defaultVersion: 'replica',
-    order: ['replica', 'params'],
-    warm: ['params'],
-    links: {
-      replica: 'https://gsvegetable.github.io/gongshui-open-source/siri-glass/',
-      params: 'https://gsvegetable.github.io/gongshui-open-source/siri-glass/versions/params/'
-    },
-    labels: {
-      replica: 'Siri Glass 复刻版 · 液态玻璃 Siri 气泡',
-      params: 'Siri Glass 参数版 · 可拖动材质参数'
-    },
-    notes: { selector: '[data-siri-note]', attr: 'data-siri-note' }
-  });
-
   // Pause off-screen previews at the host layer. This leaves artwork source and
   // rendering parameters untouched, while preventing hidden WebGL/Canvas loops
   // from competing with the preview the visitor is actually looking at.
