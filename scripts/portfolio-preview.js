@@ -149,7 +149,8 @@
   const chromeCubePanel = document.getElementById('chrome-cube-work-panel');
   const chromeCubeLinks = {
     v4: 'https://gsvegetable.github.io/gongshui-open-source/chrome-cube/',
-    v3: 'https://gsvegetable.github.io/gongshui-open-source/chrome-cube/versions/v3/'
+    v3: 'https://gsvegetable.github.io/gongshui-open-source/chrome-cube/versions/v3/',
+    v5: 'https://gsvegetable.github.io/gongshui-open-source/projects/chrome-cube/versions/v5/'
   };
   if (chromeCubeFrame && chromeCubeMount) {
     const chromeFrames = new Map([['v4', chromeCubeFrame]]);
@@ -208,7 +209,7 @@
     };
     document.querySelectorAll('[data-chrome-cube-version]').forEach(button => {
       button.addEventListener('click', () => {
-        const version = button.dataset.chromeCubeVersion === 'v3' ? 'v3' : 'v4';
+        const version = ['v3', 'v4', 'v5'].includes(button.dataset.chromeCubeVersion) ? button.dataset.chromeCubeVersion : 'v4';
         updateChromeButtons(version);
         if (version === chromeActive) { chromePending = null; updateChromeButtons(version); return; }
         const frame = ensureChromeFrame(version);
