@@ -94,7 +94,7 @@
       'card.siri-glass': 'Siri Glass',
       'card.siri-glass.aria': 'Open Siri Glass details',
       'detail.siri-glass': 'Siri Glass',
-      'detail.siri-glass.description': 'A liquid glass Siri interface rebuilt pixel by pixel with WebGL2. A crystal drop pours out of the Dynamic Island, its dome refraction and spectral dispersion pulling rainbow inversions around the rim, while the classic Siri wave lights up inside when you speak. Entirely front-end: no model, no cloud, no network requests.',
+      'detail.siri-glass.description': 'Tap the Dynamic Island and it opens into the iOS 27 Siri bubble: a black-topped liquid glass shape with the Siri wave glowing inside, reacting to your voice. Rebuilt pixel by pixel with WebGL2 — Snell refraction, nine-wavelength spectral dispersion and Fresnel reflection pull rainbow inversions around the rim. No model, no cloud; the microphone only measures loudness on your own device.',
       'chrome.v4': 'V4 · Current',
       'chrome.v3': 'V3 · Earlier',
       'pds.scene.countryside': 'Countryside',
