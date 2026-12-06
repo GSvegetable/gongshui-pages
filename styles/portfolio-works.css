@@ -55,12 +55,6 @@
 /* Siri Glass：作品本身是冷灰浅色壁纸，挂载底色跟着对齐，避免首帧闪黑。 */
 .siri-glass-mount{background:linear-gradient(160deg,#e9e9ec 0%,#dcdce0 46%,#c9cad0 100%)}
 
-/* Siri Glass 版本切换：两个按钮 + 一句说明。 */
-.detail-versions{display:flex;flex-direction:column;gap:10px;margin-top:22px}
-.detail-version-note{margin:0;max-width:620px;font-size:12.5px;line-height:1.75;opacity:.72}
-.detail-version-note[hidden]{display:none}
-
-
 /* Compact, consistent version controls for works with multiple editions. */
 .work-version-panel{display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:clamp(18px,3vw,28px)}
 .work-version-panel h2{margin:0;font-size:clamp(18px,2vw,23px);font-weight:650;letter-spacing:-.02em}
