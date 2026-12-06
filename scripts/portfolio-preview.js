@@ -146,7 +146,7 @@
   // Each edition keeps its own iframe after its first load, so re-visiting a
   // version swaps an already-loaded document instead of navigating again.
   const createVersionSwitcher = options => {
-    const { frame, mount, panel, attr, order, links, labels, defaultVersion, warm, allow, notes } = options;
+    const { frame, mount, panel, attr, order, links, labels, defaultVersion, warm, allow, notes, onChange } = options;
     if (!frame || !mount) return null;
     const frames = new Map([[defaultVersion, frame]]);
     const loaded = new Set();
@@ -169,6 +169,7 @@
           item.hidden = item.getAttribute(notes.attr) !== version;
         });
       }
+      if (typeof onChange === 'function') onChange(version);
     };
     const activate = version => {
       const target = frames.get(version);
@@ -237,6 +238,38 @@
   };
 
   // Chrome Cube: V4 is the current edition, V3 the earlier one, V5 the newest.
+  // Siri Glass: keep 2.2.0 untouched and load the isolated 2.3.0 study on demand.
+  createVersionSwitcher({
+    frame: document.querySelector('#siri-glass-card iframe'),
+    mount: document.querySelector('#siri-glass-card .preview-mount'),
+    panel: document.getElementById('siri-glass-work-panel'),
+    attr: 'data-siri-glass-version',
+    defaultVersion: 'v220',
+    order: ['v220', 'v230'],
+    warm: ['v230'],
+    allow: 'fullscreen',
+    links: {
+      v220: 'https://gsvegetable.github.io/gongshui-open-source/siri-glass/',
+      v230: 'https://gsvegetable.github.io/gongshui-open-source/siri-glass/versions/2.3.0/'
+    },
+    labels: {
+      v220: 'Siri Glass 2.2.0 原版',
+      v230: 'Siri Glass 2.3.0 Optical Study'
+    },
+    onChange: version => {
+      const open = document.getElementById('siri-glass-open-link');
+      const source = document.getElementById('siri-glass-source-link');
+      if (!open || !source) return;
+      const newer = version === 'v230';
+      open.href = newer
+        ? 'https://gsvegetable.github.io/gongshui-open-source/siri-glass/versions/2.3.0/'
+        : 'https://gsvegetable.github.io/gongshui-open-source/siri-glass/';
+      source.href = newer
+        ? 'https://github.com/GSvegetable/gongshui-open-source/tree/main/projects/siri-glass/versions/2.3.0'
+        : 'https://github.com/GSvegetable/gongshui-open-source/tree/main/projects/siri-glass';
+    }
+  });
+
   createVersionSwitcher({
     frame: document.querySelector('#chrome-cube-card iframe'),
     mount: document.querySelector('#chrome-cube-card .preview-mount'),
