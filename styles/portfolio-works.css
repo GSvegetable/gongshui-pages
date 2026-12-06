@@ -52,6 +52,8 @@
 .chrome-version-button.is-active{background:#e8e8e8;border-color:#e8e8e8;color:#171717}
 .chrome-version-button:focus-visible{outline:2px solid #d6ad5b;outline-offset:3px}
 .marimba-mount{background:#08080a}
+/* Siri Glass：深蓝夜空底，和水滴的冷色折射一致。 */
+.siri-glass-mount{background:radial-gradient(ellipse at 50% 20%, #1c2542 0%, #0a0d18 58%, #06070d 100%)}
 
 
 /* Compact, consistent version controls for works with multiple editions. */
