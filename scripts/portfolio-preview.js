@@ -142,94 +142,142 @@
       }
     });
   };
-  // Chrome Cube: retain each edition's iframe after its first load.
-  // Re-visiting a version then swaps an already-loaded document instead of navigating again.
-  const chromeCubeFrame = document.querySelector('#chrome-cube-card iframe');
-  const chromeCubeMount = chromeCubeFrame?.parentElement;
-  const chromeCubePanel = document.getElementById('chrome-cube-work-panel');
-  const chromeCubeLinks = {
-    v4: 'https://gsvegetable.github.io/gongshui-open-source/chrome-cube/',
-    v3: 'https://gsvegetable.github.io/gongshui-open-source/chrome-cube/versions/v3/',
-    v5: 'https://gsvegetable.github.io/gongshui-open-source/chrome-cube/versions/v5/'
-  };
-  if (chromeCubeFrame && chromeCubeMount) {
-    const chromeFrames = new Map([['v4', chromeCubeFrame]]);
-    const chromeLoaded = new Set();
-    let chromeActive = 'v4';
-    let chromePending = null;
-    if (chromeCubeMount.classList.contains('is-loaded')) chromeLoaded.add('v4');
-    chromeCubeFrame.addEventListener('load', () => {
-      chromeLoaded.add('v4');
-      if (chromePending === 'v4') activateChromeCube('v4');
+  // Version switcher for works that publish several editions.
+  // Each edition keeps its own iframe after its first load, so re-visiting a
+  // version swaps an already-loaded document instead of navigating again.
+  const createVersionSwitcher = options => {
+    const { frame, mount, panel, attr, order, links, labels, defaultVersion, warm, allow, notes } = options;
+    if (!frame || !mount) return null;
+    const frames = new Map([[defaultVersion, frame]]);
+    const loaded = new Set();
+    let active = defaultVersion;
+    let pending = null;
+    if (mount.classList.contains('is-loaded')) loaded.add(defaultVersion);
+    frame.addEventListener('load', () => {
+      loaded.add(defaultVersion);
+      if (pending === defaultVersion) activate(defaultVersion);
     }, { once: true });
 
-    const updateChromeButtons = version => {
-      document.querySelectorAll('[data-chrome-cube-version]').forEach(item => {
-        const active = item.dataset.chromeCubeVersion === version;
-        item.classList.toggle('is-active', active);
-        item.setAttribute('aria-pressed', String(active));
+    const updateButtons = version => {
+      document.querySelectorAll('[' + attr + ']').forEach(item => {
+        const isActive = item.getAttribute(attr) === version;
+        item.classList.toggle('is-active', isActive);
+        item.setAttribute('aria-pressed', String(isActive));
       });
+      if (notes) {
+        document.querySelectorAll(notes.selector).forEach(item => {
+          item.hidden = item.getAttribute(notes.attr) !== version;
+        });
+      }
     };
-    const activateChromeCube = version => {
-      const target = chromeFrames.get(version);
-      if (!target || !chromeLoaded.has(version)) {
-        chromePending = version;
+    const activate = version => {
+      const target = frames.get(version);
+      if (!target || !loaded.has(version)) {
+        pending = version;
         return;
       }
-      const previous = chromeFrames.get(chromeActive);
+      const previous = frames.get(active);
       if (previous && previous !== target) previous.style.display = 'none';
       target.style.display = 'block';
-      target.title = 'Chrome Cube ' + version.toUpperCase() + ' 镀铬立方体展示';
-      chromeActive = version;
-      chromePending = null;
-      updateChromeButtons(version);
+      target.title = labels[version] || '';
+      active = version;
+      pending = null;
+      updateButtons(version);
     };
-    const ensureChromeFrame = version => {
-      if (chromeFrames.has(version)) return chromeFrames.get(version);
-      const frame = document.createElement('iframe');
-      frame.className = chromeCubeFrame.className;
-      frame.title = 'Chrome Cube ' + version.toUpperCase() + ' 镀铬立方体展示';
-      frame.loading = 'eager';
-      frame.referrerPolicy = 'no-referrer';
-      frame.allow = 'fullscreen';
-      frame.style.display = 'none';
-      frame.addEventListener('load', () => {
-        chromeLoaded.add(version);
-        if (chromePending === version) activateChromeCube(version);
+    const ensureFrame = version => {
+      if (frames.has(version)) return frames.get(version);
+      const created = document.createElement('iframe');
+      created.className = frame.className;
+      created.title = labels[version] || '';
+      created.loading = 'eager';
+      created.referrerPolicy = 'no-referrer';
+      if (allow) created.allow = allow;
+      created.style.display = 'none';
+      created.addEventListener('load', () => {
+        loaded.add(version);
+        if (pending === version) activate(version);
       }, { once: true });
-      frame.addEventListener('error', () => {
-        chromeFrames.delete(version);
-        if (chromePending === version) chromePending = null;
-        frame.remove();
+      created.addEventListener('error', () => {
+        frames.delete(version);
+        if (pending === version) pending = null;
+        created.remove();
       }, { once: true });
-      chromeFrames.set(version, frame);
-      chromeCubeMount.appendChild(frame);
-      frame.src = chromeCubeLinks[version];
-      return frame;
+      frames.set(version, created);
+      mount.appendChild(created);
+      created.src = links[version];
+      return created;
     };
-    document.querySelectorAll('[data-chrome-cube-version]').forEach(button => {
+
+    document.querySelectorAll('[' + attr + ']').forEach(button => {
       button.addEventListener('click', () => {
-        const version = ['v3', 'v4', 'v5'].includes(button.dataset.chromeCubeVersion) ? button.dataset.chromeCubeVersion : 'v4';
-        updateChromeButtons(version);
-        if (version === chromeActive) { chromePending = null; updateChromeButtons(version); return; }
-        const frame = ensureChromeFrame(version);
-        if (chromeLoaded.has(version)) activateChromeCube(version);
-        else chromePending = version;
+        const version = order.includes(button.getAttribute(attr)) ? button.getAttribute(attr) : defaultVersion;
+        updateButtons(version);
+        if (version === active) { pending = null; updateButtons(version); return; }
+        const target = ensureFrame(version);
+        if (loaded.has(version)) activate(version);
+        else pending = version;
       });
     });
 
-    // Warm V3 only after the user opens this work; keep it out of the page's initial load.
-    if (chromeCubePanel && 'MutationObserver' in window) {
+    // Warm the other editions only after the visitor opens this work; keep
+    // them out of the page's initial load.
+    const warmList = warm || [];
+    if (panel && warmList.length && 'MutationObserver' in window) {
       const panelObserver = new MutationObserver(() => {
-        if (!chromeCubePanel.classList.contains('is-active')) return;
+        if (!panel.classList.contains('is-active')) return;
         panelObserver.disconnect();
-        const warm = () => ensureChromeFrame('v3');
-        if ('requestIdleCallback' in window) window.requestIdleCallback(warm, { timeout: 1800 });
-        else window.setTimeout(warm, 500);
+        const warmUp = () => warmList.forEach(version => ensureFrame(version));
+        if ('requestIdleCallback' in window) window.requestIdleCallback(warmUp, { timeout: 1800 });
+        else window.setTimeout(warmUp, 500);
       });
-      panelObserver.observe(chromeCubePanel, { attributes: true, attributeFilter: ['class'] });
+      panelObserver.observe(panel, { attributes: true, attributeFilter: ['class'] });
     }
-  }
+    updateButtons(defaultVersion);
+    return { activate: activate, ensureFrame: ensureFrame };
+  };
+
+  // Chrome Cube: V4 is the current edition, V3 the earlier one, V5 the newest.
+  createVersionSwitcher({
+    frame: document.querySelector('#chrome-cube-card iframe'),
+    mount: document.querySelector('#chrome-cube-card .preview-mount'),
+    panel: document.getElementById('chrome-cube-work-panel'),
+    attr: 'data-chrome-cube-version',
+    defaultVersion: 'v4',
+    order: ['v3', 'v4', 'v5'],
+    warm: ['v3'],
+    allow: 'fullscreen',
+    links: {
+      v4: 'https://gsvegetable.github.io/gongshui-open-source/chrome-cube/',
+      v3: 'https://gsvegetable.github.io/gongshui-open-source/chrome-cube/versions/v3/',
+      v5: 'https://gsvegetable.github.io/gongshui-open-source/chrome-cube/versions/v5/'
+    },
+    labels: {
+      v4: 'Chrome Cube V4 镀铬立方体展示',
+      v3: 'Chrome Cube V3 镀铬立方体展示',
+      v5: 'Chrome Cube V5 镀铬立方体展示'
+    }
+  });
+
+  // Siri Glass ships two editions: the faithful replica and a parameter-driven
+  // build of the same renderer. The replica stays the site's main preview.
+  createVersionSwitcher({
+    frame: document.querySelector('#siri-glass-card iframe'),
+    mount: document.querySelector('#siri-glass-card .preview-mount'),
+    panel: document.getElementById('siri-glass-work-panel'),
+    attr: 'data-siri-version',
+    defaultVersion: 'replica',
+    order: ['replica', 'params'],
+    warm: ['params'],
+    links: {
+      replica: 'https://gsvegetable.github.io/gongshui-open-source/siri-glass/',
+      params: 'https://gsvegetable.github.io/gongshui-open-source/siri-glass/versions/params/'
+    },
+    labels: {
+      replica: 'Siri Glass 复刻版 · 液态玻璃 Siri 气泡',
+      params: 'Siri Glass 参数版 · 可拖动材质参数'
+    },
+    notes: { selector: '[data-siri-note]', attr: 'data-siri-note' }
+  });
 
   // Pause off-screen previews at the host layer. This leaves artwork source and
   // rendering parameters untouched, while preventing hidden WebGL/Canvas loops

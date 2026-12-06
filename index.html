@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="./styles/orbit-art.css?v=1.2.2" />
 
 
-  <link rel="stylesheet" href="./styles/portfolio-works.css?v=2.0.7" />
+  <link rel="stylesheet" href="./styles/portfolio-works.css?v=2.0.8" />
   <link rel="stylesheet" href="./styles/responsive.css?v=1.0.4" />
   <link rel="stylesheet" href="./styles/daybreak-rail.css?v=2.5.0" />
   <link rel="stylesheet" href="./styles/detail-horizon.css?v=4.2.5" />
@@ -230,6 +230,14 @@
           <a class="project-link" href="https://gsvegetable.github.io/gongshui-open-source/siri-glass/" target="_blank" rel="noopener noreferrer">打开作品 <span class="link-arrow">↗</span></a>
           <a class="creator-link" href="https://github.com/GSvegetable/gongshui-open-source/tree/main/projects/siri-glass" target="_blank" rel="noopener noreferrer">查看源代码 ↗</a>
         </div>
+        <div class="detail-versions">
+          <div class="work-version-switch" role="group" aria-label="切换 Siri Glass 版本">
+            <button class="work-version-button is-active" type="button" data-siri-version="replica" data-i18n="siri.replica" aria-pressed="true">复刻版</button>
+            <button class="work-version-button" type="button" data-siri-version="params" data-i18n="siri.params" aria-pressed="false">参数版</button>
+          </div>
+          <p class="detail-version-note" data-siri-note="replica" data-i18n="siri.note.replica">复刻版：按 Apple 官方口径调好的高保真版本。</p>
+          <p class="detail-version-note" data-siri-note="params" data-i18n="siri.note.params" hidden>参数版：同一套渲染，把材质参数摊开，现场拖动实时比较。</p>
+        </div>
       </div>
     </div>
   </section>
@@ -285,10 +293,10 @@
   <script src="./scripts/account.js?v=1.5.2"></script>
   <script src="./scripts/sync.js?v=1.1.0"></script>
   <script src="./scripts/risk.js?v=1.0.3"></script>
-  <script src="./scripts/home-page.js?v=1.0.8"></script>
+  <script src="./scripts/home-page.js?v=1.0.9"></script>
 
 
-  <script src="./scripts/portfolio-preview.js?v=2.7.3"></script>
+  <script src="./scripts/portfolio-preview.js?v=2.8.0"></script>
   <script src="./scripts/liquid-panel.js?v=1.0.0"></script>
 </body>
 </html>

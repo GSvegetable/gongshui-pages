@@ -52,8 +52,13 @@
 .chrome-version-button.is-active{background:#e8e8e8;border-color:#e8e8e8;color:#171717}
 .chrome-version-button:focus-visible{outline:2px solid #d6ad5b;outline-offset:3px}
 .marimba-mount{background:#08080a}
-/* Siri Glass：深蓝夜空底，和水滴的冷色折射一致。 */
-.siri-glass-mount{background:radial-gradient(ellipse at 50% 20%, #1c2542 0%, #0a0d18 58%, #06070d 100%)}
+/* Siri Glass：作品本身是冷灰浅色壁纸，挂载底色跟着对齐，避免首帧闪黑。 */
+.siri-glass-mount{background:linear-gradient(160deg,#e9e9ec 0%,#dcdce0 46%,#c9cad0 100%)}
+
+/* Siri Glass 版本切换：两个按钮 + 一句说明。 */
+.detail-versions{display:flex;flex-direction:column;gap:10px;margin-top:22px}
+.detail-version-note{margin:0;max-width:620px;font-size:12.5px;line-height:1.75;opacity:.72}
+.detail-version-note[hidden]{display:none}
 
 
 /* Compact, consistent version controls for works with multiple editions. */
