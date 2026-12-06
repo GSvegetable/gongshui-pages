@@ -150,7 +150,7 @@
   const chromeCubeLinks = {
     v4: 'https://gsvegetable.github.io/gongshui-open-source/chrome-cube/',
     v3: 'https://gsvegetable.github.io/gongshui-open-source/chrome-cube/versions/v3/',
-    v5: 'https://gsvegetable.github.io/gongshui-open-source/projects/chrome-cube/versions/v5/'
+    v5: 'https://gsvegetable.github.io/gongshui-open-source/chrome-cube/versions/v5/'
   };
   if (chromeCubeFrame && chromeCubeMount) {
     const chromeFrames = new Map([['v4', chromeCubeFrame]]);
