@@ -281,6 +281,26 @@
     }
   });
 
+  // Thorn Rose: keep 1.0 intact and use the newly added 2.0 as the default.
+  createVersionSwitcher({
+    frame: document.querySelector('#thorn-switch-card iframe'),
+    mount: document.querySelector('#thorn-switch-card .preview-mount'),
+    panel: document.getElementById('thorn-switch-work-panel'),
+    attr: 'data-thorn-switch-version',
+    defaultVersion: 'v20',
+    order: ['v10', 'v20'],
+    warm: ['v10'],
+    allow: 'fullscreen',
+    links: {
+      v10: 'https://gsvegetable.github.io/gongshui-open-source/thorn-switch/',
+      v20: 'https://gsvegetable.github.io/gongshui-open-source/thorn-switch/versions/2.0/'
+    },
+    labels: {
+      v10: '荆棘玫瑰 1.0',
+      v20: '荆棘玫瑰 2.0'
+    }
+  });
+
   // Pause off-screen previews at the host layer. This leaves artwork source and
   // rendering parameters untouched, while preventing hidden WebGL/Canvas loops
   // from competing with the preview the visitor is actually looking at.
