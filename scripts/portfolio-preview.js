@@ -268,8 +268,14 @@
         v240: ['versions/2.4.0/', 'versions/2.4.0']
       };
       const [sitePath, sourcePath] = paths[version] || paths.v220;
-      open.href = 'https://gsvegetable.github.io/gongshui-open-source/siri-glass/' + sitePath;
+      const projectUrl = 'https://gsvegetable.github.io/gongshui-open-source/siri-glass/' + sitePath;
+      open.href = projectUrl;
       source.href = 'https://github.com/GSvegetable/gongshui-open-source/tree/main/projects/siri-glass' + (sourcePath ? '/' + sourcePath : '');
+      const processingPreview = document.getElementById('siri-glass-processing-preview');
+      if (processingPreview) {
+        const nextPreviewUrl = projectUrl + '?state=processing&preview=1';
+        if (processingPreview.getAttribute('src') !== nextPreviewUrl) processingPreview.src = nextPreviewUrl;
+      }
     }
   });
 
