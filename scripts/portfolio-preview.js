@@ -298,6 +298,10 @@
     labels: {
       v10: '荆棘玫瑰 1.0',
       v20: '荆棘玫瑰 2.0'
+    },
+    onChange(version) {
+      const openLink = document.querySelector('#thorn-switch-work-panel .project-link');
+      if (openLink) openLink.href = links[version];
     }
   });
 
