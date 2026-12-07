@@ -341,6 +341,8 @@
       ['card.marimba.aria', '#marimba-card', 'aria-label'],
       ['card.siri-glass', '#siri-glass-card .card-title'],
       ['card.siri-glass.aria', '#siri-glass-card', 'aria-label'],
+      ['card.thorn-switch', '#thorn-switch-card .card-title'],
+      ['card.thorn-switch.aria', '#thorn-switch-card', 'aria-label'],
       ['card.chrome-cube.aria', '#chrome-cube-card', 'aria-label'],
       ['card.daylight.aria', '#lighthouse-card', 'aria-label'],
       ['card.orbit.aria', '#pixel-orbit-card', 'aria-label'],
