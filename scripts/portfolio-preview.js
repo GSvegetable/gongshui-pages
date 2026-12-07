@@ -258,25 +258,6 @@
       v230: 'Siri Glass 2.3.0 光学实验',
       v240: 'Siri Glass 2.4.0 参数实验'
     },
-    onChange: version => {
-      const open = document.getElementById('siri-glass-open-link');
-      const source = document.getElementById('siri-glass-source-link');
-      if (!open || !source) return;
-      const paths = {
-        v220: ['', ''],
-        v230: ['versions/2.3.0/', 'versions/2.3.0'],
-        v240: ['versions/2.4.0/', 'versions/2.4.0']
-      };
-      const [sitePath, sourcePath] = paths[version] || paths.v220;
-      const projectUrl = 'https://gsvegetable.github.io/gongshui-open-source/siri-glass/' + sitePath;
-      open.href = projectUrl;
-      source.href = 'https://github.com/GSvegetable/gongshui-open-source/tree/main/projects/siri-glass' + (sourcePath ? '/' + sourcePath : '');
-      const processingPreview = document.getElementById('siri-glass-processing-preview');
-      if (processingPreview) {
-        const nextPreviewUrl = projectUrl + '?state=processing&preview=1';
-        if (processingPreview.getAttribute('src') !== nextPreviewUrl) processingPreview.src = nextPreviewUrl;
-      }
-    }
   });
 
   createVersionSwitcher({
