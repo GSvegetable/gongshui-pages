@@ -24,7 +24,10 @@
   };
 
   // Loading UI belongs to each artwork mount, not to the whole page.
+  const LOADING_MARKUP = '<span class="card-load-pixels" aria-hidden="true"><i></i><i></i><i></i></span><span class="card-load-label">正在载入作品</span>';
   const loadingTimers = new WeakMap();
+  const retryHandlers = new WeakMap();
+  const retryCounts = new WeakMap();
   const getLoader = mount => {
     let loader = mount.querySelector(':scope > .card-load-state');
     if (loader) return loader;
@@ -32,7 +35,7 @@
     loader.className = 'card-load-state';
     loader.setAttribute('role', 'status');
     loader.setAttribute('aria-live', 'polite');
-    loader.innerHTML = '<span class="card-load-pixels" aria-hidden="true"><i></i><i></i><i></i></span><span class="card-load-label">正在载入作品</span>';
+    loader.innerHTML = LOADING_MARKUP;
     mount.appendChild(loader);
     mount.classList.add('is-loading');
     return loader;
@@ -42,12 +45,18 @@
       ? element
       : element.closest ? element.closest('.preview-mount') : null
   );
+  const setLoaderLabel = (mount, text) => {
+    const label = mount.querySelector(':scope > .card-load-state .card-load-label');
+    if (label) label.textContent = text;
+  };
 
-  const setMountState = (element, state, message) => {
+  const setMountState = (element, state, message, retry) => {
     // Live embed events originate from the inner slot, while the loader and
     // timeout belong to its .preview-mount parent. Always update that same node.
     const mount = resolvePreviewMount(element);
     if (!mount) return;
+    // Once an artwork has reported ready it never goes back to loading or error.
+    if (mount.classList.contains('is-loaded')) return;
     const loader = getLoader(mount);
     const timer = loadingTimers.get(mount);
     if (timer) { clearTimeout(timer); loadingTimers.delete(mount); }
@@ -55,7 +64,7 @@
     if (state === 'ready') {
       mount.classList.add('is-loaded');
       loader.classList.remove('is-error');
-      loader.innerHTML = '<span class="card-load-pixels" aria-hidden="true"><i></i><i></i><i></i></span><span class="card-load-label">正在载入作品</span>';
+      loader.innerHTML = LOADING_MARKUP;
       const placeholder = mount.querySelector('.portfolio-live-placeholder');
       if (placeholder) placeholder.hidden = true;
       loader.classList.add('is-hidden');
@@ -66,9 +75,29 @@
       mount.classList.add('is-load-error');
       loader.classList.add('is-error');
       loader.innerHTML = '<span class="card-load-error-mark" aria-hidden="true">!</span><span class="card-load-label"></span>';
-      loader.querySelector('.card-load-label').textContent = message || '暂时无法载入，请稍后重试';
+      loader.querySelector('.card-load-label').textContent = (message || '暂时无法载入，请稍后重试') + (retry ? ' · 点击重试' : '');
+      if (retry) retryHandlers.set(mount, retry);
+      else retryHandlers.delete(mount);
     }
   };
+
+  // Tap an error overlay to retry that one artwork.
+  document.addEventListener('click', event => {
+    const loader = event.target.closest && event.target.closest('.card-load-state.is-error');
+    if (!loader) return;
+    const mount = loader.closest('.preview-mount');
+    const retry = mount && retryHandlers.get(mount);
+    if (!retry) return;
+    event.stopPropagation();
+    event.preventDefault();
+    retryHandlers.delete(mount);
+    mount.classList.remove('is-load-error');
+    mount.classList.add('is-loading');
+    loader.classList.remove('is-error');
+    loader.innerHTML = LOADING_MARKUP;
+    retry();
+  }, true);
+
   const watchVisibleMount = (mount, onTimeout, delay = 15000) => {
     let started = false;
     const start = () => {
@@ -106,18 +135,67 @@
     if (type) frame.contentWindow.postMessage({ type }, PREVIEW_ORIGIN);
   };
 
+  // A single ping can be lost (the child may not be listening yet), so keep
+  // asking until the artwork answers or we give up.
+  const startHandshake = (frame, mount) => {
+    let tries = 0;
+    const tick = () => {
+      if (!mount.isConnected || mount.classList.contains('is-loaded')) return;
+      pingPreview(frame);
+      tries += 1;
+      if (tries < 40) window.setTimeout(tick, 600);
+    };
+    tick();
+  };
+
+  const loadTracker = window.__siteFrameLoaded;
+  const reloadFrame = frame => {
+    const src = frame.getAttribute('src');
+    if (!src) return false;
+    try { if (loadTracker && loadTracker.reset) loadTracker.reset(frame); } catch (_) {}
+    frame.setAttribute('src', src);
+    return true;
+  };
+
+  // Live (script-embedded) artworks are restarted through gallery-boot.js.
+  const retryLive = mount => {
+    const slot = mount.querySelector('[data-live-preview]');
+    const boot = window.siteGalleryBoot;
+    if (!slot || !boot || typeof boot.reactivate !== 'function') return false;
+    const kind = slot.getAttribute('data-live-preview');
+    try { if (slot.gongshuiEmbed) slot.gongshuiEmbed.destroy(); } catch (_) {}
+    delete instances[kind];
+    return boot.reactivate(mount.closest('.preview-card'));
+  };
+
   const initArtworkLoading = () => {
     document.querySelectorAll('.preview-card .preview-mount').forEach(mount => {
       const live = mount.querySelector('[data-live-preview]');
       const frame = mount.querySelector('iframe');
       getLoader(mount);
       if (live) {
-        watchVisibleMount(mount, () => setMountState(mount, 'error', '作品初始化超时，请刷新页面重试'), 25000);
-        return; // Live embeds report readiness through gongshui:embed:ready.
+        // Live embeds report readiness through gongshui:embed:ready. They only
+        // start booting near the viewport, so allow a generous window.
+        const armLive = () => watchVisibleMount(mount, () => {
+          const tries = retryCounts.get(mount) || 0;
+          if (tries < 1 && retryLive(mount)) {
+            retryCounts.set(mount, tries + 1);
+            setLoaderLabel(mount, '加载较慢，正在重试…');
+            armLive();
+            return;
+          }
+          setMountState(mount, 'error', '作品初始化超时', () => {
+            retryCounts.set(mount, 0);
+            retryLive(mount);
+            armLive();
+          });
+        }, 45000);
+        armLive();
+        return;
       }
       if (frame) {
         const needsHandshake = frame.matches('[data-pds-preview], [data-composition-frame]');
-        frame.addEventListener('load', () => {
+        const onLoaded = () => {
           // Only the two host-controlled pixel previews need a postMessage
           // handshake. Ordinary standalone pages (including pure-black Red)
           // are ready as soon as their iframe document fires load.
@@ -125,18 +203,37 @@
             setMountState(mount, 'ready');
             return;
           }
-          const label = mount.querySelector('.card-load-label');
-          if (label && mount.classList.contains('is-loading')) label.textContent = '作品文档已载入，正在确认画面就绪';
-          pingPreview(frame);
-        }, { once: true });
-        frame.addEventListener('error', () => setMountState(mount, 'error', '作品画面加载失败'), { once: true });
+          if (mount.classList.contains('is-loading')) setLoaderLabel(mount, '作品文档已载入，正在确认画面就绪');
+          startHandshake(frame, mount);
+        };
+        const timeoutMs = needsHandshake ? 25000 : 35000;
+        const timeoutText = needsHandshake ? '作品初始化超时' : '作品文档加载超时';
+        const armFrame = () => watchVisibleMount(mount, onTimeout, timeoutMs);
+        const onTimeout = () => {
+          const tries = retryCounts.get(mount) || 0;
+          if (tries < 1 && reloadFrame(frame)) {
+            retryCounts.set(mount, tries + 1);
+            setLoaderLabel(mount, '加载较慢，正在重试…');
+            armFrame();
+            return;
+          }
+          setMountState(mount, 'error', timeoutText, () => {
+            retryCounts.set(mount, 0);
+            reloadFrame(frame);
+            armFrame();
+          });
+        };
+        frame.addEventListener('load', onLoaded);
+        frame.addEventListener('error', () => setMountState(mount, 'error', '作品画面加载失败', () => {
+          reloadFrame(frame);
+          armFrame();
+        }), { once: true });
+        // The iframe may already have finished loading before this script ran
+        // (cached reloads); load-tracker.js remembers that for us.
+        if (loadTracker && loadTracker.has(frame)) onLoaded();
         // Ordinary documents get a longer navigation window. Only PDS / Orbit
         // wait for their explicit ready message after document load.
-        watchVisibleMount(
-          mount,
-          () => setMountState(mount, 'error', needsHandshake ? '作品初始化超时，请稍后重试' : '作品文档加载超时，请检查网络后重试'),
-          needsHandshake ? 25000 : 35000
-        );
+        armFrame();
       } else {
         setMountState(mount, 'ready');
       }
@@ -157,6 +254,7 @@
       loaded.add(defaultVersion);
       if (pending === defaultVersion) activate(defaultVersion);
     }, { once: true });
+    if (loadTracker && loadTracker.has(frame)) loaded.add(defaultVersion);
 
     const updateButtons = version => {
       document.querySelectorAll('[' + attr + ']').forEach(item => {
@@ -294,29 +392,40 @@
     }
   });
 
-  // Pause off-screen previews at the host layer. This leaves artwork source and
+  // Pause previews at the host layer. This leaves artwork source and
   // rendering parameters untouched, while preventing hidden WebGL/Canvas loops
-  // from competing with the preview the visitor is actually looking at.
+  // from competing with what the visitor is actually looking at:
+  //  · cards that are off-screen are paused;
+  //  · while one work is open (or flying back), every other card is paused too,
+  //    so the open / close animation gets the whole GPU.
   if ('IntersectionObserver' in window) {
     const inViewport = new WeakMap();
-    const updatePreviewActivity = card => {
-      const keepRunning = card.classList.contains('is-open') ||
-        card.classList.contains('is-animating') ||
-        card.classList.contains('is-closing');
-      card.classList.toggle('site-preview-paused', !inViewport.get(card) && !keepRunning);
+    const previewCards = [...document.querySelectorAll('.preview-card')];
+    const isBusy = card => card.classList.contains('is-open') ||
+      card.classList.contains('is-animating') ||
+      card.classList.contains('is-closing');
+    const isFocused = card => card.classList.contains('is-open') || card.classList.contains('is-closing');
+    let refreshQueued = false;
+    const refreshActivity = () => {
+      refreshQueued = false;
+      const workOpen = previewCards.some(isFocused);
+      previewCards.forEach(card => {
+        const offscreen = inViewport.has(card) && !inViewport.get(card);
+        card.classList.toggle('site-preview-paused', !isBusy(card) && (offscreen || workOpen));
+      });
+    };
+    const scheduleRefresh = () => {
+      if (refreshQueued) return;
+      refreshQueued = true;
+      window.requestAnimationFrame(refreshActivity);
     };
     const previewVisibility = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        inViewport.set(entry.target, entry.isIntersecting);
-        updatePreviewActivity(entry.target);
-      });
+      entries.forEach(entry => inViewport.set(entry.target, entry.isIntersecting));
+      scheduleRefresh();
     }, { rootMargin: '420px 0px' });
-    const previewCards = document.querySelectorAll('.preview-card');
     previewCards.forEach(card => previewVisibility.observe(card));
     if ('MutationObserver' in window) {
-      const stateObserver = new MutationObserver(records => {
-        records.forEach(record => updatePreviewActivity(record.target));
-      });
+      const stateObserver = new MutationObserver(scheduleRefresh);
       previewCards.forEach(card => stateObserver.observe(card, { attributes: true, attributeFilter: ['class'] }));
     }
     document.addEventListener('click', event => {
@@ -425,8 +534,13 @@
     // The wrapper's ready event only means its API object exists. Wait for the
     // embedded document itself; globe and corridor send explicit first-frame signals.
     Promise.resolve(detail.api.ready).then(ok => {
+      // A retry may have replaced this instance while we were waiting.
+      if (instances[kind] !== detail.api) return;
       if (!ok) {
-        setMountState(mount, 'error', '作品内部页面加载失败');
+        setMountState(mount, 'error', '作品内部页面加载失败', () => {
+          retryCounts.set(resolvePreviewMount(mount), 0);
+          retryLive(resolvePreviewMount(mount));
+        });
         return;
       }
       if (kind === 'liquid' && typeof detail.api.setVersion === 'function') {
@@ -436,12 +550,25 @@
       if (kind === 'navigation' || kind === 'eight') {
         requestAnimationFrame(() => requestAnimationFrame(() => setMountState(mount, 'ready')));
       } else {
-        try {
-          const origin = new URL(detail.iframe.src).origin;
-          detail.iframe.contentWindow.postMessage({ type: 'gongshui:embed:ping' }, origin);
-        } catch (_) {}
+        // One ping can be lost if the artwork is not listening yet: keep asking
+        // until it answers with its ready signal.
+        let tries = 0;
+        const ping = () => {
+          if (instances[kind] !== detail.api || mount.closest('.preview-mount')?.classList.contains('is-loaded')) return;
+          try {
+            const frame = detail.api.iframe || detail.iframe;
+            const origin = new URL(frame.src).origin;
+            frame.contentWindow.postMessage({ type: 'gongshui:embed:ping' }, origin);
+          } catch (_) {}
+          tries += 1;
+          if (tries < 40) window.setTimeout(ping, 700);
+        };
+        ping();
       }
-    }).catch(() => setMountState(mount, 'error', '作品内部页面加载失败'));
+    }).catch(() => {
+      if (instances[kind] !== detail.api) return;
+      setMountState(mount, 'error', '作品内部页面加载失败');
+    });
     if (kind === 'globe') {
       detail.api.onOpenWork(message => openWorkCard(message.workId));
       if (pendingGlobeWork) detail.api.selectWork(pendingGlobeWork);
