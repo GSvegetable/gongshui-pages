@@ -1,0 +1,5 @@
+/* 加载保护：被暂停（屏幕外 / 别的作品已打开）的卡片保持深色底和加载提示，
+   不再露出米色空框；加载失败的遮罩可以点击重试。 */
+.preview-card.site-preview-paused .preview-mount { background: #171717; }
+.preview-card.site-preview-paused .preview-mount > .card-load-state { display: flex !important; }
+.preview-mount.is-load-error .card-load-state.is-error { pointer-events: auto; cursor: pointer; }
