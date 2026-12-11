@@ -886,6 +886,17 @@ syncSearchUI();
     }
   };
 
+  /* ---------- 双轨卡片空间：纵向滚动归谁 ----------
+     卡片态把纵向滚动让给页面（否则画廊滚不动）；点开之后由作品自己吃掉，
+     这样在「已点开」这一级就能上下滑动作品内部，不必再点放大。 */
+  const setDualTrackScroll = owner => {
+    const frame = document.querySelector('#dual-track-card-space-card iframe');
+    if (!frame?.contentWindow) return;
+    try {
+      frame.contentWindow.postMessage({ type: '3sy:scroll', mode: owner }, 'https://gsvegetable.github.io');
+    } catch (_) {}
+  };
+
   /* 打开动画结束后：卡片转成文档坐标绝对定位，随页面上下自然滚动（取消吸顶） */
   const settle = () => {
     if (!current) return;
@@ -905,6 +916,7 @@ syncSearchUI();
     positionWorkExtras();
     positionDetailPanel();
     updateWorkSpacer();
+    setDualTrackScroll('internal');
   };
 
   /* 关闭 / 放大前：转回视口固定坐标 */
@@ -1284,6 +1296,7 @@ syncSearchUI();
     body.classList.remove('view-closing');
     unlockScroll();
     setActivePanel(null);
+    setDualTrackScroll('host');
 
     mode = 'closed';
     current = null;
@@ -1376,6 +1389,7 @@ syncSearchUI();
       applyBox(card, openBox());
     }
     setExpandControl(expanded);
+    setDualTrackScroll('internal');
 
     const last = snapshot(card);
     animateCard(work, first, last, () => {
