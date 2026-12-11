@@ -1560,7 +1560,17 @@ syncSearchUI();
     refreshRingLabels();
   });
 
-  window.addEventListener('resize', () => {
+  /* 尺寸变化要重新量一遍布局。resize 在拖窗口和手机地址栏收放时会连续触发，
+     每次都同步量一遍会把滚动拖卡，所以合并到一帧，尺寸没变就直接跳过。 */
+  let resizeRaf = 0;
+  let lastW = window.innerWidth;
+  let lastH = window.innerHeight;
+  const applyResize = () => {
+    resizeRaf = 0;
+    if (window.innerWidth === lastW && window.innerHeight === lastH) return;
+    lastW = window.innerWidth;
+    lastH = window.innerHeight;
+
     if (current && anim) stopAnim();
 
     if (mode === 'closing' && current) {
@@ -1584,6 +1594,10 @@ syncSearchUI();
       }
       mode = 'open';
     }
+  };
+  window.addEventListener('resize', () => {
+    if (resizeRaf) return;
+    resizeRaf = requestAnimationFrame(applyResize);
   });
 
   /* =========================================================

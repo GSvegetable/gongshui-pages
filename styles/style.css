@@ -1293,4 +1293,6 @@ body.is-bookmarks #bookmarks-view {
 }
 
 /* Off-screen artwork is paused without touching its source or visual implementation. */
-.preview-card.site-preview-paused .preview-mount > :not(script):not(style) { display: none !important; }
+/* 用 visibility 而不是 display：display:none 会把 iframe 的渲染层整个摘掉，
+   滚回视口时要重建，看起来就是闪一下。 */
+.preview-card.site-preview-paused .preview-mount > :not(script):not(style) { visibility: hidden !important; }
