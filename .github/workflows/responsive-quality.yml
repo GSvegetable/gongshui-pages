@@ -10,7 +10,6 @@ on:
       - "auth/confirm.html"
       - "auth/confirm/index.html"
       - "scripts/main.js"
-      - "scripts/daybreak-rail.js"
       - "styles/**"
       - "docs/RESPONSIVE-DESIGN.md"
       - ".github/workflows/responsive-quality.yml"
@@ -24,7 +23,6 @@ on:
       - "auth/confirm.html"
       - "auth/confirm/index.html"
       - "scripts/main.js"
-      - "scripts/daybreak-rail.js"
       - "styles/**"
       - "docs/RESPONSIVE-DESIGN.md"
       - ".github/workflows/responsive-quality.yml"
@@ -43,7 +41,6 @@ jobs:
       - name: Check browser script syntax
         run: |
           node --check scripts/main.js
-          node --check scripts/daybreak-rail.js
       - name: Verify responsive layout wiring
         run: |
           node --input-type=module <<'NODE'

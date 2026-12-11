@@ -1,0 +1,328 @@
+/* ==========================================================================
+   detail-card.css — 作品详情卡
+   --------------------------------------------------------------------------
+   详情卡和作品卡是同一张纸：米纸底、纯黑 3px 边框、硬投影。打开作品时，
+   卡片展开成「作品 + 标本卡」，详情卡只负责说明与操作。
+
+   · 全站只有一个饱和色：马里奥金。只用在三处——编号块、主操作、当前版本。
+   · 标签与版本块都是方角硬投影，按下去像马里奥方块一样沉下去。
+   · 顶部一行只放编号，把右上角让给浮动按钮（收藏 / 放大 / 关闭）。
+   · 平板、桌面、横持手机：作品右侧；竖屏手机：作品下方。
+   ========================================================================== */
+
+body .work-detail {
+  --dc-paper: #f5ecd9;
+  --dc-paper-2: #efe6d2;
+  --dc-ink: #1a1712;
+  --dc-ink-2: #4a4336;
+  --dc-ink-3: #8a7a5c;
+  --dc-line: #080808;
+  --dc-gold: #f4bd3c;
+  --dc-gold-hi: #ffd36a;
+  --dc-gold-ink: #1b160e;
+  --dc-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+/* ── 面板本体 ── */
+body .work-detail {
+  position: fixed;
+  z-index: 22;
+  top: 18px;
+  right: 18px;
+  bottom: 18px;
+  width: clamp(320px, 36vw, 480px);
+  min-width: 0;
+  max-width: none;
+  margin: 0;
+  padding: 18px 22px 26px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--dc-paper);
+  color: var(--dc-ink);
+  border: 3px solid var(--dc-line);
+  border-radius: 3px;
+  box-shadow: 8px 8px 0 rgba(0, 0, 0, .68);
+  font-family: inherit;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(24px);
+  transition:
+    transform var(--dur) var(--ease),
+    opacity var(--dur) var(--ease),
+    visibility 0s linear var(--dur);
+}
+
+body.viewing:not(.artwork-only) .work-detail.is-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: none;
+  transition:
+    transform var(--dur) var(--ease),
+    opacity var(--dur) var(--ease),
+    visibility 0s;
+}
+body.artwork-only .work-detail.is-active,
+body.view-closing .work-detail.is-active {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(24px);
+}
+
+body .work-detail::-webkit-scrollbar { width: 10px; }
+body .work-detail::-webkit-scrollbar-track {
+  background: var(--dc-paper-2);
+  border-left: 2px solid var(--dc-line);
+}
+body .work-detail::-webkit-scrollbar-thumb {
+  background: var(--dc-ink-3);
+  border: 2px solid var(--dc-paper-2);
+}
+body .work-detail {
+  scrollbar-width: thin;
+  scrollbar-color: var(--dc-ink-3) var(--dc-paper-2);
+}
+
+body .work-detail :focus-visible {
+  outline: 3px solid var(--dc-gold);
+  outline-offset: 2px;
+}
+
+/* ── 顶部一行：只有编号，右上角留给浮动按钮 ── */
+body .work-detail .detail-overview {
+  display: block;
+  margin: 0;
+  padding: 0;
+}
+body .work-detail .detail-copy {
+  display: block;
+  min-width: 0;
+  max-width: none;
+}
+body .work-detail .detail-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  margin: 0 0 6px;
+  padding: 0;
+  border: 0;
+}
+body .work-detail .detail-index {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  min-width: 34px;
+  height: 26px;
+  padding: 0 8px;
+  border: 3px solid var(--dc-line);
+  border-radius: 3px;
+  background: var(--dc-gold);
+  color: var(--dc-gold-ink);
+  box-shadow: 3px 3px 0 #000;
+  font: 900 11px/1 var(--dc-mono);
+  letter-spacing: .5px;
+}
+
+/* ── 标题与英文副标题 ── */
+body .work-detail .detail-copy h1 {
+  margin: 0 0 6px;
+  color: var(--dc-ink);
+  font-size: clamp(22px, 2.6vw, 30px);
+  font-weight: 900;
+  line-height: 1.12;
+  letter-spacing: -.5px;
+}
+body .work-detail .detail-copy > .english-title {
+  margin: 0 0 16px;
+  color: var(--dc-ink-3);
+  font: 800 11px/1.3 var(--dc-mono);
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+}
+
+/* ── 标签 ── */
+body .work-detail .detail-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 18px;
+  padding: 0;
+  border: 0;
+}
+body .work-detail .detail-tags .work-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 9px 7px;
+  border: 2px solid var(--dc-line);
+  border-radius: 3px;
+  background: var(--dc-paper-2);
+  color: var(--dc-ink);
+  box-shadow: 2px 3px 0 var(--dc-line);
+  font: 900 10px/1 var(--dc-mono);
+  letter-spacing: 1px;
+  white-space: nowrap;
+  transform: none;
+  transition: transform .1s, box-shadow .1s;
+}
+body .work-detail .detail-tags .work-tag::before {
+  content: "#";
+  color: #a2701a;
+  font-weight: 900;
+  letter-spacing: 0;
+}
+
+/* ── 说明文字 ── */
+body .work-detail .detail-description {
+  max-width: none;
+  margin: 0 0 20px;
+  padding: 0;
+  border: 0;
+  color: var(--dc-ink-2);
+  font-size: 14px;
+  line-height: 1.85;
+  text-wrap: pretty;
+}
+
+/* ── 操作：主操作是金块，次操作是纸块 ── */
+body .work-detail .detail-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+body .work-detail .detail-actions a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  min-height: 46px;
+  margin: 0;
+  padding: 0 14px;
+  border: 3px solid var(--dc-line);
+  border-radius: 3px;
+  box-shadow: 3px 4px 0 #000;
+  font: 900 12px/1 var(--dc-mono);
+  letter-spacing: .5px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform .1s, box-shadow .1s, background .15s;
+}
+body .work-detail .detail-actions .project-link {
+  background: var(--dc-gold);
+  color: var(--dc-gold-ink);
+}
+body .work-detail .detail-actions .creator-link {
+  background: var(--dc-paper-2);
+  color: var(--dc-ink);
+}
+body .work-detail .detail-actions .link-arrow {
+  margin: 0 0 0 auto;
+  font-size: 15px;
+}
+body .work-detail .detail-actions a:hover {
+  transform: translate(1px, 2px);
+  box-shadow: 2px 2px 0 #000;
+}
+body .work-detail .detail-actions .project-link:hover { background: var(--dc-gold-hi); }
+body .work-detail .detail-actions a:active {
+  transform: translate(3px, 4px);
+  box-shadow: none;
+}
+
+/* ── 版本 / 场景：按下的是当前版本 ── */
+body .work-detail .work-version-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  margin: 22px 0 0;
+  padding: 18px 0 0;
+  border-top: 2px solid var(--dc-line);
+}
+body .work-detail .work-version-panel h2 {
+  margin: 0;
+  color: var(--dc-ink-3);
+  font: 900 10px/1 var(--dc-mono);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+body .work-detail .work-version-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+body .work-detail .work-version-button {
+  min-height: 40px;
+  padding: 0 13px;
+  border: 3px solid var(--dc-line);
+  border-radius: 3px;
+  background: var(--dc-paper-2);
+  color: var(--dc-ink);
+  box-shadow: 3px 4px 0 #000;
+  font: 900 11px/1.2 var(--dc-mono);
+  letter-spacing: .3px;
+  cursor: pointer;
+  transition: transform .1s, box-shadow .1s, background .15s, color .15s;
+}
+body .work-detail .work-version-button:hover {
+  transform: translate(1px, 2px);
+  box-shadow: 2px 2px 0 #000;
+}
+body .work-detail .work-version-button:active {
+  transform: translate(3px, 4px);
+  box-shadow: none;
+}
+body .work-detail .work-version-button.is-active {
+  background: var(--dc-gold);
+  color: var(--dc-gold-ink);
+  transform: translate(2px, 3px);
+  box-shadow: 1px 1px 0 #000;
+}
+
+/* ── 竖屏手机：卡片下方 ── */
+@media (max-width: 680px) and (min-height: 520px) {
+  body .work-detail {
+    position: absolute;
+    top: auto;
+    right: 14px;
+    bottom: auto;
+    left: 14px;
+    width: auto;
+    height: auto;
+    max-width: none;
+    max-height: none;
+    padding: 16px 16px max(26px, env(safe-area-inset-bottom));
+    overflow: visible;
+    box-shadow: 6px 6px 0 rgba(0, 0, 0, .68);
+  }
+  body .work-detail .detail-eyebrow { min-height: 0; margin-bottom: 10px; }
+}
+
+/* ── 矮屏（横持手机 / 矮窗口）：仍是侧栏，收紧节奏 ── */
+@media (min-width: 681px) and (max-height: 560px) {
+  body .work-detail { padding: 14px 18px 20px; }
+  body .work-detail .detail-eyebrow { min-height: 40px; }
+  body .work-detail .detail-copy h1 { font-size: clamp(19px, 2.2vw, 24px); }
+  body .work-detail .detail-description { margin-bottom: 14px; font-size: 13px; line-height: 1.75; }
+  body .work-detail .detail-actions a { min-height: 42px; }
+  body .work-detail .work-version-panel { margin-top: 16px; padding-top: 14px; }
+}
+
+@media (max-width: 380px) {
+  body .work-detail { padding-inline: 14px; }
+  body .work-detail .detail-actions a { min-height: 44px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body .work-detail,
+  body .work-detail * {
+    transition-duration: 1ms !important;
+    animation: none !important;
+  }
+}
