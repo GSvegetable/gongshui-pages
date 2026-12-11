@@ -1,7 +1,7 @@
 # 仓库职责与作品代码归属
 
-> 适用版本：gongshui-pages v2.24.0  
-> 最后核对：2026-11-30
+> 适用版本：gongshui-pages v2.25.0  
+> 最后核对：2026-12-11
 
 ## 一、两个仓库分别负责什么
 
@@ -15,18 +15,25 @@
 
 ## 二、作品清单与源码归属
 
-| # | 作品 | 唯一源码位置 | 网站展示方式 |
+| # | 作品（卡片 `data-id`） | 唯一源码位置 | 网站展示方式 |
 |---|---|---|---|
-| 1 | 像素昼夜开关 / Pixel Daylight Switch | `projects/pixel-daylight-switch/` | 独立 iframe |
-| 2 | 像素圆环 / Pixel Orbit | `projects/pixel-orbit/` | 独立 iframe |
-| 3 | 投稿者地球 / Contributors Globe | `projects/contributors-globe/` | 独立 iframe，独立数据与地理素材 |
-| 4 | 收藏长廊 / The Bookmark Hall | `projects/bookmark-hall/` | 独立 iframe，宿主传入公开收藏记录 |
-| 5 | 导航交互系统 / Navigation Interaction System | `projects/navigation-interaction/` | 独立 iframe，24 枚按钮交互样本 |
-| 6 | 水银液态开关 / Liquid Mercury Toggle | `projects/liquid-toggle/` | 独立 iframe，WebGL2 水银流体开关 |
+| 1 | 像素昼夜开关 `pixel-daylight-switch` | `projects/pixel-daylight-switch/` | 独立 iframe |
+| 2 | 像素圆环 `pixel-orbit` | `projects/pixel-orbit/` | 独立 iframe，宿主负责三个场景的切换与预加载 |
+| 3 | 投稿者地球 `contributors-globe` | `projects/contributors-globe/` | `embed.js` 生成的独立 iframe，独立数据与地理素材 |
+| 4 | 收藏长廊 `bookmarks-corridor` | `projects/bookmark-hall/` | `embed.js` 生成的独立 iframe，宿主传入公开收藏记录 |
+| 5 | 红 `red` | `projects/red/` | 独立 iframe，没有详情面板 |
+| 6 | 水银液态开关 `liquid-toggle` | `projects/liquid-toggle/` | `embed.js` 生成的独立 iframe，WebGL2 水银流体开关 |
+| 7 | 双轨卡片空间 `dual-track-card-space` | `projects/3-sy/` | 独立 iframe（`?embed=1`） |
+| 8 | Chrome Cube `chrome-cube` | `projects/chrome-cube/` | 独立 iframe，宿主按版本切换 |
+| 9 | Marimba `marimba` | `projects/marimba/` | 独立 iframe |
+| 10 | Siri Glass `siri-glass` | `projects/siri-glass/` | 独立 iframe，宿主按版本切换 |
+| 11 | 荆棘玫瑰 `thorn-switch` | `projects/thorn-switch/` | 独立 iframe，宿主按版本切换 |
+
+已下线的作品不再有卡片、面板或源码：导航交互系统（`navigation-interaction`）、压感按钮（`pressure-button`）。
 
 ### 3_sy 双轨卡片空间
 
-这是第七件可见作品。网站以特殊跨网格卡片展示，不参与常规作品搜索与详情目录。唯一可编辑源码归属 [GSvegetable/3_sy](https://github.com/GSvegetable/3_sy)；`gongshui-open-source/projects/3-sy/` 是由 Pages 工作流构建和发布的副本，访问路径为 `/3-sy/`。
+与其它作品使用同一套标准卡片结构（`data-id` / `data-detail`），参与搜索与详情目录。源码位置是 `gongshui-open-source/projects/3-sy/`，访问路径为 `/3-sy/`。
 
 ## 三、宿主与作品的边界
 
@@ -53,17 +60,14 @@
 
 宿主通过 `gongshui:contributors-globe:select-work` 发送选中作品 ID；作品拥有自己的贡献者数据与地图资源。
 
-### Navigation Interaction System
-
-项目提供 `select()` / `onSelect()` API，仅展示按钮视觉和交互样本。真实网站路由仍由宿主负责。
-
 ### Liquid Mercury Toggle
 
 项目提供零依赖 `<liquid-toggle>` Web Component，主渲染使用 WebGL2 metaballs，缺少 WebGL2 时降级到 Canvas 2D。独立 iframe loader 提供 `setChecked()`、`setGlow()`、`setDisabled()`、`toggle()` 和 `onChange()`。宿主验证消息的 `event.source` 与 `event.origin`；作品不读取宿主页面数据。
 
 ## 五、版本、缓存与发布
 
-- 网站版本以首页角落版本号、三份 README 徽章和 `docs/CHANGELOG.md` 为准；当前为 **v2.24.0**。
+- 网站版本以三份 README 徽章和 `docs/CHANGELOG.md` 为准；当前为 **v2.25.0**。首页角落的版本号元素已不存在，不要再按它核对。
+- 同一个资源在所有页面只能有一个 `?v=` 缓存版本，由 `tests/site-integrity.test.mjs` 校验。
 - `?v=` 是资源缓存标识；只有修改的资源才更新对应缓存号。
 - 每个作品维护自己的版本、CHANGELOG、依赖许可说明与测试。
 - 根目录 GitHub Actions workflow 将各个项目组装到 GitHub Pages；源码路径中的 `projects/` 不出现在最终 URL 中。

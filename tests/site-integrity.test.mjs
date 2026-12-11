@@ -1,0 +1,112 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile, readdir, stat } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const read = file => readFile(path.join(root, file), 'utf8');
+
+const PAGES = [
+  'index.html',
+  'login.html',
+  'admin.html',
+  'privacy.html',
+  'auth/confirm.html',
+  'auth/confirm/index.html'
+];
+
+const isLocal = ref => !/^(https?:|data:|mailto:|tel:|#|\/\/)/.test(ref);
+const refsOf = html => [...html.matchAll(/(?:src|href)="([^"]+)"/g)].map(match => match[1]);
+const resolveRef = (page, ref) =>
+  path.resolve(path.dirname(path.join(root, page)), ref.split('?')[0].split('#')[0]);
+
+test('every local asset referenced by a page exists on disk', async () => {
+  const missing = [];
+  for (const page of PAGES) {
+    const html = await read(page);
+    for (const ref of refsOf(html)) {
+      if (!isLocal(ref)) continue;
+      try {
+        await stat(resolveRef(page, ref));
+      } catch (_) {
+        missing.push(page + ' -> ' + ref);
+      }
+    }
+  }
+  assert.deepEqual(missing, []);
+});
+
+test('each asset is referenced with exactly one cache version', async () => {
+  const versions = new Map();
+  for (const page of PAGES) {
+    const html = await read(page);
+    for (const ref of refsOf(html)) {
+      if (!isLocal(ref)) continue;
+      const query = ref.split('?')[1] || '';
+      const match = query.match(/(?:^|&)v=([^&]+)/);
+      if (!match) continue;
+      const file = resolveRef(page, ref);
+      if (!versions.has(file)) versions.set(file, new Map());
+      const seen = versions.get(file);
+      if (!seen.has(match[1])) seen.set(match[1], []);
+      seen.get(match[1]).push(page);
+    }
+  }
+  const conflicts = [];
+  for (const [file, seen] of versions) {
+    if (seen.size < 2) continue;
+    const detail = [...seen.entries()].map(([version, pages]) => version + ' (' + pages.join(', ') + ')').join(' vs ');
+    conflicts.push(path.relative(root, file) + ': ' + detail);
+  }
+  assert.deepEqual(conflicts, [], 'one cache version per file keeps returning visitors from downloading the same asset twice');
+});
+
+test('no shipped script or stylesheet is empty', async () => {
+  const empty = [];
+  for (const dir of ['scripts', 'styles']) {
+    const entries = await readdir(path.join(root, dir), { withFileTypes: true });
+    for (const entry of entries) {
+      if (!entry.isFile() || !/\.(js|css)$/.test(entry.name)) continue;
+      const info = await stat(path.join(root, dir, entry.name));
+      if (info.size === 0) empty.push(dir + '/' + entry.name);
+    }
+  }
+  assert.deepEqual(empty, []);
+});
+
+test('pixel orbit showcase cache version matches the switcher', async () => {
+  const js = await read('scripts/orbit-versions.js');
+  const sceneVersion = (js.match(/const SCENE_VERSION = '([^']+)'/) || [])[1];
+  assert.ok(sceneVersion, 'SCENE_VERSION not found in scripts/orbit-versions.js');
+  const html = await read('index.html');
+  const src = (html.match(/showcase\.html\?v=([^&"]+)/) || [])[1];
+  assert.equal(src, sceneVersion, 'index.html showcase ?v= must equal SCENE_VERSION, otherwise the card reloads its artwork on every visit');
+});
+
+test('detail panels and cards agree', async () => {
+  const html = await read('index.html');
+  const cardPanels = [...html.matchAll(/data-detail="([^"]+)"/g)].map(match => match[1]);
+  const panels = [...html.matchAll(/<section[^>]*class="[^"]*work-detail[^"]*"[^>]*id="([^"]+)"/g)].map(match => match[1]);
+  assert.deepEqual(cardPanels.filter(id => !panels.includes(id)), [], 'cards point at panels that do not exist');
+  assert.deepEqual(panels.filter(id => !cardPanels.includes(id)), [], 'detail panels no card can open');
+});
+
+test('every page ships a Content Security Policy', async () => {
+  const without = [];
+  for (const page of PAGES) {
+    const html = await read(page);
+    if (!/http-equiv="Content-Security-Policy"/.test(html)) without.push(page);
+  }
+  assert.deepEqual(without, []);
+});
+
+test('removed dead scripts are no longer referenced', async () => {
+  const removed = ['portfolio-actions.js', 'sy-card.js', 'site-loader.js'];
+  const stale = [];
+  for (const page of PAGES) {
+    const html = await read(page);
+    for (const name of removed) if (html.includes(name)) stale.push(page + ' -> ' + name);
+  }
+  assert.deepEqual(stale, []);
+});

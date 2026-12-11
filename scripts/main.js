@@ -171,10 +171,6 @@ const tr = (key, fallback, vars) => {
 /* =========================================================
    1. 导航、搜索与列表渲染
    ========================================================= */
-const navHome = document.getElementById('nav-home');
-const navBookmark = document.getElementById('nav-bookmark');
-const navIndex = document.getElementById('nav-index');
-const compassView = document.getElementById('compass-view');
 const galleryCards = works.map(work => work.card);
 const emptyState = document.getElementById('empty-state');
 const galleryGrid = document.querySelector('main > .grid');
@@ -248,7 +244,7 @@ const searchDescOf = card => {
 const renderGallery = () => {
   // The site is a single portfolio page; the old bookmarks tab is no longer navigable.
   AppState.currentTab = 'home';
-  document.body.classList.remove('is-bookmarks', 'compass-mode');
+  document.body.classList.remove('is-bookmarks');
   const query = norm(AppState.searchQuery);
   let visibleWorks = 0;
   galleryCards.forEach(item => {
@@ -1143,7 +1139,11 @@ syncSearchUI();
           );
         });
       }
-      frame.contentWindow?.postMessage({ type: 'pixel-orbit-composition', composition }, TRUSTED_PREVIEW_ORIGIN);
+      // Skip a frame that has not committed its document yet; the load listener
+      // above replays the state. Posting to its about:blank page only logs a warning.
+      if (frame.contentDocument?.location?.href !== 'about:blank') {
+        frame.contentWindow?.postMessage({ type: 'pixel-orbit-composition', composition }, TRUSTED_PREVIEW_ORIGIN);
+      }
     });
   };
 
@@ -1574,6 +1574,10 @@ syncSearchUI();
      ========================================================= */
   const pdsPreviewFrame = document.querySelector('#lighthouse-card iframe[data-pds-preview]');
   const syncPdsPreviewScene = scene => {
+    // A frame whose document has not committed yet still holds its initial
+    // about:blank page and inherits the host origin: the message cannot reach the
+    // artwork there and only logs a warning. The load listener below replays it.
+    if (pdsPreviewFrame?.contentDocument?.location?.href === 'about:blank') return;
     pdsPreviewFrame?.contentWindow?.postMessage({ type: 'pds-set-scene', scene }, TRUSTED_PREVIEW_ORIGIN);
   };
   if (pdsPreviewFrame) {

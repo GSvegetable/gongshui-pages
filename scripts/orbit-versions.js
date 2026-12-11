@@ -27,12 +27,25 @@
   const currentUrl = new URL(initialSrc, location.href);
   const needsSwap = currentUrl.searchParams.get('scene') !== selected ||
                     currentUrl.searchParams.get('v') !== SCENE_VERSION;
-  originalFrame.removeAttribute('src');
+  // Drop the in-flight navigation only when it points at the wrong artwork.
+  // Touching a frame that is already correct (removing src, moving it through the
+  // DOM) destroys its browsing context and makes the heavy artwork load twice.
+  if (needsSwap) originalFrame.removeAttribute('src');
 
   const mount = originalFrame.parentElement;
   const stack = document.createElement('div');
   stack.className = 'orbit-frame-stack';
-  mount.replaceChild(stack, originalFrame);
+  mount.insertBefore(stack, originalFrame);
+
+  // Attaching an already connected iframe with appendChild destroys its browsing
+  // context and reloads the artwork, so use the atomic move where it exists.
+  const attachToStack = frame => {
+    if (frame.parentNode === stack) return;
+    if (frame.isConnected && typeof stack.moveBefore === 'function') {
+      try { stack.moveBefore(frame, null); return; } catch (_) {}
+    }
+    stack.appendChild(frame);
+  };
 
   const frames = new Map();
   const ready = new Set();
@@ -64,12 +77,17 @@
     frame.classList.toggle('is-visible', scene === activeScene);
     frames.set(scene, frame);
 
+    // Map the window as soon as it exists so an early ready message is not lost.
+    const remember = () => { if (frame.contentWindow) frameScenes.set(frame.contentWindow, scene); };
     const ping = () => {
-      if (frame.contentWindow) {
-        frameScenes.set(frame.contentWindow, scene);
-        frame.contentWindow.postMessage({ type: 'pixel-orbit-ping' }, PREVIEW_ORIGIN);
-      }
+      remember();
+      // A frame whose document has not committed yet still holds its initial
+      // about:blank page and inherits the host origin: a ping there cannot reach
+      // the artwork and only logs a console warning. The load listener pings later.
+      if (frame.contentDocument?.location?.href === 'about:blank') return;
+      frame.contentWindow?.postMessage({ type: 'pixel-orbit-ping' }, PREVIEW_ORIGIN);
     };
+    remember();
     frame.addEventListener('load', ping);
     frame.addEventListener('error', () => {
       ready.delete(scene);
@@ -87,8 +105,7 @@
         scheduleNextPreload();
       }
     }, { once: true });
-    stack.appendChild(frame);
-    ping();
+    attachToStack(frame);
   };
 
   const ensureFrame = scene => {
@@ -173,7 +190,7 @@
   }
 
   registerFrame(originalFrame, selected);
-  originalFrame.src = needsSwap ? sourceFor(selected) : initialSrc;
+  if (needsSwap) originalFrame.src = sourceFor(selected);
 
   buttons.forEach(button => button.addEventListener('click', event => {
     event.stopPropagation();

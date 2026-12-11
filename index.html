@@ -6,15 +6,16 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gsvegetable.github.io; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' https://izvdwjqixnhsxskjsolq.supabase.co; frame-src 'self' https://gsvegetable.github.io; font-src 'self' data:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-visual" />
   <meta name="theme-color" content="#171717" />
+  <link rel="preconnect" href="https://gsvegetable.github.io" />
   <title>宫水.com | UI标本 Specimen</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗂️</text></svg>" />
-  <link rel="stylesheet" href="./styles/style.css?v=2.13.5" />
-  <link rel="stylesheet" href="./styles/card-loading.css?v=1.0.0" />
+  <link rel="stylesheet" href="./styles/style.css?v=2.14.0" />
+  <link rel="stylesheet" href="./styles/card-loading.css?v=1.1.0" />
   <link rel="stylesheet" href="./styles/orbit-art.css?v=1.2.2" />
 
 
-  <link rel="stylesheet" href="./styles/portfolio-works.css?v=2.1.2" />
-  <link rel="stylesheet" href="./styles/responsive.css?v=1.0.4" />
+  <link rel="stylesheet" href="./styles/portfolio-works.css?v=2.2.0" />
+  <link rel="stylesheet" href="./styles/responsive.css?v=1.0.5" />
   <link rel="stylesheet" href="./styles/daybreak-rail.css?v=2.5.0" />
   <link rel="stylesheet" href="./styles/detail-horizon.css?v=4.2.5" />
   <link rel="stylesheet" href="./styles/liquid-panel.css?v=1.0.0" />
@@ -51,7 +52,6 @@
   </header>
 
   <main>
-    <div id="compass-view" class="compass-view" aria-hidden="true"></div>
     <div id="bookmarks-view" hidden aria-label="收藏长廊"></div>
     <div class="grid" id="works">
       <!-- 作品 1 -->
@@ -65,7 +65,7 @@
       <!-- 作品 2 -->
       <article class="preview-card" id="pixel-orbit-card" data-id="pixel-orbit" data-tags="像素风" data-en="Pixel Orbit" data-detail="orbit-detail-panel" tabindex="0" aria-label="打开像素圆环作品详情">
         <div class="preview-mount">
-          <iframe data-composition-frame src="https://gsvegetable.github.io/gongshui-open-source/showcase.html?v=1.3.10&scene=planet&composition=art" title="Pixel Orbit 像素圆环作品展示" loading="lazy" referrerpolicy="no-referrer" allow="fullscreen"></iframe>
+          <iframe data-composition-frame src="https://gsvegetable.github.io/gongshui-open-source/showcase.html?v=1.4.1&scene=planet&composition=art" title="Pixel Orbit 像素圆环作品展示" loading="lazy" referrerpolicy="no-referrer" allow="fullscreen"></iframe>
         </div>
         <div class="card-info orbit-card-info">
           <div class="orbit-card-heading"><span class="card-title">像素圆环</span></div>
@@ -74,11 +74,11 @@
       
 
       <article class="preview-card portfolio-card" id="contributors-globe-card" data-id="contributors-globe" data-tags="地球 投稿者 交互 数据可视化" data-en="Contributors Globe" data-detail="globe-work-panel" tabindex="0" aria-label="打开投稿者地球作品详情">
-        <div class="preview-mount portfolio-live-mount"><div class="portfolio-live-placeholder"><span class="portfolio-live-mark">GLOBE / LIVE</span><span>真实投稿者地球 · 可旋转探索</span></div><div data-live-preview="globe" data-contributors-globe-embed data-embed-fill></div><script src="https://gsvegetable.github.io/gongshui-open-source/contributors-globe/embed.js?v=1.3.2" data-flag="0" data-search="0" data-controls="0" data-contributors-src="https://xn--3bts89a.com/assets/data/contributors-globe.json"></script></div>
+        <div class="preview-mount portfolio-live-mount"><div class="portfolio-live-placeholder"><span class="portfolio-live-mark">GLOBE / LIVE</span><span>真实投稿者地球 · 可旋转探索</span></div><div data-live-preview="globe" data-contributors-globe-embed data-gongshui-embed-slot data-embed-fill></div><script defer src="https://gsvegetable.github.io/gongshui-open-source/contributors-globe/embed.js?v=1.3.2" data-flag="0" data-search="0" data-controls="0" data-contributors-src="https://xn--3bts89a.com/assets/data/contributors-globe.json"></script></div>
         <div class="card-info"><span class="card-title">投稿者地球</span></div>
       </article>
       <article class="preview-card portfolio-card" id="bookmarks-corridor-card" data-id="bookmarks-corridor" data-tags="收藏 长廊 空间 像素 3D" data-en="The Bookmark Hall" data-detail="corridor-work-panel" tabindex="0" aria-label="打开收藏长廊作品详情">
-        <div class="preview-mount portfolio-live-mount"><div data-live-preview="corridor" data-bookmark-hall-embed data-embed-fill></div><script src="https://gsvegetable.github.io/gongshui-open-source/bookmark-hall/embed.js?v=1.1.2" data-controls="0"></script></div>
+        <div class="preview-mount portfolio-live-mount"><div data-live-preview="corridor" data-bookmark-hall-embed data-gongshui-embed-slot data-embed-fill></div><script defer src="https://gsvegetable.github.io/gongshui-open-source/bookmark-hall/embed.js?v=1.1.2" data-controls="0"></script></div>
         <div class="card-info"><span class="card-title">收藏长廊</span></div>
       </article>
       <article class="preview-card portfolio-card" id="red-card" data-id="red" data-tags="红 纯黑 极简" data-en="Red" tabindex="0" aria-label="红">
@@ -94,7 +94,7 @@
         <div class="preview-mount portfolio-live-mount">
           <div class="portfolio-live-placeholder"><span class="portfolio-live-mark">MERCURY / LIVE</span><span>液态金属 · 实时物理交互</span></div>
           <div data-live-preview="liquid" data-liquid-toggle-embed data-embed-fill></div>
-          <script src="https://gsvegetable.github.io/gongshui-open-source/liquid-toggle/embed.js?v=4.0.4" data-engine="math2" data-version="2.0.4" data-loading="eager" data-label="Liquid Mercury Toggle · 水银液态开关"></script>
+          <script defer src="https://gsvegetable.github.io/gongshui-open-source/liquid-toggle/embed.js?v=4.0.4" data-engine="math2" data-version="2.0.4" data-loading="eager" data-label="Liquid Mercury Toggle · 水银液态开关"></script>
         </div>
         <div class="card-info"><span class="card-title">水银液态开关</span></div>
       </article>
@@ -103,7 +103,7 @@
       <!-- 作品 7：双轨卡片空间。使用与其他作品相同的标准卡片结构。 -->
       <article class="preview-card portfolio-card" id="dual-track-card-space-card" data-id="dual-track-card-space" data-tags="双轨 卡片 空间 交互 轨道" data-en="Dual-Track Card Space" data-detail="dual-track-card-space-panel" tabindex="0" aria-label="打开双轨卡片空间作品详情">
         <div class="preview-mount">
-          <iframe class="portfolio-live-frame" src="https://gsvegetable.github.io/gongshui-open-source/3-sy/?embed=1" data-ready-on-load title="双轨卡片空间作品展示" loading="lazy" referrerpolicy="no-referrer" allow="fullscreen"></iframe>
+          <iframe class="portfolio-live-frame" src="https://gsvegetable.github.io/gongshui-open-source/3-sy/?embed=1" data-ready-on-load title="双轨卡片空间作品展示" loading="lazy" referrerpolicy="no-referrer" allow="fullscreen; accelerometer; gyroscope"></iframe>
         </div>
         <div class="card-info"><span class="card-title">双轨卡片空间</span></div>
       </article>
@@ -182,9 +182,6 @@
   </section>
 
   <section class="work-detail portfolio-detail" id="corridor-work-panel" role="dialog" aria-modal="true" aria-hidden="true">
-  </section>
-
-  <section class="work-detail portfolio-detail" id="navigation-work-panel" role="dialog" aria-modal="true" aria-hidden="true">
   </section>
 
 
@@ -296,23 +293,22 @@
   <!-- v2.13.3: reliable globe theme control and touch-feedback cleanup -->
 
 
-  <script src="./scripts/main.js?v=2.13.10"></script>
+  <script src="./scripts/main.js?v=2.14.0"></script>
   <script src="./scripts/daybreak-rail.js?v=2.4.1"></script>
-  <script src="./scripts/portfolio-actions.js?v=1.1.0"></script>
   <script src="./scripts/nav-history.js?v=1.0.0"></script>
   <script src="./scripts/compare.js?v=1.3.2"></script>
-  <script src="./scripts/orbit-versions.js?v=1.4.1"></script>
+  <script src="./scripts/orbit-versions.js?v=1.4.2"></script>
   <script src="./scripts/scroll-ui.js?v=2.1.1"></script>
   <!-- 账号：配置 → 客户端 → 顶栏入口 → 数据同步，顺序不能换（sync 依赖 auth） -->
   <script src="./scripts/auth-config.js?v=1.0.1"></script>
   <script src="./scripts/auth.js?v=1.2.6"></script>
   <script src="./scripts/account.js?v=1.5.2"></script>
   <script src="./scripts/sync.js?v=1.1.0"></script>
-  <script src="./scripts/risk.js?v=1.0.3"></script>
-  <script src="./scripts/home-page.js?v=1.1.0"></script>
+  <script src="./scripts/risk.js?v=1.0.4"></script>
+  <script src="./scripts/home-page.js?v=1.2.0"></script>
 
 
-  <script src="./scripts/portfolio-preview.js?v=2.8.7"></script>
+  <script src="./scripts/portfolio-preview.js?v=2.9.0"></script>
   <script src="./scripts/liquid-panel.js?v=1.0.0"></script>
 </body>
 </html>

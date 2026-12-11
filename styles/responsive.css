@@ -192,11 +192,6 @@ main {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .compass-view-inner {
-    width: min(620px, 100%);
-    padding-left: 0;
-  }
-
   .back-to-top {
     bottom: max(16px, env(safe-area-inset-bottom));
   }

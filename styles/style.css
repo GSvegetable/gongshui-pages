@@ -68,26 +68,6 @@ body.view-closing #mario-nav { transition: none; }
 .block-q,.block-coin { --face:#efa02c; --side:#a85f10; --ink:#1b2146; }
 .block-brick { --face:#ffd400; --side:#b58f00; --ink:#1b2146; }
 
-/* ---------- 指南针视图：首页里的另一个视图，不是新页面 ----------
-   点中间那个方块，作品列表收起、指南针内容出现；
-   左侧三个马里奥方块始终留在原位可见。 */
-#compass-view { display:none; }
-body.compass-mode #compass-view { display:block; }
-body.compass-mode { overflow:hidden; }
-body.compass-mode .grid { display:none; }
-body.compass-mode .top-bar { opacity:0; visibility:hidden; pointer-events:none; }
-.compass-view-inner { width:min(620px,100%); padding-left:24px; }
-.compass-view-block {
-  display:grid;place-items:center;width:74px;height:74px;margin:0 0 28px;
-  border:3px solid #34220e;border-radius:5px;background:#ffd400;color:#1b2146;
-  box-shadow:0 5px 0 #b58f00,0 7px 0 #34220e;
-}
-.compass-view-block svg { width:36px;height:36px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round; }
-.compass-view-kicker { margin:0 0 12px;color:#f4bd3c;font:900 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:2.4px; }
-.compass-view h1 { margin:0;color:#f4f0e8;font-size:clamp(32px,6vw,54px);font-weight:900;letter-spacing:-1.8px;line-height:1.08; }
-.compass-view-note { margin:18px 0 0;color:#b8aa92;font-size:13px;line-height:1.95; }
-@media(max-width:600px){ .compass-view-inner { padding-left:24px; } }
-
 /* ---------- 搜索：仅在作品列表视图出现 ---------- */
 .top-bar {
   position: fixed;

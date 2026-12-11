@@ -1,3 +1,36 @@
+## v2.25.0（2026-12-11）
+
+### Fixed
+- 修复荆棘玫瑰版本切换完全失效：`scripts/portfolio-preview.js` 的 `onChange` 回调引用了不在该作用域的 `links`，抛出 `ReferenceError`。异常发生在脚本初始化阶段，其后的宿主适配代码全部没有执行：卡片加载态、占位层隐藏、离屏预览暂停、液态开关版本切换、收藏长廊数据同步、`window.siteGlobe`。
+- 修复像素圆环卡片每次进站把作品加载两遍：脚本无条件清空 iframe 的 `src` 并把它从 DOM 摘下再挂回，销毁浏览上下文导致重载。现在正确的 iframe 不再被触碰，挂载改用原子移动（`moveBefore`，不支持时回退到原行为）。
+- 修复双轨卡片空间在首页无法使用陀螺仪倾斜：iframe 缺少 `accelerometer; gyroscope` 权限。
+- 首页三个跨站作品嵌入脚本改为 `defer`，不再阻塞 HTML 解析；站点自身脚本不再等待 `gsvegetable.github.io` 响应。
+- 消除加载期间向尚未提交文档的 iframe 发送 `postMessage` 产生的控制台警告（环形作品、像素昼夜开关、像素圆环三处）。
+- `auth/confirm.html` 与 `auth/confirm/index.html` 补上 Content Security Policy。
+- 修复投稿者地球与收藏长廊的嵌入没有挂进卡片自己的槽位：缺少 `data-gongshui-embed-slot`，共享 runtime 会另建一个槽位，宿主因此永远注册不到它们。
+- 修复 `gongshui:embed:ready` 的时序：runtime 在 `mount()` 内部就派发事件，而作品自己的 loader 要等 `mount()` 返回后才挂上 `onOpenWork` / `onOpen`。宿主现在延后一个宏任务再接线，并加上方法存在性保护。
+- 加载超时改为让路：超时后如果卡片里已经有 iframe，就撤掉遮罩让作品显示，只有完全没有 iframe 才报错。原先慢网下会用不透明错误面板盖住仍在渲染的作品。
+- 加载遮罩改为半透明，作品启动期间保持可见。
+
+### Added
+- 新增 `tests/site-integrity.test.mjs`（7 项）与 `site-integrity` 工作流：校验页面引用的本地资源存在、同一资源只有一个缓存版本、没有空脚本/样式、像素圆环版本号一致、详情面板与卡片一一对应、每页都有 CSP、已删除的死脚本不再被引用。
+- 首页增加指向作品源的 `preconnect`。
+
+### Changed
+- 统一各页面同一资源的 `?v=` 缓存版本号（`style.css` / `responsive.css` / `auth.js` / `risk.js`），避免同一个文件被下载多次。
+- 清理 `styles/portfolio-works.css` 里已下线作品的样式与重复两遍的地球主题按钮块（66 → 23 行），并去掉混在 CSS 里的字面量 `\n`。
+- `website-shell-quality` 工作流的反向断言改为真正会失败的形式（`! grep -q` 在 `run` 块里被 `set -e` 豁免，原本即使违反也不会失败）。原「禁止 `createElement` iframe」规则与版本切换器（每个版本一个 iframe）的设计冲突，改为保留文件级检查。
+
+### Removed
+- 删除未被任何页面引用的文件：`scripts/site-loader.js`、`scripts/sy-card.js`、`scripts/portfolio-actions.js`（空文件）、`styles/site-loader.css`、`styles/sy-card.css`、`styles/detail-craft.css`、`styles/detail-editorial.css`、`styles/detail-specimen.css`、`styles/detail-v3.css`。
+- 删除孤儿详情面板 `#navigation-work-panel`，以及已无法进入的指南针视图（DOM、CSS 与脚本声明）。
+- 清理 `scripts/home-page.js` 中 79 条指向不存在元素的 i18n 绑定（113 → 34）。
+
+### Validation
+- `node --test` 9 项通过；`scripts/` 下 20 个脚本 `node --check` 通过。
+- 三个既有工作流的检查项本地复跑通过；变异测试确认新增测试能抓到版本漂移、缺失资源、缓存版本冲突、孤儿面板、缺失 CSP 与空文件。
+- 浏览器实测：页面异常 1 → 0；像素圆环 `showcase.html` 请求 2 → 1（三个场景各一次）；`postMessage` 警告 4 → 0；控制台错误与警告 12 → 5；`DOMContentLoaded` 13.6s → 3.6s（沙箱内，跨站脚本不再阻塞解析）。
+
 ## v2.24.0（2026-11-30）
 
 ### Added

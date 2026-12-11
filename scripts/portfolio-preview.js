@@ -101,9 +101,21 @@
 
   const pingPreview = frame => {
     if (!frame.contentWindow) return;
+    // A frame whose document has not committed yet still holds its initial
+    // about:blank page and inherits the host origin: the ping cannot reach the
+    // artwork there and only logs a console warning. The load listener pings later.
+    if (frame.contentDocument?.location?.href === 'about:blank') return;
     const type = frame.matches('[data-pds-preview]') ? 'pds-ping'
       : frame.matches('[data-composition-frame]') ? 'pixel-orbit-ping' : '';
     if (type) frame.contentWindow.postMessage({ type }, PREVIEW_ORIGIN);
+  };
+
+  // A slow network must never leave an error panel covering a work that is still
+  // painting. When the timeout fires and the mount already has a frame, step aside
+  // and show whatever the artwork has; only a mount without any frame is a failure.
+  const settleOnTimeout = (mount, message) => {
+    if (mount.querySelector('iframe')) setMountState(mount, 'ready');
+    else setMountState(mount, 'error', message);
   };
 
   const initArtworkLoading = () => {
@@ -112,7 +124,9 @@
       const frame = mount.querySelector('iframe');
       getLoader(mount);
       if (live) {
-        watchVisibleMount(mount, () => setMountState(mount, 'error', '作品初始化超时，请刷新页面重试'), 25000);
+        // The embed script itself is deferred and may still be downloading, so this
+        // clock only guards the case where the embed never mounts at all.
+        watchVisibleMount(mount, () => settleOnTimeout(mount, '作品初始化超时，请刷新页面重试'), 45000);
         return; // Live embeds report readiness through gongshui:embed:ready.
       }
       if (frame) {
@@ -134,7 +148,7 @@
         // wait for their explicit ready message after document load.
         watchVisibleMount(
           mount,
-          () => setMountState(mount, 'error', needsHandshake ? '作品初始化超时，请稍后重试' : '作品文档加载超时，请检查网络后重试'),
+          () => settleOnTimeout(mount, needsHandshake ? '作品初始化超时，请稍后重试' : '作品文档加载超时，请检查网络后重试'),
           needsHandshake ? 25000 : 35000
         );
       } else {
@@ -169,7 +183,10 @@
           item.hidden = item.getAttribute(notes.attr) !== version;
         });
       }
-      if (typeof onChange === 'function') onChange(version);
+      if (typeof onChange === 'function') {
+        // A callback bug must never abort the switch itself.
+        try { onChange(version); } catch (error) { console.error('[portfolio-preview] onChange failed', error); }
+      }
     };
     const activate = version => {
       const target = frames.get(version);
@@ -237,9 +254,20 @@
     return { activate: activate, ensureFrame: ensureFrame };
   };
 
+  // Version switchers are per-work extras. One failing work must never stop the
+  // host adaptation that follows (loading states, live embeds, off-screen pausing).
+  const safeSwitcher = options => {
+    try {
+      return createVersionSwitcher(options);
+    } catch (error) {
+      console.error('[portfolio-preview] version switcher failed', error);
+      return null;
+    }
+  };
+
   // Chrome Cube: V4 is the current edition, V3 the earlier one, V5 the newest.
   // Siri Glass keeps 2.2.0 as the untouched default and loads later studies on demand.
-  createVersionSwitcher({
+  safeSwitcher({
     frame: document.querySelector('#siri-glass-card iframe'),
     mount: document.querySelector('#siri-glass-card .preview-mount'),
     panel: document.getElementById('siri-glass-work-panel'),
@@ -260,7 +288,7 @@
     },
   });
 
-  createVersionSwitcher({
+  safeSwitcher({
     frame: document.querySelector('#chrome-cube-card iframe'),
     mount: document.querySelector('#chrome-cube-card .preview-mount'),
     panel: document.getElementById('chrome-cube-work-panel'),
@@ -282,7 +310,13 @@
   });
 
   // Thorn Rose: keep 1.0 intact and use the newly added 2.0 as the default.
-  createVersionSwitcher({
+  // The link map lives here so the onChange callback can read it; the switcher
+  // only receives it as an option.
+  const thornLinks = {
+    v10: 'https://gsvegetable.github.io/gongshui-open-source/thorn-switch/',
+    v20: 'https://gsvegetable.github.io/gongshui-open-source/thorn-switch/versions/2.0/'
+  };
+  safeSwitcher({
     frame: document.querySelector('#thorn-switch-card iframe'),
     mount: document.querySelector('#thorn-switch-card .preview-mount'),
     panel: document.getElementById('thorn-switch-work-panel'),
@@ -291,17 +325,14 @@
     order: ['v10', 'v20'],
     warm: ['v10'],
     allow: 'fullscreen',
-    links: {
-      v10: 'https://gsvegetable.github.io/gongshui-open-source/thorn-switch/',
-      v20: 'https://gsvegetable.github.io/gongshui-open-source/thorn-switch/versions/2.0/'
-    },
+    links: thornLinks,
     labels: {
       v10: '荆棘玫瑰 1.0',
       v20: '荆棘玫瑰 2.0'
     },
     onChange(version) {
       const openLink = document.querySelector('#thorn-switch-work-panel .project-link');
-      if (openLink) openLink.href = links[version];
+      if (openLink && thornLinks[version]) openLink.href = thornLinks[version];
     }
   });
 
@@ -417,7 +448,7 @@
     }
   });
 
-  const registerEmbed = detail => {
+  const applyEmbed = detail => {
     if (!detail || !detail.api || !detail.element || !detail.iframe) return;
     const kind = ({
       'contributors-globe': 'globe',
@@ -453,14 +484,21 @@
         } catch (_) {}
       }
     }).catch(() => setMountState(mount, 'error', '作品内部页面加载失败'));
+    // Work-specific hooks are added by each loader after the runtime returns, so
+    // they may be missing when a loader ships an older API.
     if (kind === 'globe') {
-      detail.api.onOpenWork(message => openWorkCard(message.workId));
-      if (pendingGlobeWork) detail.api.selectWork(pendingGlobeWork);
+      if (typeof detail.api.onOpenWork === 'function') detail.api.onOpenWork(message => openWorkCard(message.workId));
+      if (pendingGlobeWork && typeof detail.api.selectWork === 'function') detail.api.selectWork(pendingGlobeWork);
     } else if (kind === 'corridor') {
-      detail.api.onOpen(message => openWorkCard(message.id));
-      detail.api.setItems(collectBookmarkItems());
+      if (typeof detail.api.onOpen === 'function') detail.api.onOpen(message => openWorkCard(message.id));
+      if (typeof detail.api.setItems === 'function') detail.api.setItems(collectBookmarkItems());
     }
   };
+
+  // The shared runtime dispatches gongshui:embed:ready from inside mount(), before the
+  // work's own loader has finished adding its API methods. Run after the current
+  // script so those methods exist when the host wires them up.
+  const registerEmbed = detail => window.setTimeout(() => applyEmbed(detail), 0);
 
   window.addEventListener('gongshui:embed:ready', event => registerEmbed(event.detail));
   ['globe', 'corridor', 'navigation', 'liquid', 'pressure'].forEach(kind => {

@@ -34,25 +34,33 @@ jobs:
         run: node --check scripts/portfolio-preview.js
       - name: Verify independent project integration
         run: |
-          grep -q 'contributors-globe/embed.js' index.html
-          grep -q 'bookmark-hall/embed.js' index.html
-          grep -q 'liquid-toggle/embed.js' index.html
-          grep -q 'liquid-toggle:ready' scripts/portfolio-preview.js
-          grep -q "'liquid-toggle': 'liquid'" scripts/portfolio-preview.js
-          grep -q 'https://gsvegetable.github.io' index.html
-          grep -q 'gongshui:embed:ready' scripts/portfolio-preview.js
-          grep -q 'onOpenWork' scripts/portfolio-preview.js
-          grep -q 'setItems' scripts/portfolio-preview.js
-          grep -q 'iframe.getAttribute' scripts/portfolio-preview.js
-          grep -q 'onOpen' scripts/portfolio-preview.js
-          grep -q 'site:bookmarkchange' scripts/portfolio-preview.js
-          ! grep -q 'createElement(.*iframe' scripts/portfolio-preview.js
-          ! grep -q 'scripts/globe.js' index.html
-          ! grep -q 'scripts/bookmarks-corridor.js' index.html
-          ! grep -q 'styles/globe.css' index.html
-          ! grep -q 'styles/bookmarks-corridor.css' index.html
-          grep -q 'id="bookmarks-view"' index.html
-          ! grep -q 'data-nav-sample=' index.html
+          set -euo pipefail
+          fail() { echo "FAIL: $1" >&2; exit 1; }
+
+          grep -q 'contributors-globe/embed.js' index.html || fail 'index.html lost the contributors-globe embed'
+          grep -q 'bookmark-hall/embed.js' index.html || fail 'index.html lost the bookmark-hall embed'
+          grep -q 'liquid-toggle/embed.js' index.html || fail 'index.html lost the liquid-toggle embed'
+          grep -q 'liquid-toggle:ready' scripts/portfolio-preview.js || fail 'liquid-toggle ready signal missing'
+          grep -q "'liquid-toggle': 'liquid'" scripts/portfolio-preview.js || fail 'liquid-toggle kind mapping missing'
+          grep -q 'https://gsvegetable.github.io' index.html || fail 'index.html no longer references the project origin'
+          grep -q 'gongshui:embed:ready' scripts/portfolio-preview.js || fail 'embed ready event missing'
+          grep -q 'onOpenWork' scripts/portfolio-preview.js || fail 'globe onOpenWork hook missing'
+          grep -q 'setItems' scripts/portfolio-preview.js || fail 'corridor setItems hook missing'
+          grep -q 'iframe.getAttribute' scripts/portfolio-preview.js || fail 'iframe attribute read missing'
+          grep -q 'onOpen' scripts/portfolio-preview.js || fail 'corridor onOpen hook missing'
+          grep -q 'site:bookmarkchange' scripts/portfolio-preview.js || fail 'bookmark change subscription missing'
+          grep -q 'id="bookmarks-view"' index.html || fail 'bookmarks view container missing'
+
+          # Negative assertions. `! grep -q ...` is exempt from `set -e`, so inside a
+          # run block it passes even when the forbidden pattern is present.
+          if grep -q 'scripts/globe.js' index.html; then fail 'host-side globe loader came back'; fi
+          if grep -q 'scripts/bookmarks-corridor.js' index.html; then fail 'host-side corridor loader came back'; fi
+          if grep -q 'styles/globe.css' index.html; then fail 'host-side globe styles came back'; fi
+          if grep -q 'styles/bookmarks-corridor.css' index.html; then fail 'host-side corridor styles came back'; fi
+          if grep -q 'data-nav-sample=' index.html; then fail 'navigation samples came back'; fi
+          # The version switcher creates one iframe per edition of an already embedded
+          # work. That is intended, so the old blanket "no createElement iframe" rule was
+          # dropped; the file-level checks above still keep host-side loaders out.
       - name: Verify deployed Content Security Policy allows required embeds
         run: |
           node --input-type=module <<'NODE'

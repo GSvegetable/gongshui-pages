@@ -1,0 +1,37 @@
+name: Site integrity
+
+on:
+  pull_request:
+    paths:
+      - "**.html"
+      - "scripts/**"
+      - "styles/**"
+      - "tests/**"
+      - ".github/workflows/site-integrity.yml"
+  push:
+    branches: [main]
+    paths:
+      - "**.html"
+      - "scripts/**"
+      - "styles/**"
+      - "tests/**"
+      - ".github/workflows/site-integrity.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  integrity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check every browser script parses
+        run: |
+          for file in scripts/*.js; do
+            node --check "$file"
+          done
+      - name: Run repository tests
+        run: node --test
