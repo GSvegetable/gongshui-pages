@@ -93,13 +93,18 @@
     transform: translateY(24px);
   }
 
-  /* 每个作品的像素主色（柔和版，比上一版不那么刺眼） */
-  body #detail-panel          { --px-accent: #ff4d6d; --px-accent-dim: #b3364d; }
-  body #orbit-detail-panel    { --px-accent: #00d2ff; --px-accent-dim: #0099b2; }
-  body #globe-work-panel      { --px-accent: #00ff88; --px-accent-dim: #00b35f; }
-  body #corridor-work-panel   { --px-accent: #ff9f59; --px-accent-dim: #b3703f; }
-  body #navigation-work-panel { --px-accent: #b38bff; --px-accent-dim: #7f63b3; }
-  body #eight-components-panel{ --px-accent: #ff5a6f; --px-accent-dim: #b33f4d; }
+  /* 每个作品一个像素主色（柔和版，比上一版不那么刺眼） */
+  body #detail-panel                { --px-accent: #ff4d6d; --px-accent-dim: #b3364d; }
+  body #orbit-detail-panel          { --px-accent: #00d2ff; --px-accent-dim: #0099b2; }
+  body #globe-work-panel            { --px-accent: #00ff88; --px-accent-dim: #00b35f; }
+  body #corridor-work-panel         { --px-accent: #ff9f59; --px-accent-dim: #b3703f; }
+  body #red-work-panel              { --px-accent: #ff2d2d; --px-accent-dim: #b32020; }
+  body #liquid-toggle-work-panel    { --px-accent: #cbd5e1; --px-accent-dim: #8b96a8; }
+  body #dual-track-card-space-panel { --px-accent: #f4bd3c; --px-accent-dim: #b58f00; }
+  body #chrome-cube-work-panel      { --px-accent: #7aa2f7; --px-accent-dim: #4a6fb8; }
+  body #marimba-work-panel          { --px-accent: #ffd166; --px-accent-dim: #b38a2e; }
+  body #siri-glass-work-panel       { --px-accent: #7dd3fc; --px-accent-dim: #3f8fb0; }
+  body #thorn-switch-work-panel     { --px-accent: #e11d48; --px-accent-dim: #9f1239; }
 
   /* 兼容旧变量，防残留 */
   body .work-detail {
@@ -171,10 +176,12 @@
     letter-spacing: 0;
     box-shadow: 4px 4px 0 var(--px-shadow);
   }
-  body .work-detail .detail-eyebrow .english-title {
-    margin: 0;
+  /* 英文名放在标题下方当副标题：面板窄的时候右上角被浮动按钮压着，
+     放在眉标里会撞上，放在这里任何宽度都不会。 */
+  body .work-detail .detail-copy > .english-title {
+    margin: -10px 0 20px;
     color: var(--px-accent);
-    font: 700 9px/1 var(--px-sans);
+    font: 700 9px/1.4 var(--px-sans);
     letter-spacing: .2em;
     text-transform: uppercase;
     text-shadow: 1px 1px 0 rgba(0,0,0,.5);
@@ -506,6 +513,59 @@
   }
   body .work-detail .orbit-scene-note { display: block; padding: 0 4px 6px; color: var(--px-dim); font: 600 8.5px/1.4 var(--px-sans); }
 
+  /* ── 版本 / 场景切换：像素切换块 ── */
+  body .work-detail .work-version-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    margin: 0 0 26px;
+    padding: 0;
+  }
+  body .work-detail .work-version-panel h2 {
+    margin: 0;
+    color: #fff;
+    font-family: "Press Start 2P", var(--px-sans);
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: 0;
+    text-transform: uppercase;
+    text-shadow: 2px 2px 0 var(--px-shadow);
+  }
+  body .work-detail .work-version-switch {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  body .work-detail .work-version-button {
+    min-height: 40px;
+    padding: 0 14px;
+    border: 3px solid var(--px-shadow);
+    border-radius: 0;
+    background: var(--px-card);
+    color: var(--px-fg);
+    box-shadow: 4px 4px 0 var(--px-shadow);
+    font: 700 11px/1.2 var(--px-sans);
+    letter-spacing: .02em;
+    cursor: pointer;
+    transition: transform .1s, box-shadow .1s, border-color .1s, background .1s, color .1s;
+  }
+  body .work-detail .work-version-button:hover {
+    border-color: var(--px-accent);
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 var(--px-shadow);
+  }
+  body .work-detail .work-version-button.is-active {
+    border-color: var(--px-shadow);
+    background: var(--px-accent);
+    color: #000;
+  }
+  body .work-detail .work-version-button:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 var(--px-shadow);
+  }
+
   /* 嵌入代码：像素终端 */
   body .work-detail .embed-snippet { padding: 0; border: 0; background: transparent; box-shadow: none; }
   body .work-detail .code-block {
@@ -610,8 +670,20 @@
     body .work-detail { width: clamp(420px, 36vw, 520px); }
   }
 
-  /* ── 手机：卡片下方上下布局 ── */
-  @media (max-width: 680px) {
+  /* ── 矮屏（手机横持 / 矮窗口）：仍是侧栏，但收紧节奏，让首屏能看到更多 ── */
+  @media (min-width: 681px) and (max-height: 560px) {
+    body .work-detail { padding: 16px 18px 28px; }
+    body .work-detail .detail-eyebrow { margin-bottom: 10px; padding-bottom: 8px; }
+    body .work-detail .detail-copy h1 { margin: 10px 0 12px; font-size: clamp(16px, 2.2vw, 20px); }
+    body .work-detail .detail-tags { margin-bottom: 14px; }
+    body .work-detail .detail-description { margin-bottom: 16px; font-size: 12.5px; line-height: 1.7; }
+    body .work-detail .detail-actions { margin-bottom: 18px; }
+    body .work-detail .detail-actions .project-link { min-height: 42px; }
+    body .work-detail .work-version-panel { margin-bottom: 18px; }
+  }
+
+  /* ── 手机竖屏：卡片下方上下布局。横持的矮屏没有空间往下滚，仍然走侧栏 ── */
+  @media (max-width: 680px) and (min-height: 520px) {
     body .work-detail {
       position: absolute;
       top: auto;
@@ -658,44 +730,3 @@
     body.viewing .work-detail.is-active .detail-copy > *,
     body.viewing .work-detail.is-active > :not(.detail-overview) { animation: none; }
   }
-
-/* Empty detail panels: retain the black companion area, remove all panel chrome. */
-body .work-detail {
-  background: #000 !important;
-  border: 0 !important;
-  outline: 0 !important;
-  box-shadow: none !important;
-  scrollbar-width: none !important;
-}
-body .work-detail::-webkit-scrollbar,
-body .work-detail::-webkit-scrollbar-track,
-body .work-detail::-webkit-scrollbar-thumb {
-  display: none !important;
-  width: 0 !important;
-  background: transparent !important;
-  border: 0 !important;
-}
-body .work-detail::before,
-body .work-detail::after {
-  display: none !important;
-  content: none !important;
-}
-
-/* PRESSURE — restrained warm-metal accent for the tactile button study. */
-body #pressure-button-work-panel { --px-accent:#e5b873; --px-accent-dim:#a47b43; }
-
-
-/* Liquid Mercury Toggle — only the version and legacy-mode controls. */
-#liquid-toggle-work-panel .liquid-detail-shell{display:grid;gap:10px;padding:0}
-#liquid-toggle-work-panel .liquid-version-switch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-#liquid-toggle-work-panel .liquid-version-switch button{min-width:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;padding:13px 12px;border:1px solid rgba(150,160,178,.23);border-radius:11px;background:rgba(255,255,255,.025);color:#9ba4b3;text-align:left;font:inherit;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
-#liquid-toggle-work-panel .liquid-version-switch button:hover{border-color:rgba(205,215,230,.48);background:rgba(255,255,255,.055)}
-#liquid-toggle-work-panel .liquid-version-switch button.is-active{border-color:rgba(218,226,239,.72);background:linear-gradient(145deg,rgba(205,216,232,.13),rgba(255,255,255,.045));color:#eef1f6;box-shadow:inset 0 0 0 1px rgba(225,232,242,.06)}
-#liquid-toggle-work-panel .liquid-version-name{font-size:12px;font-weight:650;line-height:1.25}
-#liquid-toggle-work-panel .liquid-version-meta{color:#788394;font:500 8px/1.2 ui-monospace,monospace;letter-spacing:.1em}
-#liquid-toggle-work-panel .liquid-mode-switch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
-#liquid-toggle-work-panel .liquid-mode-switch button{min-width:0;display:flex;align-items:center;justify-content:center;padding:11px 6px;border:1px solid rgba(150,160,178,.22);border-radius:9px;background:rgba(255,255,255,.025);color:#9ba4b3;font-family:inherit;font-size:11px;font-weight:600;line-height:1.2;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
-#liquid-toggle-work-panel .liquid-mode-switch button.is-active{border-color:rgba(218,226,239,.7);background:rgba(205,216,232,.11);color:#eef1f6}
-#liquid-toggle-work-panel .liquid-version-switch button:focus-visible,#liquid-toggle-work-panel .liquid-mode-switch button:focus-visible{outline:2px solid rgba(220,230,245,.8);outline-offset:3px}
-#liquid-toggle-work-panel [hidden]{display:none!important}
-@media(max-width:380px){#liquid-toggle-work-panel .liquid-version-switch,#liquid-toggle-work-panel .liquid-mode-switch{gap:5px}#liquid-toggle-work-panel .liquid-version-switch button{padding:10px 6px}#liquid-toggle-work-panel .liquid-mode-switch button{padding:10px 3px}}

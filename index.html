@@ -15,9 +15,9 @@
 
 
   <link rel="stylesheet" href="./styles/portfolio-works.css?v=2.2.0" />
-  <link rel="stylesheet" href="./styles/responsive.css?v=1.0.5" />
+  <link rel="stylesheet" href="./styles/responsive.css?v=1.1.0" />
   <link rel="stylesheet" href="./styles/daybreak-rail.css?v=2.5.0" />
-  <link rel="stylesheet" href="./styles/detail-horizon.css?v=4.2.5" />
+  <link rel="stylesheet" href="./styles/detail-horizon.css?v=4.3.0" />
   <link rel="stylesheet" href="./styles/liquid-panel.css?v=1.0.0" />
 <script src="./scripts/privacy-cleanup.js?v=1.0.0"></script>
 </head>
@@ -81,7 +81,7 @@
         <div class="preview-mount portfolio-live-mount"><div data-live-preview="corridor" data-bookmark-hall-embed data-gongshui-embed-slot data-embed-fill></div><script defer src="https://gsvegetable.github.io/gongshui-open-source/bookmark-hall/embed.js?v=1.1.2" data-controls="0"></script></div>
         <div class="card-info"><span class="card-title">收藏长廊</span></div>
       </article>
-      <article class="preview-card portfolio-card" id="red-card" data-id="red" data-tags="红 纯黑 极简" data-en="Red" tabindex="0" aria-label="红">
+      <article class="preview-card portfolio-card" id="red-card" data-id="red" data-tags="红 纯黑 极简" data-en="Red" data-detail="red-work-panel" tabindex="0" aria-label="打开红作品详情">
         <div class="preview-mount portfolio-live-mount red-mount" aria-label="红色作品展示区域">
           <iframe class="portfolio-live-frame" src="https://gsvegetable.github.io/gongshui-open-source/red/" title="红 / Red 纯黑作品展示" loading="lazy" referrerpolicy="no-referrer"></iframe>
         </div>
@@ -154,9 +154,26 @@
   </main>
 
   <section class="detail-content work-detail" id="detail-panel" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="detail-overview">
+      <div class="detail-copy">
+        <p class="detail-eyebrow"><span class="detail-index">01</span></p>
+        <h1 id="detail-title">像素昼夜开关</h1>
+        <p class="english-title">PIXEL DAYLIGHT SWITCH</p>
+        <div class="detail-tags">
+          <span class="work-tag" data-i18n="tag.pixel">像素风</span>
+          <span class="work-tag" data-i18n="tag.daynight">昼夜</span>
+          <span class="work-tag" data-i18n="tag.interaction">交互</span>
+        </div>
+        <p class="detail-description" data-i18n="detail.daylight.description">一枚折射玻璃开关里的微缩像素世界。拨动开关，光线会从白昼自然过渡到黄昏与夜晚；海边灯塔是其中可以交互的场景之一。</p>
+        <div class="detail-actions">
+          <a class="project-link" href="https://gsvegetable.github.io/gongshui-open-source/pixel-daylight-switch/" target="_blank" rel="noopener noreferrer"><span data-i18n="action.open">打开作品</span> <span class="link-arrow">↗</span></a>
+          <a class="creator-link" href="https://github.com/GSvegetable/gongshui-open-source/tree/main/projects/pixel-daylight-switch" target="_blank" rel="noopener noreferrer"><span data-i18n="action.source">查看源代码</span> <span class="link-arrow">↗</span></a>
+        </div>
+      </div>
+    </div>
     <div class="work-version-panel">
-      <h2 id="detail-title">像素昼夜开关</h2>
-      <div class="work-version-switch" role="group" aria-label="切换像素昼夜开关版本">
+      <h2 data-i18n="gallery.scenes">场景</h2>
+      <div class="work-version-switch" role="group" aria-label="切换像素昼夜开关场景">
         <button class="work-version-button" type="button" data-scene-choice="countryside" data-i18n="pds.scene.countryside" aria-pressed="false">乡间小屋</button>
         <button class="work-version-button" type="button" data-scene-choice="japanese-street" data-i18n="pds.scene.japanese" aria-pressed="false">日本街道</button>
         <button class="work-version-button" type="button" data-scene-choice="apartment" data-i18n="pds.scene.apartment" aria-pressed="false">现代公寓</button>
@@ -167,8 +184,25 @@
   </section>
 
   <section class="work-detail" id="orbit-detail-panel" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="detail-overview">
+      <div class="detail-copy">
+        <p class="detail-eyebrow"><span class="detail-index">02</span></p>
+        <h1 id="orbit-detail-title">像素圆环</h1>
+        <p class="english-title">PIXEL ORBIT</p>
+        <div class="detail-tags">
+          <span class="work-tag" data-i18n="tag.pixel">像素风</span>
+          <span class="work-tag" data-i18n="tag.daynight">昼夜</span>
+          <span class="work-tag" data-i18n="tag.interaction">交互</span>
+        </div>
+        <p class="detail-description" data-i18n="detail.orbit.description">一个随时间变化的微缩像素世界。拖动圆环或调整时刻，看天空、太阳、月亮、云与屋里的灯从清晨走到午夜。</p>
+        <div class="detail-actions">
+          <a class="project-link" href="https://gsvegetable.github.io/gongshui-open-source/pixel-orbit/" target="_blank" rel="noopener noreferrer"><span data-i18n="action.open">打开作品</span> <span class="link-arrow">↗</span></a>
+          <a class="creator-link" href="https://github.com/GSvegetable/gongshui-open-source/tree/main/projects/pixel-orbit" target="_blank" rel="noopener noreferrer"><span data-i18n="action.source">查看源代码</span> <span class="link-arrow">↗</span></a>
+        </div>
+      </div>
+    </div>
     <div class="work-version-panel">
-      <h2 id="orbit-detail-title">像素圆环</h2>
+      <h2 data-i18n="gallery.versions">版本</h2>
       <div class="work-version-switch" role="group" aria-label="切换像素圆环版本">
         <button class="work-version-button" type="button" data-orbit-version="countryside" data-i18n="orbit.version.countryside" aria-pressed="false">田园版</button>
         <button class="work-version-button is-active" type="button" data-orbit-version="planet" data-i18n="orbit.version.planet" aria-pressed="true">星球版</button>
@@ -177,31 +211,131 @@
     </div>
   </section>
 
-
   <section class="work-detail portfolio-detail" id="globe-work-panel" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="detail-overview">
+      <div class="detail-copy">
+        <p class="detail-eyebrow"><span class="detail-index">03</span></p>
+        <h1 data-i18n="detail.globe">投稿者地球</h1>
+        <p class="english-title">CONTRIBUTORS GLOBE</p>
+        <div class="detail-tags">
+          <span class="work-tag" data-i18n="tag.interaction">交互</span>
+          <span class="work-tag" data-i18n="tag.visualization">数据可视化</span>
+        </div>
+        <p class="detail-description" data-i18n="detail.globe.description">把开源贡献者放到一颗可以探索的地球上。转动地球，查看国旗与头像，搜索作者，并从每个人的资料直接打开他的作品——把藏在代码仓库里的协作变成一个可以走进去的世界。</p>
+        <div class="detail-actions">
+          <a class="project-link" href="https://gsvegetable.github.io/gongshui-open-source/contributors-globe/" target="_blank" rel="noopener noreferrer"><span data-i18n="action.open">打开作品</span> <span class="link-arrow">↗</span></a>
+          <a class="creator-link" href="https://github.com/GSvegetable/gongshui-open-source/tree/main/projects/contributors-globe" target="_blank" rel="noopener noreferrer"><span data-i18n="action.source">查看源代码</span> <span class="link-arrow">↗</span></a>
+        </div>
+      </div>
+    </div>
   </section>
 
   <section class="work-detail portfolio-detail" id="corridor-work-panel" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="detail-overview">
+      <div class="detail-copy">
+        <p class="detail-eyebrow"><span class="detail-index">04</span></p>
+        <h1 data-i18n="detail.corridor">收藏长廊</h1>
+        <p class="english-title">THE BOOKMARK HALL</p>
+        <div class="detail-tags">
+          <span class="work-tag" data-i18n="tag.spatial">空间交互</span>
+          <span class="work-tag" data-i18n="tag.pixelart">程序化像素艺术</span>
+        </div>
+        <p class="detail-description" data-i18n="detail.corridor.description">把平铺的收藏列表变成一条可以走进去的长廊。长廊用 Canvas 2D 光线投射实时绘制，收藏的作品变成墙上的画框；跟着金线走，停在一幅画前，就能打开它的完整作品。</p>
+        <div class="detail-actions">
+          <a class="project-link" href="https://gsvegetable.github.io/gongshui-open-source/bookmark-hall/" target="_blank" rel="noopener noreferrer"><span data-i18n="action.open">打开作品</span> <span class="link-arrow">↗</span></a>
+          <a class="creator-link" href="https://github.com/GSvegetable/gongshui-open-source/tree/main/projects/bookmark-hall" target="_blank" rel="noopener noreferrer"><span data-i18n="action.source">查看源代码</span> <span class="link-arrow">↗</span></a>
+        </div>
+      </div>
+    </div>
   </section>
 
+  <section class="work-detail portfolio-detail" id="red-work-panel" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="detail-overview">
+      <div class="detail-copy">
+        <p class="detail-eyebrow"><span class="detail-index">05</span></p>
+        <h1 data-i18n="detail.red">红</h1>
+        <p class="english-title">RED</p>
+        <div class="detail-tags">
+          <span class="work-tag" data-i18n="tag.minimal">极简</span>
+          <span class="work-tag" data-i18n="tag.black">纯黑</span>
+        </div>
+        <p class="detail-description" data-i18n="detail.red.description">一个以纯黑为作品本体的极简视觉实验：没有纹理、渐变、动画与交互控件，画面由作品自身绘制成纯黑。「没有变化」就是它的表达。</p>
+        <div class="detail-actions">
+          <a class="project-link" href="https://gsvegetable.github.io/gongshui-open-source/red/" target="_blank" rel="noopener noreferrer"><span data-i18n="action.open">打开作品</span> <span class="link-arrow">↗</span></a>
+          <a class="creator-link" href="https://github.com/GSvegetable/gongshui-open-source/tree/main/projects/red" target="_blank" rel="noopener noreferrer"><span data-i18n="action.source">查看源代码</span> <span class="link-arrow">↗</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="work-detail portfolio-detail" id="liquid-toggle-work-panel" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="detail-overview">
+      <div class="detail-copy">
+        <p class="detail-eyebrow"><span class="detail-index">06</span></p>
+        <h1 data-i18n="detail.liquid">水银液态开关</h1>
+        <p class="english-title">LIQUID MERCURY TOGGLE</p>
+        <div class="detail-tags">
+          <span class="work-tag" data-i18n="tag.physics">物理</span>
+          <span class="work-tag" data-i18n="tag.metal">金属</span>
+          <span class="work-tag">WebGL2</span>
+        </div>
+        <p class="detail-description" data-i18n="detail.liquid.description">一颗可以拨动的水银开关：弹簧驱动的主体、融球表面、飞溅与回流都按固定步长实时计算。四个独立版本并存——原始版 1.7.3、数学版 3.1.0、数学版 2.0.4 与第四版 4.0.0。</p>
+        <div class="detail-actions">
+          <a class="project-link" href="https://gsvegetable.github.io/gongshui-open-source/liquid-toggle/" target="_blank" rel="noopener noreferrer"><span data-i18n="action.open">打开作品</span> <span class="link-arrow">↗</span></a>
+          <a class="creator-link" href="https://github.com/GSvegetable/gongshui-open-source/tree/main/projects/liquid-toggle" target="_blank" rel="noopener noreferrer"><span data-i18n="action.source">查看源代码</span> <span class="link-arrow">↗</span></a>
+        </div>
+      </div>
+    </div>
+    <div class="work-version-panel">
+      <h2 data-i18n="section.versions">版本</h2>
+      <div class="work-version-switch" role="group" aria-label="切换水银液态开关版本">
+        <button class="work-version-button" type="button" data-liquid-version="legacy" aria-pressed="false">原始版 1.7.3</button>
+        <button class="work-version-button" type="button" data-liquid-version="math" aria-pressed="false">数学版 3.1.0</button>
+        <button class="work-version-button is-active" type="button" data-liquid-version="math2" aria-pressed="true">数学版 2.0.4</button>
+        <button class="work-version-button" type="button" data-liquid-version="v4" aria-pressed="false">第四版 4.0.0</button>
+      </div>
+    </div>
+  </section>
 
   <section class="work-detail portfolio-detail" id="dual-track-card-space-panel" role="dialog" aria-modal="true" aria-hidden="true">
     <div class="detail-overview">
       <div class="detail-copy">
-        <h1>双轨卡片空间</h1>
+        <p class="detail-eyebrow"><span class="detail-index">07</span></p>
+        <h1 data-i18n="detail.dual-track">双轨卡片空间</h1>
         <p class="english-title">DUAL-TRACK CARD SPACE</p>
-        <p class="detail-description">以两条连续轨道连接上下两个卡片窗口。切换不同空间状态，观察卡片沿轨道移动与定位。</p>
+        <div class="detail-tags">
+          <span class="work-tag" data-i18n="tag.cards">卡片</span>
+          <span class="work-tag" data-i18n="tag.space">空间</span>
+        </div>
+        <p class="detail-description" data-i18n="detail.dual-track.description">以两条连续轨道连接上下两个卡片窗口。切换不同空间状态，观察卡片沿轨道移动与定位。</p>
         <div class="detail-actions">
-          <a class="project-link" href="https://gsvegetable.github.io/gongshui-open-source/3-sy/" target="_blank" rel="noopener noreferrer">打开作品 <span class="link-arrow">↗</span></a>
-          <a class="creator-link" href="https://github.com/GSvegetable/gongshui-open-source/tree/main/projects/3-sy" target="_blank" rel="noopener noreferrer">查看源代码 ↗</a>
+          <a class="project-link" href="https://gsvegetable.github.io/gongshui-open-source/3-sy/" target="_blank" rel="noopener noreferrer"><span data-i18n="action.open">打开作品</span> <span class="link-arrow">↗</span></a>
+          <a class="creator-link" href="https://github.com/GSvegetable/gongshui-open-source/tree/main/projects/3-sy" target="_blank" rel="noopener noreferrer"><span data-i18n="action.source">查看源代码</span> <span class="link-arrow">↗</span></a>
         </div>
       </div>
     </div>
   </section>
 
   <section class="work-detail portfolio-detail" id="chrome-cube-work-panel" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="detail-overview">
+      <div class="detail-copy">
+        <p class="detail-eyebrow"><span class="detail-index">08</span></p>
+        <h1 data-i18n="detail.chrome-cube">Chrome Cube</h1>
+        <p class="english-title">CHROME CUBE</p>
+        <div class="detail-tags">
+          <span class="work-tag">Three.js</span>
+          <span class="work-tag" data-i18n="tag.metal">金属</span>
+          <span class="work-tag" data-i18n="tag.reflection">反射</span>
+        </div>
+        <p class="detail-description" data-i18n="detail.chrome-cube.description">一个用 Three.js 做的实时反射立方体研究。可以在当前的 V4 版本里探索影棚布光与镀铬反射，V3 作为更早的一版保留。</p>
+        <div class="detail-actions">
+          <a class="project-link" href="https://gsvegetable.github.io/gongshui-open-source/chrome-cube/" target="_blank" rel="noopener noreferrer"><span data-i18n="action.open">打开作品</span> <span class="link-arrow">↗</span></a>
+          <a class="creator-link" href="https://github.com/GSvegetable/gongshui-open-source/tree/main/projects/chrome-cube" target="_blank" rel="noopener noreferrer"><span data-i18n="action.source">查看源代码</span> <span class="link-arrow">↗</span></a>
+        </div>
+      </div>
+    </div>
     <div class="work-version-panel">
-      <h2>Chrome Cube</h2>
+      <h2 data-i18n="section.versions">版本</h2>
       <div class="work-version-switch" role="group" aria-label="切换 Chrome Cube 版本">
         <button class="work-version-button is-active" type="button" data-chrome-cube-version="v4" data-i18n="chrome.v4" aria-pressed="true">V4 当前版</button>
         <button class="work-version-button" type="button" data-chrome-cube-version="v3" data-i18n="chrome.v3" aria-pressed="false">V3 历史版</button>
@@ -213,40 +347,41 @@
   <section class="work-detail portfolio-detail" id="marimba-work-panel" role="dialog" aria-modal="true" aria-hidden="true">
     <div class="detail-overview">
       <div class="detail-copy">
-        <h1>Marimba</h1>
-        <p class="english-title">SOUND / VISUAL INSTRUMENT</p>
-        <p class="detail-description">一件可以触摸演奏的声音与视觉实验。轻触或滑过琴键，音符会化作金色与冰蓝色的丝带，在黑色空间中留下流动的轨迹。声音由浏览器实时生成。</p>
-        <div class="detail-actions">
-          <a class="project-link" href="https://gsvegetable.github.io/gongshui-open-source/marimba/" target="_blank" rel="noopener noreferrer">打开作品 <span class="link-arrow">↗</span></a>
-          <a class="creator-link" href="https://github.com/GSvegetable/gongshui-open-source/tree/main/projects/marimba" target="_blank" rel="noopener noreferrer">查看源代码 ↗</a>
+        <p class="detail-eyebrow"><span class="detail-index">09</span></p>
+        <h1 data-i18n="detail.marimba">Marimba</h1>
+        <p class="english-title">MARIMBA</p>
+        <div class="detail-tags">
+          <span class="work-tag" data-i18n="tag.sound">声音</span>
+          <span class="work-tag" data-i18n="tag.interaction">交互</span>
         </div>
-      </div>
-    </div>
-  </section>
-
-
-  <section class="work-detail portfolio-detail" id="thorn-switch-work-panel" role="dialog" aria-modal="true" aria-hidden="true">
-    <div class="detail-overview">
-      <div class="detail-copy">
-        <h1 data-i18n="detail.thorn-switch">荆棘玫瑰</h1>
-        <p class="english-title">THORN ROSE</p>
-        <p class="detail-description" data-i18n="detail.thorn-switch.description">一颗由玫瑰与荆棘藤蔓缠绕而成的花球，随着每次拨动逐渐走向枯萎。花瓣会脱落、荆棘会刺入泥土，地面也会留下真实的凹痕与伤口。拖动或点击开关，观察生命从盛放到凋零的过程。</p>
-        <div class="work-version-panel">
-          <div class="work-version-switch" role="group" aria-label="切换荆棘玫瑰版本">
-            <button class="work-version-button" type="button" data-thorn-switch-version="v10" aria-pressed="false">1.0</button>
-            <button class="work-version-button is-active" type="button" data-thorn-switch-version="v20" aria-pressed="true">2.0</button>
-          </div>
-        </div>
+        <p class="detail-description" data-i18n="detail.marimba.description">一件可以触摸演奏的声音与视觉实验。轻触或滑过琴键，音符会化作金色与冰蓝色的丝带，在黑色空间中留下流动的轨迹。声音由浏览器实时生成。</p>
         <div class="detail-actions">
-          <a class="project-link" href="https://gsvegetable.github.io/gongshui-open-source/thorn-switch/versions/2.0/" target="_blank" rel="noopener noreferrer">打开作品 <span class="link-arrow">↗</span></a>
-          <a class="creator-link" href="https://github.com/GSvegetable/gongshui-open-source/tree/main/projects/thorn-switch" target="_blank" rel="noopener noreferrer">查看源代码 ↗</a>
+          <a class="project-link" href="https://gsvegetable.github.io/gongshui-open-source/marimba/" target="_blank" rel="noopener noreferrer"><span data-i18n="action.open">打开作品</span> <span class="link-arrow">↗</span></a>
+          <a class="creator-link" href="https://github.com/GSvegetable/gongshui-open-source/tree/main/projects/marimba" target="_blank" rel="noopener noreferrer"><span data-i18n="action.source">查看源代码</span> <span class="link-arrow">↗</span></a>
         </div>
       </div>
     </div>
   </section>
 
   <section class="work-detail portfolio-detail" id="siri-glass-work-panel" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="detail-overview">
+      <div class="detail-copy">
+        <p class="detail-eyebrow"><span class="detail-index">10</span></p>
+        <h1 data-i18n="detail.siri-glass">Siri Glass</h1>
+        <p class="english-title">SIRI GLASS</p>
+        <div class="detail-tags">
+          <span class="work-tag" data-i18n="tag.glass">液态玻璃</span>
+          <span class="work-tag">WebGL2</span>
+        </div>
+        <p class="detail-description" data-i18n="detail.siri-glass.description">点一下灵动岛，它会展开成 iOS 27 的 Siri 气泡：黑顶的液态玻璃形状里，Siri 波形随你的声音起伏。用 WebGL2 逐像素重建——斯涅尔折射、九波长光谱色散与菲涅尔反射在边缘拉出彩虹般的反转。没有模型、没有云端；麦克风只在本机测量音量。</p>
+        <div class="detail-actions">
+          <a class="project-link" href="https://gsvegetable.github.io/gongshui-open-source/siri-glass/" target="_blank" rel="noopener noreferrer"><span data-i18n="action.open">打开作品</span> <span class="link-arrow">↗</span></a>
+          <a class="creator-link" href="https://github.com/GSvegetable/gongshui-open-source/tree/main/projects/siri-glass" target="_blank" rel="noopener noreferrer"><span data-i18n="action.source">查看源代码</span> <span class="link-arrow">↗</span></a>
+        </div>
+      </div>
+    </div>
     <div class="work-version-panel">
+      <h2 data-i18n="section.versions">版本</h2>
       <div class="work-version-switch" role="group" aria-label="切换 Siri Glass 版本">
         <button class="work-version-button is-active" type="button" data-siri-glass-version="v220" aria-pressed="true">2.2.0</button>
         <button class="work-version-button" type="button" data-siri-glass-version="v230" aria-pressed="false">2.3.0</button>
@@ -255,16 +390,30 @@
     </div>
   </section>
 
-  <section class="work-detail portfolio-detail" id="liquid-toggle-work-panel" role="dialog" aria-modal="true" aria-hidden="true">
-    <div class="work-version-panel">
-      <h2>水银液态开关</h2>
-      <div class="work-version-switch" role="group" aria-label="切换水银液态开关版本">
-        <button class="work-version-button" type="button" data-liquid-version="legacy" aria-pressed="false">原始版 1.7.3</button>
-        <button class="work-version-button" type="button" data-liquid-version="math" aria-pressed="false">数学版 3.1.0</button>
-        <button class="work-version-button is-active" type="button" data-liquid-version="math2" aria-pressed="true">数学版 2.0.4</button>
-        <button class="work-version-button" type="button" data-liquid-version="v4" aria-pressed="false">第四版 4.0.0</button>
+  <section class="work-detail portfolio-detail" id="thorn-switch-work-panel" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="detail-overview">
+      <div class="detail-copy">
+        <p class="detail-eyebrow"><span class="detail-index">11</span></p>
+        <h1 data-i18n="detail.thorn-switch">荆棘玫瑰</h1>
+        <p class="english-title">THORN ROSE</p>
+        <div class="detail-tags">
+          <span class="work-tag" data-i18n="tag.botany">植物</span>
+          <span class="work-tag" data-i18n="tag.decay">枯萎</span>
+          <span class="work-tag">Three.js</span>
+        </div>
+        <p class="detail-description" data-i18n="detail.thorn-switch.description">一颗由玫瑰与荆棘藤蔓缠绕而成的花球，随着每次拨动逐渐走向枯萎。花瓣会脱落、荆棘会刺入泥土，地面也会留下真实的凹痕与伤口。拖动或点击开关，观察生命从盛放到凋零的过程。</p>
+        <div class="detail-actions">
+          <a class="project-link" href="https://gsvegetable.github.io/gongshui-open-source/thorn-switch/versions/2.0/" target="_blank" rel="noopener noreferrer"><span data-i18n="action.open">打开作品</span> <span class="link-arrow">↗</span></a>
+          <a class="creator-link" href="https://github.com/GSvegetable/gongshui-open-source/tree/main/projects/thorn-switch" target="_blank" rel="noopener noreferrer"><span data-i18n="action.source">查看源代码</span> <span class="link-arrow">↗</span></a>
+        </div>
       </div>
-      <a class="creator-link" href="https://github.com/GSvegetable/gongshui-open-source/tree/main/projects/liquid-toggle" target="_blank" rel="noopener noreferrer">查看源码 ↗</a>
+    </div>
+    <div class="work-version-panel">
+      <h2 data-i18n="section.versions">版本</h2>
+      <div class="work-version-switch" role="group" aria-label="切换荆棘玫瑰版本">
+        <button class="work-version-button" type="button" data-thorn-switch-version="v10" aria-pressed="false">1.0</button>
+        <button class="work-version-button is-active" type="button" data-thorn-switch-version="v20" aria-pressed="true">2.0</button>
+      </div>
     </div>
   </section>
 
@@ -293,7 +442,7 @@
   <!-- v2.13.3: reliable globe theme control and touch-feedback cleanup -->
 
 
-  <script src="./scripts/main.js?v=2.14.0"></script>
+  <script src="./scripts/main.js?v=2.15.0"></script>
   <script src="./scripts/daybreak-rail.js?v=2.4.1"></script>
   <script src="./scripts/nav-history.js?v=1.0.0"></script>
   <script src="./scripts/compare.js?v=1.3.2"></script>
@@ -305,10 +454,10 @@
   <script src="./scripts/account.js?v=1.5.2"></script>
   <script src="./scripts/sync.js?v=1.1.0"></script>
   <script src="./scripts/risk.js?v=1.0.4"></script>
-  <script src="./scripts/home-page.js?v=1.2.0"></script>
+  <script src="./scripts/home-page.js?v=1.3.0"></script>
 
 
-  <script src="./scripts/portfolio-preview.js?v=2.9.0"></script>
+  <script src="./scripts/portfolio-preview.js?v=2.10.0"></script>
   <script src="./scripts/liquid-panel.js?v=1.0.0"></script>
 </body>
 </html>

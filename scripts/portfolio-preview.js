@@ -183,6 +183,9 @@
           item.hidden = item.getAttribute(notes.attr) !== version;
         });
       }
+      // Keep "open the work" on the edition that is actually showing.
+      const openLink = panel?.querySelector('.project-link');
+      if (openLink && links[version]) openLink.href = links[version];
       if (typeof onChange === 'function') {
         // A callback bug must never abort the switch itself.
         try { onChange(version); } catch (error) { console.error('[portfolio-preview] onChange failed', error); }
@@ -310,12 +313,6 @@
   });
 
   // Thorn Rose: keep 1.0 intact and use the newly added 2.0 as the default.
-  // The link map lives here so the onChange callback can read it; the switcher
-  // only receives it as an option.
-  const thornLinks = {
-    v10: 'https://gsvegetable.github.io/gongshui-open-source/thorn-switch/',
-    v20: 'https://gsvegetable.github.io/gongshui-open-source/thorn-switch/versions/2.0/'
-  };
   safeSwitcher({
     frame: document.querySelector('#thorn-switch-card iframe'),
     mount: document.querySelector('#thorn-switch-card .preview-mount'),
@@ -325,14 +322,13 @@
     order: ['v10', 'v20'],
     warm: ['v10'],
     allow: 'fullscreen',
-    links: thornLinks,
+    links: {
+      v10: 'https://gsvegetable.github.io/gongshui-open-source/thorn-switch/',
+      v20: 'https://gsvegetable.github.io/gongshui-open-source/thorn-switch/versions/2.0/'
+    },
     labels: {
       v10: '荆棘玫瑰 1.0',
       v20: '荆棘玫瑰 2.0'
-    },
-    onChange(version) {
-      const openLink = document.querySelector('#thorn-switch-work-panel .project-link');
-      if (openLink && thornLinks[version]) openLink.href = thornLinks[version];
     }
   });
 

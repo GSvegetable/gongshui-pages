@@ -842,7 +842,7 @@ syncSearchUI();
     if (workExtras && !workExtras.hidden) {
       contentBottom = Math.max(contentBottom, workExtras.getBoundingClientRect().bottom + window.scrollY);
     }
-    if (isMobile() && current.panel && current.panel.classList.contains('is-active')) {
+    if (isStacked() && current.panel && current.panel.classList.contains('is-active')) {
       contentBottom = Math.max(contentBottom, current.panel.getBoundingClientRect().bottom + window.scrollY);
     }
     workSpacer.style.height = Math.max(0, Math.round(contentBottom + 40 - gridBottom)) + 'px';
@@ -880,7 +880,7 @@ syncSearchUI();
     }
     syncCompareUI();
     if (settled) {
-      if (isMobile()) applyMobileWorkBox(on ? mobileCompareBox() : openBox());
+      if (isStacked()) applyMobileWorkBox(on ? mobileCompareBox() : openBox());
       positionWorkExtras();
       updateWorkSpacer();
     }
@@ -900,7 +900,7 @@ syncSearchUI();
     unlockScroll();
     if (workExtras) workExtras.hidden = !['pixel-daylight-switch', 'pixel-orbit'].includes(current.id);
     // 手机上如果对比是开着的（极少见：动画途中点的开关），落地时直接按并排版式收好
-    if (isMobile() && compareOn) applyMobileWorkBox(mobileCompareBox());
+    if (isStacked() && compareOn) applyMobileWorkBox(mobileCompareBox());
     syncCompareUI();
     positionWorkExtras();
     positionDetailPanel();
@@ -927,14 +927,18 @@ syncSearchUI();
 
   /* ---------- 几何：展开后卡片 / 放大作品后卡片应该在哪 ---------- */
   const isMobile = () => window.matchMedia('(max-width: 680px)').matches;
+  // The detail panel stacks under the artwork only on a narrow screen that is tall
+  // enough to scroll down to it. A phone held sideways is short: there is no room
+  // below the artwork, so the panel stays beside it.
+  const isStacked = () => window.matchMedia('(max-width: 680px) and (min-height: 520px)').matches;
 
   // Keep the detail rail and artwork geometry on the same responsive scale.
   const detailPanelWidth = () => window.innerWidth <= 1099
-    ? Math.min(396, Math.max(300, window.innerWidth * 0.36))
+    ? Math.min(396, Math.max(320, window.innerWidth * 0.38))
     : Math.min(500, Math.max(420, window.innerWidth * 0.40));
 
   const openBox = () => {
-    if (isMobile()) return { left: 14, top: 18, width: Math.max(220, window.innerWidth - 28) };
+    if (isStacked()) return { left: 14, top: 18, width: Math.max(220, window.innerWidth - 28) };
     const detailWidth = detailPanelWidth();
     // Center the artwork + detail as one composition; the two surfaces meet edge-to-edge.
     const width = Math.min(860, window.innerWidth - 36 - detailWidth);
@@ -945,7 +949,7 @@ syncSearchUI();
   const positionDetailPanel = () => {
     if (!current?.panel) return;
     const panel = current.panel;
-    if (isMobile()) {
+    if (isStacked()) {
       const rect = current.card.getBoundingClientRect();
       let panelTop = rect.bottom + window.scrollY;
       if (workExtras && !workExtras.hidden && compareView && !compareView.hidden) {
@@ -1554,7 +1558,7 @@ syncSearchUI();
 
     if (current && ['opening', 'expanding', 'open'].includes(mode)) {
       if (settled && !expanded) {
-        const box = isMobile() && compareOn ? mobileCompareBox() : openBox();
+        const box = isStacked() && compareOn ? mobileCompareBox() : openBox();
         current.card.style.left = box.left + 'px';
         if (box.top != null) current.card.style.top = box.top + 'px';
         current.card.style.width = box.width + 'px';
