@@ -3,6 +3,7 @@
   const entry = document.getElementById('account-entry');
   if (!entry || !window.siteAuth) return;
   let dialog = null;
+  let escapeHandler = null;
   const style = document.createElement('style');
   style.textContent = `
     .account-entry.is-signed-in{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;min-width:44px;padding:0;overflow:hidden}
@@ -52,7 +53,16 @@
   };
   const safeAvatarUrl=value=>{try{const url=new URL(String(value||''));const host=url.hostname.toLowerCase();if(url.protocol!=='https:')return '';if(host==='avatars.githubusercontent.com'||host==='lh3.googleusercontent.com'||host.endsWith('.googleusercontent.com'))return url.href;return '';}catch(_){return '';}};
   const avatar=(u)=>{const el=document.createElement('span');el.className='account-avatar';el.setAttribute('aria-hidden','true');const fallback=String(u.username||u.email||'U').trim().slice(0,1).toUpperCase()||'U';const src=safeAvatarUrl(u.avatarUrl);if(src){const img=document.createElement('img');img.src=src;img.alt='';img.referrerPolicy='no-referrer';img.onerror=()=>{el.textContent=fallback};el.append(img)}else el.textContent=fallback;return el;};
-  const close=()=>{if(dialog){dialog.remove();dialog=null;}};
+  const close=()=>{
+    if (escapeHandler) {
+      document.removeEventListener('keydown', escapeHandler);
+      escapeHandler = null;
+    }
+    if (dialog) {
+      dialog.remove();
+      dialog = null;
+    }
+  };
   const status=(node,text)=>{node.textContent=text||'';};
   const open=async(user)=>{
     if(dialog)return;
@@ -68,13 +78,16 @@
         <div class="account-modal-actions"><button class="account-action account-modal-logout" type="button">${t.logout}</button><button class="account-action" type="button" data-close>${t.close}</button></div>
       </div></section>`;
     document.body.append(dialog);
-    const q=s=>dialog.querySelector(s), nameStatus=q('.account-name-status'), linkStatus=q('.account-link-status'), addStatus=q('.account-add-status');
+    const modal = dialog;
+    const q=s=>modal.querySelector(s), nameStatus=q('.account-name-status'), linkStatus=q('.account-link-status'), addStatus=q('.account-add-status');
     q('.account-profile-avatar').append(avatar(user));q('.account-profile-name').textContent=user.username||user.email||'Account';
     q('.account-modal-close').onclick=close;q('[data-close]').onclick=close;
     dialog.addEventListener('click',e=>{if(e.target===dialog)close();});
     const load=async()=>{
       try{
         const [names,accounts]=await Promise.all([window.siteAuth.listUsernames(),window.siteAuth.listLinkedAccounts()]);
+        // The modal may have been closed while the requests were in flight.
+        if (!modal.isConnected) return;
         const own=(accounts||[]).find(x=>x.is_current);
         q('.account-public-id').textContent=own? t.id+' · '+own.public_id:t.idLabel;
         const list=q('.account-usernames');list.replaceChildren();
@@ -111,7 +124,13 @@
     q('.account-add-form').onsubmit=async e=>{e.preventDefault();const form=e.currentTarget, input=form.elements.username, value=input.value.trim(), btn=form.querySelector('button');if(!/^[A-Za-z0-9][A-Za-z0-9_-]{3,8}$/.test(value)){status(nameStatus,t.bad);return;}btn.disabled=true;try{await window.siteAuth.addUsername(value);input.value='';status(nameStatus,t.saved);await load();}catch(err){status(nameStatus,err.message||t.error);}finally{btn.disabled=false;}};
     q('.account-add-account').onsubmit=async e=>{e.preventDefault();const form=e.currentTarget,btn=form.querySelector('button');btn.disabled=true;try{await window.siteAuth.linkAccount({identifier:form.elements.identifier.value.trim(),password:form.elements.password.value});form.reset();status(addStatus,t.added);await load();}catch(err){status(addStatus,err.message||t.error);}finally{btn.disabled=false;}};
     q('.account-modal-logout').onclick=()=>{const body=q('.account-modal-body');body.innerHTML=`<p>${t.confirm}</p><div class="account-modal-actions"><button class="account-action primary" type="button" data-yes>${t.yes}</button><button class="account-action" type="button" data-no>${t.no}</button></div>`;body.querySelector('[data-no]').onclick=close;body.querySelector('[data-yes]').onclick=async e=>{e.currentTarget.disabled=true;await window.siteAuth.signOut();close();};};
-    const esc=e=>{if(e.key==='Escape'){close();document.removeEventListener('keydown',esc);}};document.addEventListener('keydown',esc);
+    escapeHandler = event => {
+      if (event.key === 'Escape') {
+        close();
+        entry.focus();
+      }
+    };
+    document.addEventListener('keydown', escapeHandler);
     await load();
   };
   const render=user=>{
