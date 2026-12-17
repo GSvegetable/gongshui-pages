@@ -17,7 +17,7 @@
   <link rel="stylesheet" href="./styles/portfolio-works.css?v=2.2.0" />
   <link rel="stylesheet" href="./styles/responsive.css?v=1.1.0" />
   <link rel="stylesheet" href="./styles/detail-card.css?v=1.0.0" />
-<script src="./scripts/privacy-cleanup.js?v=1.0.0"></script>
+<script defer src="./scripts/privacy-cleanup.js?v=1.0.0"></script>
 </head>
 <body>
   
@@ -55,7 +55,7 @@
       <!-- 作品 1 -->
       <article class="preview-card" id="lighthouse-card" data-id="pixel-daylight-switch" data-tags="像素风" data-en="Pixel Daylight Switch" data-detail="detail-panel" tabindex="0" aria-label="打开像素昼夜开关作品详情">
         <div class="preview-mount">
-          <iframe data-pds-preview src="https://gsvegetable.github.io/gongshui-open-source/pixel-daylight-switch/preview.html" title="Pixel Daylight Switch 像素昼夜开关作品展示" loading="lazy" referrerpolicy="no-referrer" allow="fullscreen"></iframe>
+          <iframe data-pds-preview data-src="https://gsvegetable.github.io/gongshui-open-source/pixel-daylight-switch/preview.html" title="Pixel Daylight Switch 像素昼夜开关作品展示" loading="lazy" referrerpolicy="no-referrer" allow="fullscreen"></iframe>
         </div>
         <div class="card-info"><span class="card-title">像素昼夜开关</span></div>
       </article>
@@ -63,7 +63,7 @@
       <!-- 作品 2 -->
       <article class="preview-card" id="pixel-orbit-card" data-id="pixel-orbit" data-tags="像素风" data-en="Pixel Orbit" data-detail="orbit-detail-panel" tabindex="0" aria-label="打开像素圆环作品详情">
         <div class="preview-mount">
-          <iframe data-composition-frame src="https://gsvegetable.github.io/gongshui-open-source/showcase.html?v=1.4.1&scene=planet&composition=art" title="Pixel Orbit 像素圆环作品展示" loading="lazy" referrerpolicy="no-referrer" allow="fullscreen"></iframe>
+          <iframe data-composition-frame data-src="https://gsvegetable.github.io/gongshui-open-source/showcase.html?v=1.4.1&scene=planet&composition=art" title="Pixel Orbit 像素圆环作品展示" loading="lazy" referrerpolicy="no-referrer" allow="fullscreen"></iframe>
         </div>
         <div class="card-info orbit-card-info">
           <div class="orbit-card-heading"><span class="card-title">像素圆环</span></div>
@@ -72,16 +72,16 @@
       
 
       <article class="preview-card portfolio-card" id="contributors-globe-card" data-id="contributors-globe" data-tags="地球 投稿者 交互 数据可视化" data-en="Contributors Globe" data-detail="globe-work-panel" tabindex="0" aria-label="打开投稿者地球作品详情">
-        <div class="preview-mount portfolio-live-mount"><div class="portfolio-live-placeholder"><span class="portfolio-live-mark">GLOBE / LIVE</span><span>真实投稿者地球 · 可旋转探索</span></div><div data-live-preview="globe" data-contributors-globe-embed data-gongshui-embed-slot data-embed-fill></div><script defer src="https://gsvegetable.github.io/gongshui-open-source/contributors-globe/embed.js?v=1.3.2" data-flag="0" data-search="0" data-controls="0" data-contributors-src="https://xn--3bts89a.com/assets/data/contributors-globe.json"></script></div>
+        <div class="preview-mount portfolio-live-mount"><div class="portfolio-live-placeholder"><span class="portfolio-live-mark">GLOBE / LIVE</span><span>真实投稿者地球 · 可旋转探索</span></div><div data-live-preview="globe" data-contributors-globe-embed data-gongshui-embed-slot data-embed-fill></div><script type="text/plain" data-embed-src="https://gsvegetable.github.io/gongshui-open-source/contributors-globe/embed.js?v=1.3.2" data-flag="0" data-search="0" data-controls="0" data-contributors-src="https://xn--3bts89a.com/assets/data/contributors-globe.json"></script></div>
         <div class="card-info"><span class="card-title">投稿者地球</span></div>
       </article>
       <article class="preview-card portfolio-card" id="bookmarks-corridor-card" data-id="bookmarks-corridor" data-tags="收藏 长廊 空间 像素 3D" data-en="The Bookmark Hall" data-detail="corridor-work-panel" tabindex="0" aria-label="打开收藏长廊作品详情">
-        <div class="preview-mount portfolio-live-mount"><div data-live-preview="corridor" data-bookmark-hall-embed data-gongshui-embed-slot data-embed-fill></div><script defer src="https://gsvegetable.github.io/gongshui-open-source/bookmark-hall/embed.js?v=1.1.2" data-controls="0"></script></div>
+        <div class="preview-mount portfolio-live-mount"><div data-live-preview="corridor" data-bookmark-hall-embed data-gongshui-embed-slot data-embed-fill></div><script type="text/plain" data-embed-src="https://gsvegetable.github.io/gongshui-open-source/bookmark-hall/embed.js?v=1.1.2" data-controls="0"></script></div>
         <div class="card-info"><span class="card-title">收藏长廊</span></div>
       </article>
       <article class="preview-card portfolio-card" id="red-card" data-id="red" data-tags="红 纯黑 极简" data-en="Red" data-detail="red-work-panel" tabindex="0" aria-label="打开红作品详情">
         <div class="preview-mount portfolio-live-mount red-mount" aria-label="红色作品展示区域">
-          <iframe class="portfolio-live-frame" src="https://gsvegetable.github.io/gongshui-open-source/red/" title="红 / Red 纯黑作品展示" loading="lazy" referrerpolicy="no-referrer"></iframe>
+          <iframe class="portfolio-live-frame" data-src="https://gsvegetable.github.io/gongshui-open-source/red/" title="红 / Red 纯黑作品展示" loading="lazy" referrerpolicy="no-referrer"></iframe>
         </div>
         <div class="card-info"><span class="card-title">红</span></div>
       </article>
@@ -92,7 +92,7 @@
         <div class="preview-mount portfolio-live-mount">
           <div class="portfolio-live-placeholder"><span class="portfolio-live-mark">MERCURY / LIVE</span><span>液态金属 · 实时物理交互</span></div>
           <div data-live-preview="liquid" data-liquid-toggle-embed data-embed-fill></div>
-          <script defer src="https://gsvegetable.github.io/gongshui-open-source/liquid-toggle/embed.js?v=4.0.4" data-engine="math2" data-version="2.0.4" data-loading="eager" data-label="Liquid Mercury Toggle · 水银液态开关"></script>
+          <script type="text/plain" data-embed-src="https://gsvegetable.github.io/gongshui-open-source/liquid-toggle/embed.js?v=4.0.4" data-engine="math2" data-version="2.0.4" data-loading="eager" data-label="Liquid Mercury Toggle · 水银液态开关"></script>
         </div>
         <div class="card-info"><span class="card-title">水银液态开关</span></div>
       </article>
@@ -101,7 +101,7 @@
       <!-- 作品 7：双轨卡片空间。使用与其他作品相同的标准卡片结构。 -->
       <article class="preview-card portfolio-card" id="dual-track-card-space-card" data-id="dual-track-card-space" data-tags="双轨 卡片 空间 交互 轨道" data-en="Dual-Track Card Space" data-detail="dual-track-card-space-panel" tabindex="0" aria-label="打开双轨卡片空间作品详情">
         <div class="preview-mount">
-          <iframe class="portfolio-live-frame" src="https://gsvegetable.github.io/gongshui-open-source/3-sy/?embed=1" data-ready-on-load title="双轨卡片空间作品展示" loading="lazy" referrerpolicy="no-referrer" allow="fullscreen; accelerometer; gyroscope"></iframe>
+          <iframe class="portfolio-live-frame" data-src="https://gsvegetable.github.io/gongshui-open-source/3-sy/?embed=1" data-ready-on-load title="双轨卡片空间作品展示" loading="lazy" referrerpolicy="no-referrer" allow="fullscreen; accelerometer; gyroscope"></iframe>
         </div>
         <div class="card-info"><span class="card-title">双轨卡片空间</span></div>
       </article>
@@ -109,7 +109,7 @@
       <!-- 作品 8：Chrome Cube，默认展示 V4，详情中可打开 V3 历史版本。 -->
       <article class="preview-card portfolio-card" id="chrome-cube-card" data-id="chrome-cube" data-tags="Chrome Cube 镀铬 立方体 3D Three.js 反射 金属" data-en="Chrome Cube" data-detail="chrome-cube-work-panel" tabindex="0" aria-label="打开 Chrome Cube 作品详情">
         <div class="preview-mount portfolio-live-mount chrome-cube-mount">
-          <iframe class="portfolio-live-frame" data-ready-on-load src="https://gsvegetable.github.io/gongshui-open-source/chrome-cube/" title="Chrome Cube V4 镀铬立方体展示" loading="lazy" referrerpolicy="no-referrer" allow="fullscreen"></iframe>
+          <iframe class="portfolio-live-frame" data-ready-on-load data-src="https://gsvegetable.github.io/gongshui-open-source/chrome-cube/" title="Chrome Cube V4 镀铬立方体展示" loading="lazy" referrerpolicy="no-referrer" allow="fullscreen"></iframe>
         </div>
         <div class="card-info"><span class="card-title">Chrome Cube</span></div>
       </article>
@@ -117,7 +117,7 @@
       <!-- 作品 9：Marimba 声音与视觉乐器。 -->
       <article class="preview-card portfolio-card" id="marimba-card" data-id="marimba" data-tags="Marimba 马林巴琴 声音 音乐 音频 视觉 交互" data-en="Marimba" data-detail="marimba-work-panel" tabindex="0" aria-label="打开 Marimba 作品详情">
         <div class="preview-mount portfolio-live-mount marimba-mount">
-          <iframe class="portfolio-live-frame" data-ready-on-load src="https://gsvegetable.github.io/gongshui-open-source/marimba/" title="Marimba 声音与视觉乐器" loading="lazy" referrerpolicy="no-referrer" allow="autoplay; fullscreen"></iframe>
+          <iframe class="portfolio-live-frame" data-ready-on-load data-src="https://gsvegetable.github.io/gongshui-open-source/marimba/" title="Marimba 声音与视觉乐器" loading="lazy" referrerpolicy="no-referrer" allow="autoplay; fullscreen"></iframe>
         </div>
         <div class="card-info"><span class="card-title">Marimba</span></div>
       </article>
@@ -125,14 +125,14 @@
       <!-- 作品 10：Siri Glass，液态玻璃语音助手界面复刻。 -->
       <article class="preview-card portfolio-card" id="siri-glass-card" data-id="siri-glass" data-tags="Siri 液态玻璃 灵动岛 语音 波纹 WebGL 复刻 界面" data-en="Siri Glass" data-detail="siri-glass-work-panel" tabindex="0" aria-label="打开 Siri Glass 作品详情">
         <div class="preview-mount portfolio-live-mount siri-glass-mount">
-          <iframe class="portfolio-live-frame" data-ready-on-load src="https://gsvegetable.github.io/gongshui-open-source/siri-glass/" title="Siri Glass 液态玻璃语音助手界面" loading="lazy" referrerpolicy="no-referrer"></iframe>
+          <iframe class="portfolio-live-frame" data-ready-on-load data-src="https://gsvegetable.github.io/gongshui-open-source/siri-glass/" title="Siri Glass 液态玻璃语音助手界面" loading="lazy" referrerpolicy="no-referrer"></iframe>
         </div>
         <div class="card-info"><span class="card-title">Siri Glass</span></div>
       </article>
 
       <article class="preview-card portfolio-card" id="thorn-switch-card" data-id="thorn-switch" data-tags="荆棘 玫瑰 花朵 枯萎 花瓣 藤蔓 开关 交互 Three.js 3D" data-en="Thorn Rose" data-detail="thorn-switch-work-panel" tabindex="0" aria-label="打开荆棘玫瑰作品详情">
         <div class="preview-mount portfolio-live-mount thorn-rose-mount">
-          <iframe class="portfolio-live-frame" data-ready-on-load src="https://gsvegetable.github.io/gongshui-open-source/thorn-switch/versions/2.0/" title="荆棘玫瑰 · Thorn Rose 交互作品" loading="lazy" referrerpolicy="no-referrer" allow="fullscreen"></iframe>
+          <iframe class="portfolio-live-frame" data-ready-on-load data-src="https://gsvegetable.github.io/gongshui-open-source/thorn-switch/versions/2.0/" title="荆棘玫瑰 · Thorn Rose 交互作品" loading="lazy" referrerpolicy="no-referrer" allow="fullscreen"></iframe>
         </div>
         <div class="card-info"><span class="card-title" data-i18n="card.thorn-switch">荆棘玫瑰</span></div>
       </article>
@@ -440,20 +440,21 @@
   <!-- v2.13.3: reliable globe theme control and touch-feedback cleanup -->
 
 
-  <script src="./scripts/main.js?v=2.17.0"></script>
-  <script src="./scripts/nav-history.js?v=1.0.0"></script>
-  <script src="./scripts/compare.js?v=1.3.2"></script>
-  <script src="./scripts/orbit-versions.js?v=1.4.2"></script>
-  <script src="./scripts/scroll-ui.js?v=2.1.1"></script>
+  <script defer src="./scripts/preview-boot.js?v=1.0.0"></script>
+  <script defer src="./scripts/main.js?v=2.17.0"></script>
+  <script defer src="./scripts/nav-history.js?v=1.0.0"></script>
+  <script defer src="./scripts/compare.js?v=1.3.2"></script>
+  <script defer src="./scripts/orbit-versions.js?v=1.5.0"></script>
+  <script defer src="./scripts/scroll-ui.js?v=2.1.1"></script>
   <!-- 账号：配置 → 客户端 → 顶栏入口 → 数据同步，顺序不能换（sync 依赖 auth） -->
-  <script src="./scripts/auth-config.js?v=1.0.1"></script>
-  <script src="./scripts/auth.js?v=1.2.6"></script>
-  <script src="./scripts/account.js?v=1.5.2"></script>
-  <script src="./scripts/sync.js?v=1.1.0"></script>
-  <script src="./scripts/risk.js?v=1.0.4"></script>
-  <script src="./scripts/home-page.js?v=1.3.0"></script>
+  <script defer src="./scripts/auth-config.js?v=1.0.1"></script>
+  <script defer src="./scripts/auth.js?v=1.2.6"></script>
+  <script defer src="./scripts/account.js?v=1.5.2"></script>
+  <script defer src="./scripts/sync.js?v=1.1.0"></script>
+  <script defer src="./scripts/risk.js?v=1.0.4"></script>
+  <script defer src="./scripts/home-page.js?v=1.3.0"></script>
 
 
-  <script src="./scripts/portfolio-preview.js?v=2.10.0"></script>
+  <script defer src="./scripts/portfolio-preview.js?v=2.11.0"></script>
 </body>
 </html>

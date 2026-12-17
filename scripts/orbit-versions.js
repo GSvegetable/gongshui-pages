@@ -23,7 +23,7 @@
     if (valid.has(saved)) selected = saved;
   } catch (_) {}
 
-  const initialSrc = originalFrame.getAttribute('src') || sourceFor('planet');
+  const initialSrc = originalFrame.getAttribute('src') || originalFrame.getAttribute('data-src') || sourceFor('planet');
   const currentUrl = new URL(initialSrc, location.href);
   const needsSwap = currentUrl.searchParams.get('scene') !== selected ||
                     currentUrl.searchParams.get('v') !== SCENE_VERSION;
@@ -190,7 +190,12 @@
   }
 
   registerFrame(originalFrame, selected);
-  if (needsSwap) originalFrame.src = sourceFor(selected);
+  if (needsSwap) {
+    // 还没被首屏启动门放行的卡片：只改待启动地址，不要在这里直接建连——
+    // 那会让 11 个作品又退回首屏一次性齐发。
+    if (originalFrame.dataset.previewBooted) originalFrame.src = sourceFor(selected);
+    else originalFrame.dataset.src = sourceFor(selected);
+  }
 
   buttons.forEach(button => button.addEventListener('click', event => {
     event.stopPropagation();
@@ -206,16 +211,19 @@
     preloadStarted = true;
     scheduleNextPreload();
   };
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(entries => {
-      if (entries.some(entry => entry.isIntersecting)) {
-        observer.disconnect();
+  // 预热另外两个场景要等访客真的打开这个作品的详情面板：只是滚动经过就预热，
+  // 等于让首页同时跑三份重量级作品文档，首屏直接被拖垮。
+  if (panel) {
+    if (panel.classList.contains('is-active')) {
+      startPreloading();
+    } else if ('MutationObserver' in window) {
+      const panelObserver = new MutationObserver(() => {
+        if (!panel.classList.contains('is-active')) return;
+        panelObserver.disconnect();
         startPreloading();
-      }
-    }, { rootMargin: '320px 0px' });
-    observer.observe(card);
-  } else {
-    window.setTimeout(startPreloading, 1800);
+      });
+      panelObserver.observe(panel, { attributes: true, attributeFilter: ['class'] });
+    }
   }
 
   updateButtons(selected);

@@ -1,3 +1,21 @@
+## v2.27.0（2026-12-18）
+
+### Changed
+- 首屏不再一次性启动 11 个作品：新增 `scripts/preview-boot.js`，卡片进入视口（含 320px 预载边距）才把 iframe 的 `data-src` 变成 `src`、把嵌入占位脚本变成真脚本；点击 / 键盘打开某张卡片立即放行。
+- 首页 13 个同步脚本全部改为 `defer`，不再阻塞 HTML 解析。
+- 渲染并发改成自适应预算：起手 2 个作品同时跑，帧率 >55 连续两拍 +1、<40 连续两拍 -1 并把上限钉住（不来回震荡），强机最终全开；其余卡片停在最后一帧（`.site-preview-frozen`），悬停 / 聚焦 / 打开详情会把它提升进预算。作品就绪后先给 800ms 画完首帧再冻结。
+- 离屏暂停从「只做 visibility:hidden」升级为真的暂停：宿主向作品 iframe 发 `gongshui:embed:pause` / `gongshui:embed:resume`，作品侧 `_embed/pause-shim.js` 冻结 requestAnimationFrame 循环。像素圆环的展示壳通过 `display:none` 停内部作品页；双轨卡片空间在自身主循环里响应暂停。
+- 像素圆环另外两个场景的预热从「滚动靠近就预热」改成「打开详情面板后才预热」。
+- 作品的第三方 CDN 依赖本地化：three.js r128 放到 `_embed/vendor/`、globe.gl 2.46.2 放到 `contributors-globe/vendor/`，页面不再访问 cdnjs / jsdelivr。
+
+### Fixed
+- `collectBookmarkItems` 读取作品地址时兼容 `data-src`（未启动的卡片也能进收藏/对比）。
+
+### Validation
+- 本地镜像 A/B：改造前首屏 DCL 79.4s / 0.4fps；改造后 DCL 0.35s，软件渲染下自适应预算收敛到 3 个活跃、宿主 60fps。
+- `node --test` 9 项通过；`node --check scripts/*.js` 通过；website-shell-quality 的 grep 断言本地复跑通过。
+- 移动端 390×844 与桌面 1440×900 验证：门控、预算、悬停提升、点击展开均正常。
+
 ## v2.26.1（2026-12-12）
 
 ### Fixed

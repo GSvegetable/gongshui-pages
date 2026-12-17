@@ -43,6 +43,10 @@
       : element.closest ? element.closest('.preview-mount') : null
   );
 
+  // Set by the preview-activity section below; called when a mount becomes ready
+  // so the render budget can immediately park works that are over quota.
+  let activityRecompute = () => {};
+
   const setMountState = (element, state, message) => {
     // Live embed events originate from the inner slot, while the loader and
     // timeout belong to its .preview-mount parent. Always update that same node.
@@ -60,6 +64,7 @@
       if (placeholder) placeholder.hidden = true;
       loader.classList.add('is-hidden');
       window.setTimeout(() => loader.remove(), 260);
+      activityRecompute();
       return;
     }
     if (state === 'error') {
@@ -67,6 +72,7 @@
       loader.classList.add('is-error');
       loader.innerHTML = '<span class="card-load-error-mark" aria-hidden="true">!</span><span class="card-load-label"></span>';
       loader.querySelector('.card-load-label').textContent = message || '暂时无法载入，请稍后重试';
+      activityRecompute();
     }
   };
   const watchVisibleMount = (mount, onTimeout, delay = 15000) => {
@@ -332,35 +338,181 @@
     }
   });
 
-  // Pause off-screen previews at the host layer. This leaves artwork source and
-  // rendering parameters untouched, while preventing hidden WebGL/Canvas loops
+  // Pause previews at the host layer. This leaves artwork source and rendering
+  // parameters untouched, while preventing hidden or surplus WebGL/Canvas loops
   // from competing with the preview the visitor is actually looking at.
+  //
+  // Two independent limits:
+  //  1. Off-screen cards get .site-preview-paused (visibility:hidden) and a pause
+  //     message. visibility:hidden alone only hides pixels — the iframe's rAF loop
+  //     keeps running, so the work's pause shim listens for the message and stops.
+  //     A visible card must never get .site-preview-paused or it would go blank.
+  //  2. The whole desktop grid fits in one viewport (4×3 cards, ~226px tall), so
+  //     "in viewport" alone still starts all 11 works at once. A render budget caps
+  //     how many works animate simultaneously; the rest keep their last frame
+  //     (.site-preview-frozen). Hover / focus / opening a card promotes it.
+  const START_BUDGET = 2;
+  const postPreviewActivity = (card, paused) => {
+    card.querySelectorAll('.preview-mount iframe').forEach(frame => {
+      // A frame that has not committed yet still holds its about:blank page; a
+      // cross-origin postMessage there only logs a warning.
+      if (frame.contentDocument?.location?.href === 'about:blank') return;
+      try {
+        frame.contentWindow?.postMessage(
+          { type: paused ? 'gongshui:embed:pause' : 'gongshui:embed:resume' },
+          PREVIEW_ORIGIN
+        );
+      } catch (_) {}
+    });
+  };
   if ('IntersectionObserver' in window) {
     const inViewport = new WeakMap();
-    const updatePreviewActivity = card => {
-      const keepRunning = card.classList.contains('is-open') ||
-        card.classList.contains('is-animating') ||
-        card.classList.contains('is-closing');
-      card.classList.toggle('site-preview-paused', !inViewport.get(card) && !keepRunning);
+    const pausedNow = new WeakMap();
+    const previewCards = [...document.querySelectorAll('.preview-card')];
+    let promoted = null;
+    let recomputeQueued = false;
+    // The budget starts small and adapts to what this machine can actually draw:
+    // smooth frames raise it a step at a time (up to every visible card), janky
+    // frames lower it and ratchet the ceiling down so it cannot oscillate.
+    let budget = START_BUDGET;
+    let ceiling = previewCards.length;
+    let sampling = false;
+    let sampleStart = 0;
+    let sampleFrames = 0;
+    let slowStreak = 0;
+    let fastStreak = 0;
+    // Never freeze a work before it has painted its first frame: a work that is
+    // paused right at "load" stays on a blank canvas until the visitor hovers it.
+    const readyAt = new WeakMap();
+    let graceTimer = 0;
+
+    const isReady = card => {
+      const mount = card.querySelector('.preview-mount');
+      const ready = !mount || mount.classList.contains('is-loaded') || mount.classList.contains('is-load-error');
+      if (ready && !readyAt.has(card)) readyAt.set(card, performance.now());
+      return ready;
     };
-    const previewVisibility = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        inViewport.set(entry.target, entry.isIntersecting);
-        updatePreviewActivity(entry.target);
+    const warmEnough = card => {
+      const since = readyAt.get(card);
+      if (since === undefined) return false;
+      if (performance.now() - since >= 800) return true;
+      if (!graceTimer) {
+        graceTimer = window.setTimeout(() => { graceTimer = 0; scheduleRecompute(); }, 900);
+      }
+      return false;
+    };
+    const isAnimating = card => card.classList.contains('is-open') ||
+      card.classList.contains('is-animating') || card.classList.contains('is-closing');
+    const centerDistance = card => {
+      const rect = card.getBoundingClientRect();
+      return Math.abs((rect.top + rect.bottom) / 2 - window.innerHeight / 2);
+    };
+    const recompute = () => {
+      recomputeQueued = false;
+      const wanted = previewCards.filter(card =>
+        inViewport.get(card) || isAnimating(card) || card === promoted);
+      wanted.sort((a, b) => {
+        const pa = (isAnimating(a) || a === promoted) ? 0 : 1;
+        const pb = (isAnimating(b) || b === promoted) ? 0 : 1;
+        return pa !== pb ? pa - pb : centerDistance(a) - centerDistance(b);
       });
+      const active = new Set(wanted.slice(0, budget));
+      previewCards.forEach(card => {
+        const hide = !inViewport.get(card) && !isAnimating(card) && card !== promoted;
+        // Works that have not finished their ready handshake are left alone until then.
+        const freeze = !active.has(card) && isReady(card) && warmEnough(card);
+        const paused = hide || freeze;
+        card.classList.toggle('site-preview-paused', hide);
+        card.classList.toggle('site-preview-frozen', freeze);
+        if (pausedNow.get(card) !== paused) {
+          pausedNow.set(card, paused);
+          postPreviewActivity(card, paused);
+        }
+      });
+      // Start measuring frame pace only once every work has finished its handshake,
+      // so the boot storm is not mistaken for steady-state jank.
+      if (!sampling && previewCards.every(isReady)) startSampling();
+    };
+    const scheduleRecompute = () => {
+      if (recomputeQueued) return;
+      recomputeQueued = true;
+      requestAnimationFrame(recompute);
+    };
+    activityRecompute = scheduleRecompute;
+
+    const startSampling = () => {
+      if (sampling) return;
+      sampling = true;
+      sampleStart = 0;
+      sampleFrames = 0;
+      const tick = now => {
+        if (!sampleStart) { sampleStart = now; sampleFrames = 0; }
+        sampleFrames++;
+        const elapsed = now - sampleStart;
+        if (elapsed >= 1000) {
+          const fps = (sampleFrames * 1000) / elapsed;
+          sampleFrames = 0;
+          sampleStart = now;
+          if (elapsed < 3000) {   // ignore samples after a hidden tab wakes up
+            if (fps < 40) {
+              fastStreak = 0;
+              slowStreak++;
+              if (slowStreak >= 2 && budget > 1) {
+                const next = Math.max(1, budget - 1);
+                ceiling = Math.min(ceiling, next);
+                budget = next;
+                slowStreak = 0;
+                scheduleRecompute();
+              }
+            } else if (fps > 55) {
+              slowStreak = 0;
+              fastStreak++;
+              if (fastStreak >= 2 && budget < ceiling) {
+                budget++;
+                fastStreak = 0;
+                scheduleRecompute();
+              }
+            } else {
+              slowStreak = 0;
+              fastStreak = 0;
+            }
+          }
+        }
+        requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    };
+
+    const previewVisibility = new IntersectionObserver(entries => {
+      entries.forEach(entry => inViewport.set(entry.target, entry.isIntersecting));
+      scheduleRecompute();
     }, { rootMargin: '420px 0px' });
-    const previewCards = document.querySelectorAll('.preview-card');
     previewCards.forEach(card => previewVisibility.observe(card));
     if ('MutationObserver' in window) {
-      const stateObserver = new MutationObserver(records => {
-        records.forEach(record => updatePreviewActivity(record.target));
-      });
+      const stateObserver = new MutationObserver(scheduleRecompute);
       previewCards.forEach(card => stateObserver.observe(card, { attributes: true, attributeFilter: ['class'] }));
     }
+    const promote = card => {
+      if (promoted === card) return;
+      promoted = card;
+      scheduleRecompute();
+    };
+    const demote = card => {
+      if (promoted !== card) return;
+      promoted = null;
+      scheduleRecompute();
+    };
+    previewCards.forEach(card => {
+      card.addEventListener('pointerenter', () => promote(card));
+      card.addEventListener('pointerleave', () => demote(card));
+      card.addEventListener('focusin', () => promote(card));
+      card.addEventListener('focusout', () => demote(card));
+    });
     document.addEventListener('click', event => {
       const card = event.target.closest?.('.preview-card');
-      if (card) card.classList.remove('site-preview-paused');
+      if (card) promote(card);
     }, true);
+    scheduleRecompute();
   }
 
   initArtworkLoading();
@@ -389,7 +541,7 @@
       const knownProject = id === 'contributors-globe' ? PROJECTS.globe
         : id === 'bookmarks-corridor' ? PROJECTS.corridor
         : id === 'navigation-system' ? PROJECTS.navigation : id === 'pressure-button' ? PROJECT_ROOT + 'pressure-button/' : '';
-      const src = knownProject || (iframe && iframe.getAttribute('src')) || '';
+      const src = knownProject || (iframe && (iframe.getAttribute('src') || iframe.getAttribute('data-src'))) || '';
       byId.set(id, {
         id,
         title: (card.querySelector('.card-title') || {}).textContent || id,

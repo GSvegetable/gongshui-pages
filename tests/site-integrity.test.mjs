@@ -101,6 +101,20 @@ test('every page ships a Content Security Policy', async () => {
   assert.deepEqual(without, []);
 });
 
+test('first paint stays light: work iframes wait for the boot gate and site scripts are deferred', async () => {
+  const html = await read('index.html');
+  const frames = [...html.matchAll(/<iframe\b[^>]*>/g)].map(match => match[0]);
+  const eagerFrames = frames.filter(tag => /\ssrc=/.test(tag));
+  assert.deepEqual(eagerFrames, [], 'work iframes must use data-src so 11 artworks do not start at once');
+  assert.ok(frames.every(tag => /\sdata-src=/.test(tag)), 'every work iframe keeps its address in data-src');
+  const scripts = [...html.matchAll(/<script\b[^>]*\bsrc="[^"]+"[^>]*>/g)].map(match => match[0]);
+  const blocking = scripts.filter(tag => !/\sdefer\b/.test(tag) && !/type="text\/plain"/.test(tag));
+  assert.deepEqual(blocking, [], 'site scripts must not block HTML parsing');
+  const embedScripts = [...html.matchAll(/<script\b[^>]*data-embed-src="[^"]+"[^>]*>/g)].map(match => match[0]);
+  assert.ok(embedScripts.length >= 3, 'the three cross-site embeds stay as placeholders for the boot gate');
+  assert.ok(embedScripts.every(tag => /type="text\/plain"/.test(tag)), 'embed placeholders must not execute before the gate');
+});
+
 test('removed dead scripts are no longer referenced', async () => {
   const removed = ['portfolio-actions.js', 'sy-card.js', 'site-loader.js'];
   const stale = [];
