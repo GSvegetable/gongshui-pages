@@ -1054,14 +1054,21 @@ syncSearchUI();
   // 如果缩略卡反而更宽（比如手机单列），就取更大的，保证缩略图永远只缩小、不放大变糊。
   const refreshStages = () => {
     const openInner = openBox().width - OPEN_CHROME;
-    works.forEach(work => {
-      if (!work.mount) return;
+    // Read every measurement first, then write every style. Interleaving reads and
+    // writes (the old shape) forces one synchronous layout per work — 11 of them at
+    // the end of every close, on a page full of iframes.
+    const closedInner = works.map(work => {
       const base = work.ghost || work.card;
-      const closedInner = base.getBoundingClientRect().width - CLOSED_CHROME;
-      work.stageW = Math.max(openInner, closedInner);
+      return base.getBoundingClientRect().width - CLOSED_CHROME;
+    });
+    const mountInner = works.map(work => work.mount ? work.mount.getBoundingClientRect().width - 4 : 0);
+    const ratios = works.map(work => ratioOf(work));
+    works.forEach((work, index) => {
+      if (!work.mount) return;
+      work.stageW = Math.max(openInner, closedInner[index]);
       work.mount.style.setProperty('--stage-w', work.stageW + 'px');
-      work.mount.style.setProperty('--stage-h', (work.stageW / ratioOf(work)) + 'px');
-      setScale(work, work.mount.getBoundingClientRect().width - 4);
+      work.mount.style.setProperty('--stage-h', (work.stageW / ratios[index]) + 'px');
+      setScale(work, mountInner[index]);
     });
   };
 
@@ -1164,6 +1171,16 @@ syncSearchUI();
   };
 
   /* ---------- 动画 ---------- */
+  // 作品框里的内容宽度只随卡片的 width / padding 线性变化（边框固定 2+2、作品框边框 2+2）。
+  // 动画进度可以直接从 Web Animations 读出来，所以每帧算宽度就行 —— 不用再
+  // getBoundingClientRect() 强制同步布局（那一读一写每帧都在逼浏览器重新布局整页）。
+  const mountContentWidth = box => {
+    const pads = String(box.padding || '').split(/\s+/).map(parseFloat);
+    const left = Number.isFinite(pads[3]) ? pads[3] : (Number.isFinite(pads[1]) ? pads[1] : (pads[0] || 0));
+    const right = Number.isFinite(pads[1]) ? pads[1] : left;
+    return box.width - 8 - left - right;
+  };
+
   const animateCard = (work, first, last, done) => {
     const card = work.card;
     // Match the detail panel's CSS --dur / --ease exactly, in both directions.
@@ -1190,11 +1207,16 @@ syncSearchUI();
     const token = { animations, cancelled: false, scaleFrame: 0 };
     anim = token;
 
-    // ResizeObserver callbacks can arrive between compositor frames and produce
-    // tiny scale oscillations. Read the animated mount in the same rAF timeline.
+    // Keep the artwork's scale on the same eased timeline as the card box, but read
+    // the progress from the animation instead of measuring the DOM every frame.
+    const widthFrom = mountContentWidth(first);
+    const widthTo = mountContentWidth(last);
+    const geometry = animations[0];
     const syncAnimatedScale = () => {
       if (token.cancelled || !card.classList.contains('is-animating')) return;
-      setScale(work, work.mount.getBoundingClientRect().width - 4);
+      const timing = geometry.effect.getComputedTiming();
+      const progress = Number.isFinite(timing.progress) ? timing.progress : 0;
+      setScale(work, widthFrom + (widthTo - widthFrom) * progress);
       token.scaleFrame = requestAnimationFrame(syncAnimatedScale);
     };
     token.scaleFrame = requestAnimationFrame(syncAnimatedScale);
@@ -1203,7 +1225,7 @@ syncSearchUI();
       if (token.cancelled) return;
       anim = null;
       cancelAnimationFrame(token.scaleFrame);
-      setScale(work, work.mount.getBoundingClientRect().width - 4);
+      setScale(work, widthTo);
       card.classList.remove('is-animating');
       if (done) done();
     }).catch(() => {});
@@ -1369,14 +1391,17 @@ syncSearchUI();
   };
 
   /* ---------- 放大 / 还原作品展示区域 ---------- */
+  // 打开 / 放大还在动画途中就点按钮，也要接得住：从当前画面接着走。
+  // 以前 mode !== 'open' 直接 return，点击等于被吞掉，要等动画走完再点才有反应。
   const toggleExpand = () => {
-    if (mode !== 'open') return;
+    if (!current || mode === 'closed' || mode === 'closing') return;
     const work = current;
     const card = work.card;
     if (settled) unsettle();
 
-    mode = 'expanding';
     const first = snapshot(card);
+    stopAnim();
+    mode = 'expanding';
     expanded = !expanded;
 
     if (expanded) {
@@ -1541,7 +1566,7 @@ syncSearchUI();
   document.addEventListener('site:bookmarkchange', () => updateBookmarkBtn());
 
   document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && mode === 'open') {
+    if (e.key === 'Escape' && (mode === 'open' || mode === 'opening' || mode === 'expanding')) {
       if (expanded) toggleExpand(); else closeWork();
     }
   });

@@ -342,16 +342,29 @@
   // parameters untouched, while preventing hidden or surplus WebGL/Canvas loops
   // from competing with the preview the visitor is actually looking at.
   //
-  // Two independent limits:
+  // Four rules:
   //  1. Off-screen cards get .site-preview-paused (visibility:hidden) and a pause
   //     message. visibility:hidden alone only hides pixels — the iframe's rAF loop
   //     keeps running, so the work's pause shim listens for the message and stops.
   //     A visible card must never get .site-preview-paused or it would go blank.
   //  2. The whole desktop grid fits in one viewport (4×3 cards, ~226px tall), so
-  //     "in viewport" alone still starts all 11 works at once. A render budget caps
-  //     how many works animate simultaneously; the rest keep their last frame
+  //     "in viewport" alone still starts all 11 works at once. A hard cap keeps at
+  //     most MAX_ACTIVE works animating; the rest hold their last frame
   //     (.site-preview-frozen). Hover / focus / opening a card promotes it.
-  const START_BUDGET = 2;
+  //  3. While one work is open (or flying open / closed), every other work is
+  //     parked: the visitor only sees the open artwork behind the mask, and the
+  //     click → animation feedback must not compete with ten other render loops.
+  //  4. Idle groups rotate a step every ROTATE_MS so the gallery keeps moving
+  //     without ever exceeding the cap.
+  //
+  // The cap is a ceiling, not a starting point. An earlier version raised the
+  // budget whenever the *host* page reported smooth frames, up to every visible
+  // card; that sampler cannot see the cost inside cross-origin artwork iframes, so
+  // on a normal GPU machine it climbed straight back to all 11 works and the jank
+  // returned. The sampler now stays inside [1, MAX_ACTIVE]: it steps down when the
+  // host itself drops frames and may only step back up to the cap, never past it.
+  const MAX_ACTIVE = window.matchMedia('(pointer: coarse)').matches ? 2 : 3;
+  const ROTATE_MS = 9000;
   const postPreviewActivity = (card, paused) => {
     card.querySelectorAll('.preview-mount iframe').forEach(frame => {
       // A frame that has not committed yet still holds its about:blank page; a
@@ -371,16 +384,13 @@
     const previewCards = [...document.querySelectorAll('.preview-card')];
     let promoted = null;
     let recomputeQueued = false;
-    // The budget starts small and adapts to what this machine can actually draw:
-    // smooth frames raise it a step at a time (up to every visible card), janky
-    // frames lower it and ratchet the ceiling down so it cannot oscillate.
-    let budget = START_BUDGET;
-    let ceiling = previewCards.length;
+    // Fixed ceiling; only a machine that cannot hold its own frames lowers it.
+    let budget = MAX_ACTIVE;
     let sampling = false;
-    let sampleStart = 0;
-    let sampleFrames = 0;
     let slowStreak = 0;
     let fastStreak = 0;
+    let rotation = 0;
+    let rotateTimer = 0;
     // Never freeze a work before it has painted its first frame: a work that is
     // paused right at "load" stays on a blank canvas until the visitor hovers it.
     const readyAt = new WeakMap();
@@ -409,14 +419,26 @@
     };
     const recompute = () => {
       recomputeQueued = false;
-      const wanted = previewCards.filter(card =>
-        inViewport.get(card) || isAnimating(card) || card === promoted);
+      const busy = previewCards.filter(isAnimating);
+      const wanted = busy.length
+        ? busy
+        : previewCards.filter(card => inViewport.get(card) || card === promoted);
       wanted.sort((a, b) => {
         const pa = (isAnimating(a) || a === promoted) ? 0 : 1;
         const pb = (isAnimating(b) || b === promoted) ? 0 : 1;
         return pa !== pb ? pa - pb : centerDistance(a) - centerDistance(b);
       });
-      const active = new Set(wanted.slice(0, budget));
+      // An open work gets the machine to itself; otherwise the cap applies and the
+      // idle group rotates one card at a time.
+      let active;
+      if (busy.length) {
+        active = new Set(busy);
+      } else if (wanted.length > budget && rotation) {
+        const start = rotation % wanted.length;
+        active = new Set(wanted.slice(start).concat(wanted.slice(0, start)).slice(0, budget));
+      } else {
+        active = new Set(wanted.slice(0, budget));
+      }
       previewCards.forEach(card => {
         const hide = !inViewport.get(card) && !isAnimating(card) && card !== promoted;
         // Works that have not finished their ready handshake are left alone until then.
@@ -443,8 +465,11 @@
     const startSampling = () => {
       if (sampling) return;
       sampling = true;
-      sampleStart = 0;
-      sampleFrames = 0;
+      let sampleStart = 0;
+      let sampleFrames = 0;
+      // The first seconds after the last artwork reports ready are still the boot
+      // tail (shader compiles, first paints). Judge only the settled gallery.
+      let settleUntil = performance.now() + 4000;
       const tick = now => {
         if (!sampleStart) { sampleStart = now; sampleFrames = 0; }
         sampleFrames++;
@@ -453,34 +478,45 @@
           const fps = (sampleFrames * 1000) / elapsed;
           sampleFrames = 0;
           sampleStart = now;
-          if (elapsed < 3000) {   // ignore samples after a hidden tab wakes up
+          // A hidden tab wakes up with one long gap, and frames drawn while a work is
+          // open say nothing about the gallery: only judge the idle gallery.
+          if (elapsed < 3000 && now > settleUntil && !previewCards.some(isAnimating)) {
             if (fps < 40) {
               fastStreak = 0;
               slowStreak++;
-              if (slowStreak >= 2 && budget > 1) {
-                const next = Math.max(1, budget - 1);
-                ceiling = Math.min(ceiling, next);
-                budget = next;
-                slowStreak = 0;
-                scheduleRecompute();
-              }
+              if (slowStreak >= 2 && budget > 1) { budget -= 1; slowStreak = 0; scheduleRecompute(); }
             } else if (fps > 55) {
               slowStreak = 0;
               fastStreak++;
-              if (fastStreak >= 2 && budget < ceiling) {
-                budget++;
-                fastStreak = 0;
-                scheduleRecompute();
-              }
+              // Recovery is capped at MAX_ACTIVE and needs a long clean streak, so a
+              // single stutter cannot ratchet the gallery back to every work at once.
+              if (fastStreak >= 6 && budget < MAX_ACTIVE) { budget += 1; fastStreak = 0; scheduleRecompute(); }
             } else {
               slowStreak = 0;
               fastStreak = 0;
             }
+          } else {
+            slowStreak = 0;
+            fastStreak = 0;
           }
         }
         requestAnimationFrame(tick);
       };
       requestAnimationFrame(tick);
+    };
+
+    // Idle rotation: briefly wake the next visible card so the gallery keeps moving
+    // even though only a few works render at a time.
+    const armRotation = () => {
+      if (rotateTimer) return;
+      rotateTimer = window.setTimeout(() => {
+        rotateTimer = 0;
+        if (!document.hidden && !promoted && !previewCards.some(isAnimating)) {
+          rotation = (rotation + 1) % 1000000;
+          scheduleRecompute();
+        }
+        armRotation();
+      }, ROTATE_MS);
     };
 
     const previewVisibility = new IntersectionObserver(entries => {
@@ -513,6 +549,7 @@
       if (card) promote(card);
     }, true);
     scheduleRecompute();
+    armRotation();
   }
 
   initArtworkLoading();

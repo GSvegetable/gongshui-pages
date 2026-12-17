@@ -124,3 +124,12 @@ test('removed dead scripts are no longer referenced', async () => {
   }
   assert.deepEqual(stale, []);
 });
+
+test('the render cap is a ceiling, not a floor: it never walks back up to every work', async () => {
+  const js = await read('scripts/portfolio-preview.js');
+  assert.match(js, /const MAX_ACTIVE = /, 'the number of works allowed to render at once must be a constant');
+  assert.ok(!/\blet ceiling\b/.test(js), 'the old adaptive ceiling that climbed to every visible work must stay gone');
+  assert.match(js, /budget < MAX_ACTIVE/, 'recovery must stay capped at MAX_ACTIVE; the sampler cannot see the cost inside cross-origin artwork iframes');
+  assert.match(js, /previewCards\.filter\(isAnimating\)/, 'an open work must park every other work');
+  assert.match(js, /armRotation\(\)/, 'idle cards rotate into the active group so the gallery keeps moving');
+});
