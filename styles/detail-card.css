@@ -59,8 +59,8 @@ body.viewing:not(.artwork-only) .work-detail.is-active {
   pointer-events: auto;
   transform: none;
   transition:
-    transform var(--dur) var(--ease),
-    opacity var(--dur) var(--ease),
+    transform var(--dur-enter) var(--ease),
+    opacity var(--dur-enter) var(--ease),
     visibility 0s;
 }
 body.artwork-only .work-detail.is-active,

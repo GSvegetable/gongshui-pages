@@ -133,3 +133,18 @@ test('the render cap is a ceiling, not a floor: it never walks back up to every 
   assert.match(js, /previewCards\.filter\(isAnimating\)/, 'an open work must park every other work');
   assert.match(js, /armRotation\(\)/, 'idle cards rotate into the active group so the gallery keeps moving');
 });
+
+test('opening a work is a slower, curved move and the detail panel shares its clock', async () => {
+  const css = await read('styles/style.css');
+  const detail = await read('styles/detail-card.css');
+  const js = await read('scripts/main.js');
+  const base = parseFloat((css.match(/--dur:\s*([0-9.]+)ms/) || [])[1]);
+  const enter = parseFloat((css.match(/--dur-enter:\s*([0-9.]+)ms/) || [])[1]);
+  assert.ok(enter > base, 'opening should be slower than the base rhythm');
+  assert.match(detail, /body\.viewing:not\(\.artwork-only\) \.work-detail\.is-active \{[\s\S]*?var\(--dur-enter\)/,
+    'the detail panel must enter on the same --dur-enter clock as the card');
+  assert.match(css, /body\.viewing::before \{[^}]*transition-duration: var\(--dur-enter\)/,
+    'the mask must fade in on the opening clock too');
+  assert.match(js, /const arcFrames = \(first, last\) =>/, 'the open move must follow an arc, not a straight line');
+  assert.match(js, /\{ duration: getEnterDuration\(\), arc: true \}/, 'openWork must ask for the slower, arced move');
+});

@@ -745,12 +745,14 @@ syncSearchUI();
 
   /* ---------- 节奏：和 CSS 共用 :root 里的 --dur / --ease ---------- */
   const readCss = name => getComputedStyle(root).getPropertyValue(name).trim();
-  const getDuration = () => {
-    const raw = readCss('--dur');
+  const cssMs = raw => {
     const n = parseFloat(raw);
-    if (!Number.isFinite(n)) return 460;
+    if (!Number.isFinite(n)) return null;
     return /ms$/.test(raw) ? n : /s$/.test(raw) ? n * 1000 : n;
   };
+  const getDuration = () => cssMs(readCss('--dur')) ?? 460;
+  // 打开作品单独走一条更慢的入场节奏，和详情面板 / 遮罩 / 按钮同一条时钟。
+  const getEnterDuration = () => cssMs(readCss('--dur-enter')) ?? getDuration();
   const getEasing = () => readCss('--ease') || 'cubic-bezier(.22,.8,.2,1)';
 
   /* ---------- 把 --ease 的 cubic-bezier 变成可以逐帧算的函数 ---------- */
@@ -1171,29 +1173,80 @@ syncSearchUI();
   };
 
   /* ---------- 动画 ---------- */
+  // 快照里的 padding 是 "上 右 下 左" 四个值。
+  const parsePadding = padding => {
+    const parts = String(padding || '').split(/\s+/).map(parseFloat);
+    const top = Number.isFinite(parts[0]) ? parts[0] : 0;
+    const right = Number.isFinite(parts[1]) ? parts[1] : top;
+    const bottom = Number.isFinite(parts[2]) ? parts[2] : top;
+    const left = Number.isFinite(parts[3]) ? parts[3] : right;
+    return [top, right, bottom, left];
+  };
   // 作品框里的内容宽度只随卡片的 width / padding 线性变化（边框固定 2+2、作品框边框 2+2）。
   // 动画进度可以直接从 Web Animations 读出来，所以每帧算宽度就行 —— 不用再
   // getBoundingClientRect() 强制同步布局（那一读一写每帧都在逼浏览器重新布局整页）。
   const mountContentWidth = box => {
-    const pads = String(box.padding || '').split(/\s+/).map(parseFloat);
-    const left = Number.isFinite(pads[3]) ? pads[3] : (Number.isFinite(pads[1]) ? pads[1] : (pads[0] || 0));
-    const right = Number.isFinite(pads[1]) ? pads[1] : left;
+    const [, right, , left] = parsePadding(box.padding);
     return box.width - 8 - left - right;
   };
 
-  const animateCard = (work, first, last, done) => {
+  /* ---------- 打开作品的弧线 ----------
+     不是从缩略图直线飞到终点：把卡片中心的轨迹换成一条二次贝塞尔，
+     控制点放在「起点中点的正上方」，偏移量 = 两中心距离 × ARC_BEND（有上下限），
+     所以不论卡片在网格的哪个方向，飞过去的时候都会轻轻拐一个弯、先抬起再落位。
+     宽度 / 高度 / padding 仍然线性插值 —— 弧线的参数 u 就等于动画进度 p，
+     这样 syncAnimatedScale 用进度算出来的缩放和卡片当下的大小严格对得上。 */
+  const ARC_BEND = 0.18;
+  const ARC_MIN_BEND = 26;
+  const ARC_MAX_BEND = 190;
+  const ARC_STEPS = 28;
+
+  const straightFrames = (first, last) => [
+    { left: first.left + 'px', top: first.top + 'px', width: first.width + 'px', height: first.height + 'px', padding: first.padding },
+    { left: last.left + 'px', top: last.top + 'px', width: last.width + 'px', height: last.height + 'px', padding: last.padding }
+  ];
+
+  const arcFrames = (first, last) => {
+    const x0 = first.left + first.width / 2, y0 = first.top + first.height / 2;
+    const x1 = last.left + last.width / 2, y1 = last.top + last.height / 2;
+    const dist = Math.hypot(x1 - x0, y1 - y0);
+    if (dist < 8) return straightFrames(first, last);
+    const bend = Math.min(ARC_MAX_BEND, Math.max(ARC_MIN_BEND, dist * ARC_BEND));
+    const cx = (x0 + x1) / 2;
+    const cy = (y0 + y1) / 2 - bend;
+    const padFrom = parsePadding(first.padding);
+    const padTo = parsePadding(last.padding);
+    const frames = [];
+    for (let i = 0; i <= ARC_STEPS; i++) {
+      const u = i / ARC_STEPS;
+      const inv = 1 - u;
+      const px = inv * inv * x0 + 2 * inv * u * cx + u * u * x1;
+      const py = inv * inv * y0 + 2 * inv * u * cy + u * u * y1;
+      const width = first.width + (last.width - first.width) * u;
+      const height = first.height + (last.height - first.height) * u;
+      const padding = padFrom.map((value, index) => (value + (padTo[index] - value) * u) + 'px').join(' ');
+      frames.push({
+        left: (px - width / 2) + 'px',
+        top: (py - height / 2) + 'px',
+        width: width + 'px',
+        height: height + 'px',
+        padding
+      });
+    }
+    return frames;
+  };
+
+  const animateCard = (work, first, last, done, options = {}) => {
     const card = work.card;
     // Match the detail panel's CSS --dur / --ease exactly, in both directions.
-    // The card and side panel must arrive and leave together.
-    const duration = getDuration();
+    // The card and side panel must arrive and leave together. Opening uses the
+    // slower --dur-enter clock and an arced path; everything else stays on --dur.
+    const duration = Number.isFinite(options.duration) ? options.duration : getDuration();
     const easing = getEasing();
 
     card.classList.add('is-animating');
 
-    const frames = [
-      { left: first.left + 'px', top: first.top + 'px', width: first.width + 'px', height: first.height + 'px', padding: first.padding },
-      { left: last.left + 'px', top: last.top + 'px', width: last.width + 'px', height: last.height + 'px', padding: last.padding }
-    ];
+    const frames = options.arc ? arcFrames(first, last) : straightFrames(first, last);
     const animations = [card.animate(frames, { duration, easing, fill: 'backwards' })];
 
     const title = card.querySelector('.card-title');
@@ -1214,9 +1267,11 @@ syncSearchUI();
     const geometry = animations[0];
     const syncAnimatedScale = () => {
       if (token.cancelled || !card.classList.contains('is-animating')) return;
-      const timing = geometry.effect.getComputedTiming();
-      const progress = Number.isFinite(timing.progress) ? timing.progress : 0;
-      setScale(work, widthFrom + (widthTo - widthFrom) * progress);
+      const progress = geometry.effect.getComputedTiming().progress;
+      // 动画走完后 progress 会变成 null（fill: backwards 不填充结束之后）：这一帧
+      // 什么都不做、保持上一帧，由 finished 回调一次性落到终点 —— 不能把它当成 0，
+      // 否则作品画面会在最后一帧被缩回起点大小。
+      if (Number.isFinite(progress)) setScale(work, widthFrom + (widthTo - widthFrom) * progress);
       token.scaleFrame = requestAnimationFrame(syncAnimatedScale);
     };
     token.scaleFrame = requestAnimationFrame(syncAnimatedScale);
@@ -1303,7 +1358,7 @@ syncSearchUI();
       mode = 'open';
       closeBtn.focus({ preventScroll: true });
       settle();
-    });
+    }, { duration: getEnterDuration(), arc: true });
   };
 
   /* ---------- 关闭 ---------- */
