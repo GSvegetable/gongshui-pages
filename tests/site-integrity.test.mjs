@@ -92,6 +92,30 @@ test('detail panels and cards agree', async () => {
   assert.deepEqual(panels.filter(id => !cardPanels.includes(id)), [], 'detail panels no card can open');
 });
 
+test('every work card opens a detail panel that links to the works repository', async () => {
+  const html = await read('index.html');
+  // Comments mention the card markup as a copy template; they are not cards.
+  const markup = html.replace(/<!--[\s\S]*?-->/g, '');
+  const cards = [...markup.matchAll(/<article\b[^>]*class="[^"]*preview-card[^"]*"[^>]*>[\s\S]*?<\/article>/g)].map(match => match[0]);
+  assert.ok(cards.length >= 12, 'the gallery should list every work, including Pixel Music Box');
+  const problems = [];
+  for (const tag of cards) {
+    const id = (tag.match(/data-id="([^"]+)"/) || [])[1];
+    const panelId = (tag.match(/data-detail="([^"]+)"/) || [])[1];
+    const source = (tag.match(/data-src="([^"]+)"/) || tag.match(/data-embed-src="([^"]+)"/) || [])[1];
+    if (!id || !panelId) { problems.push('card without data-id / data-detail: ' + tag.slice(0, 90)); continue; }
+    if (!source || !source.startsWith('https://gsvegetable.github.io/gongshui-open-source/')) {
+      problems.push(id + ': the card must load the artwork from the works repository');
+    }
+    const start = html.indexOf('id="' + panelId + '"');
+    const panel = start < 0 ? '' : html.slice(start, html.indexOf('</section>', start));
+    if (!panel.includes('class="project-link"') || !panel.includes('class="creator-link"')) {
+      problems.push(id + ': the detail panel needs both the open-work and view-source links');
+    }
+  }
+  assert.deepEqual(problems, []);
+});
+
 test('every page ships a Content Security Policy', async () => {
   const without = [];
   for (const page of PAGES) {

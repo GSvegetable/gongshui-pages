@@ -1,3 +1,17 @@
+## v2.30.0（2026-12-19）
+
+### Added
+- 首页新增第 12 件作品「像素八音盒 Pixel Music Box」（`data-id="pixel-music-box"`）：独立 iframe 指向作品仓库的 `/pixel-music-box/`，卡片放行音频（`allow="autoplay; fullscreen"`），声音仍由用户首次操作后才开始。
+- 详情面板补齐编号 12、标签（像素风 / 声音 / 音乐）、中英日三语标题与描述。
+- `tests/site-integrity.test.mjs` 新增一项检查：每张作品卡片的 `data-detail` 面板都存在、同时带「打开作品 / 查看源代码」两个链接，且卡片加载地址必须来自作品仓库域名。
+- 作品仓库新增 `projects/pixel-music-box/`（1.0.0）并接入部署与质量工作流。
+
+### Fixed
+- 轻量作品页面的「正在载入作品」遮罩可能一直不消失：启动门（`preview-boot.js`）先把 iframe 的 `data-src` 变成 `src`，宿主适配脚本 `portfolio-preview.js` 排在它后面执行，页面很小、加载很快时 `load` 事件在监听器挂上之前就结束了，遮罩要等到 35 秒超时才撤掉（像素八音盒、红这类小页面最容易中招）。现在启动门在导航开始前先挂一个一次性 `load` 监听并记下 `data-preview-loaded`，宿主适配读到标记就直接判定就绪。
+
+### Changed
+- 缓存版本：`home-page.js?v=1.3.1`、`portfolio-works.css?v=2.2.1`（新增 `.pixel-music-box-mount` 纸色底，避免首帧闪黑）、`preview-boot.js?v=1.1.0`、`portfolio-preview.js?v=2.13.0`。
+
 ## v2.29.0（2026-12-18）
 
 ### Changed

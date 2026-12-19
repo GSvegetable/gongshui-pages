@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="./styles/orbit-art.css?v=1.2.2" />
 
 
-  <link rel="stylesheet" href="./styles/portfolio-works.css?v=2.2.0" />
+  <link rel="stylesheet" href="./styles/portfolio-works.css?v=2.2.1" />
   <link rel="stylesheet" href="./styles/responsive.css?v=1.1.0" />
   <link rel="stylesheet" href="./styles/detail-card.css?v=1.1.0" />
 <script defer src="./scripts/privacy-cleanup.js?v=1.0.0"></script>
@@ -135,6 +135,14 @@
           <iframe class="portfolio-live-frame" data-ready-on-load data-src="https://gsvegetable.github.io/gongshui-open-source/thorn-switch/versions/2.0/" title="荆棘玫瑰 · Thorn Rose 交互作品" loading="lazy" referrerpolicy="no-referrer" allow="fullscreen"></iframe>
         </div>
         <div class="card-info"><span class="card-title" data-i18n="card.thorn-switch">荆棘玫瑰</span></div>
+      </article>
+
+      <!-- 作品 12：像素八音盒，在纸带上打孔，纸带走过音梳时拨响音齿。 -->
+      <article class="preview-card portfolio-card" id="pixel-music-box-card" data-id="pixel-music-box" data-tags="八音盒 纸带 打孔 像素 音乐 声音 合成器 交互" data-en="Pixel Music Box" data-detail="pixel-music-box-work-panel" tabindex="0" aria-label="打开像素八音盒作品详情">
+        <div class="preview-mount portfolio-live-mount pixel-music-box-mount">
+          <iframe class="portfolio-live-frame" data-ready-on-load data-src="https://gsvegetable.github.io/gongshui-open-source/pixel-music-box/" title="像素八音盒 · Pixel Music Box 作品展示" loading="lazy" referrerpolicy="no-referrer" allow="autoplay; fullscreen"></iframe>
+        </div>
+        <div class="card-info"><span class="card-title" data-i18n="card.pixel-music-box">像素八音盒</span></div>
       </article>
 
       <!-- 以后加新作品：整块复制上面的 <article class="preview-card">，改 id / data-id / 标题 / 内容；
@@ -415,6 +423,26 @@
     </div>
   </section>
 
+  <section class="work-detail portfolio-detail" id="pixel-music-box-work-panel" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="detail-overview">
+      <div class="detail-copy">
+        <p class="detail-eyebrow"><span class="detail-index">12</span></p>
+        <h1 data-i18n="detail.pixel-music-box">像素八音盒</h1>
+        <p class="english-title">PIXEL MUSIC BOX</p>
+        <div class="detail-tags">
+          <span class="work-tag" data-i18n="tag.pixel">像素风</span>
+          <span class="work-tag" data-i18n="tag.sound">声音</span>
+          <span class="work-tag" data-i18n="tag.music">音乐</span>
+        </div>
+        <p class="detail-description" data-i18n="detail.pixel-music-box.description">一台像素风的纸带八音盒：在纸带上打孔，纸带一格一格走过音梳，8 根音齿落进孔里被拨响。一圈 16 步，音阶是 C 大调五声音阶，怎么打都不会难听；声音由浏览器实时合成，不加载任何音频文件。</p>
+        <div class="detail-actions">
+          <a class="project-link" href="https://gsvegetable.github.io/gongshui-open-source/pixel-music-box/" target="_blank" rel="noopener noreferrer"><span data-i18n="action.open">打开作品</span> <span class="link-arrow">↗</span></a>
+          <a class="creator-link" href="https://github.com/GSvegetable/gongshui-open-source/tree/main/projects/pixel-music-box" target="_blank" rel="noopener noreferrer"><span data-i18n="action.source">查看源代码</span> <span class="link-arrow">↗</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
     <div class="work-extras" id="work-extras" hidden>
     <div class="compare-control" id="compare-control">
       <button class="compare-toggle" id="compare-toggle" type="button" aria-pressed="false">版本对比</button>
@@ -440,7 +468,7 @@
   <!-- v2.13.3: reliable globe theme control and touch-feedback cleanup -->
 
 
-  <script defer src="./scripts/preview-boot.js?v=1.0.0"></script>
+  <script defer src="./scripts/preview-boot.js?v=1.1.0"></script>
   <script defer src="./scripts/main.js?v=2.19.0"></script>
   <script defer src="./scripts/nav-history.js?v=1.0.0"></script>
   <script defer src="./scripts/compare.js?v=1.3.2"></script>
@@ -452,9 +480,9 @@
   <script defer src="./scripts/account.js?v=1.5.2"></script>
   <script defer src="./scripts/sync.js?v=1.1.0"></script>
   <script defer src="./scripts/risk.js?v=1.0.4"></script>
-  <script defer src="./scripts/home-page.js?v=1.3.0"></script>
+  <script defer src="./scripts/home-page.js?v=1.3.1"></script>
 
 
-  <script defer src="./scripts/portfolio-preview.js?v=2.12.0"></script>
+  <script defer src="./scripts/portfolio-preview.js?v=2.13.0"></script>
 </body>
 </html>

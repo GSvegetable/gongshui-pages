@@ -16,6 +16,10 @@
     if (!src) return;
     bootedIframes.add(frame);
     frame.dataset.previewBooted = '1';
+    // Record completion before the navigation starts. portfolio-preview.js runs after
+    // this script, so a small, fast artwork document can finish loading before the
+    // host adapter gets a chance to attach its own load listener.
+    frame.addEventListener('load', () => { frame.dataset.previewLoaded = '1'; }, { once: true });
     frame.src = src;
   };
 

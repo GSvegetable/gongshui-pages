@@ -137,6 +137,13 @@
       }
       if (frame) {
         const needsHandshake = frame.matches('[data-pds-preview], [data-composition-frame]');
+        // The boot gate started this frame before this script ran. If a light artwork
+        // document had already finished, its load event is gone and the loader would
+        // sit on top of a finished picture until the timeout.
+        if (frame.dataset.previewLoaded) {
+          setMountState(mount, 'ready');
+          return;
+        }
         frame.addEventListener('load', () => {
           // Only the two host-controlled pixel previews need a postMessage
           // handshake. Ordinary standalone pages (including pure-black Red)

@@ -1,7 +1,7 @@
 # 仓库职责与作品代码归属
 
-> 适用版本：gongshui-pages v2.29.0  
-> 最后核对：2026-12-18
+> 适用版本：gongshui-pages v2.30.0  
+> 最后核对：2026-12-19
 
 ## 一、两个仓库分别负责什么
 
@@ -28,6 +28,7 @@
 | 9 | Marimba `marimba` | `projects/marimba/` | 独立 iframe |
 | 10 | Siri Glass `siri-glass` | `projects/siri-glass/` | 独立 iframe，宿主按版本切换 |
 | 11 | 荆棘玫瑰 `thorn-switch` | `projects/thorn-switch/` | 独立 iframe，宿主按版本切换 |
+| 12 | 像素八音盒 `pixel-music-box` | `projects/pixel-music-box/` | 独立 iframe，宿主在卡片上放行音频（`allow="autoplay"`） |
 
 已下线的作品不再有卡片、面板或源码：导航交互系统（`navigation-interaction`）、压感按钮（`pressure-button`）。
 
@@ -66,7 +67,7 @@
 
 ## 五、版本、缓存与发布
 
-- 网站版本以三份 README 徽章和 `docs/CHANGELOG.md` 为准；当前为 **v2.29.0**。首页角落的版本号元素已不存在，不要再按它核对。
+- 网站版本以三份 README 徽章和 `docs/CHANGELOG.md` 为准；当前为 **v2.30.0**。首页角落的版本号元素已不存在，不要再按它核对。
 - 详情页的布局规则：宽度 ≤ 680px 且高度 ≥ 520px 时放在作品下方，其余情况（含手机横持）放在作品右侧；矮屏启用紧凑排版。
 - 同一个资源在所有页面只能有一个 `?v=` 缓存版本，由 `tests/site-integrity.test.mjs` 校验。
 - `?v=` 是资源缓存标识；只有修改的资源才更新对应缓存号。
