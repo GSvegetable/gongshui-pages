@@ -1,3 +1,13 @@
+## v2.31.0（2026-12-21）
+
+### Added
+- 首页新增第 13 件作品「像素喝水追踪器 Pixel Water Tracker」（`data-id="pixel-water-tracker"`）：独立 iframe 指向作品仓库的 `/pixel-water-tracker/`，卡片挂载底色改成米纸色，避免首帧闪黑。
+- 详情面板补齐编号 13、标签（像素风 / 喝水 / 交互）、中英日三语标题与描述；搜索关键词新增「喝水 水杯 饮水 追踪 像素 抖动 水面 卡片 交互 进度」。
+- 作品仓库新增 `projects/pixel-water-tracker/`（1.0.0）并接入部署与质量工作流。
+
+### Changed
+- 缓存版本：`home-page.js?v=1.3.2`、`portfolio-works.css?v=2.2.2`（新增 `.pixel-water-tracker-mount` 米纸底）。
+
 ## v2.30.0（2026-12-19）
 
 ### Added
