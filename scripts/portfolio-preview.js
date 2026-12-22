@@ -345,6 +345,73 @@
     }
   });
 
+  // Flower Numbers: the original 1.0 stays intact, 2.0 adds the gradient
+  // petals, the leaf layer and the staggered flight between numbers.
+  safeSwitcher({
+    frame: document.querySelector('#flower-numbers-card iframe'),
+    mount: document.querySelector('#flower-numbers-card .preview-mount'),
+    panel: document.getElementById('flower-numbers-work-panel'),
+    attr: 'data-flower-numbers-version',
+    defaultVersion: 'v2',
+    order: ['v1', 'v2'],
+    warm: ['v1'],
+    links: {
+      v1: 'https://gsvegetable.github.io/gongshui-open-source/flower-numbers/',
+      v2: 'https://gsvegetable.github.io/gongshui-open-source/flower-numbers/versions/2.0/'
+    },
+    labels: {
+      v1: '花朵数字 1.0 原版',
+      v2: '花朵数字 2.0 渐变花瓣'
+    }
+  });
+
+  // Roman Columns: four editions of the same column family, from a single
+  // Corinthian column to the three-column court. The heavier editions load on
+  // demand instead of all at once.
+  safeSwitcher({
+    frame: document.querySelector('#roman-columns-card iframe'),
+    mount: document.querySelector('#roman-columns-card .preview-mount'),
+    panel: document.getElementById('roman-columns-work-panel'),
+    attr: 'data-roman-columns-version',
+    defaultVersion: 'v4',
+    order: ['v1', 'v2', 'v3', 'v4'],
+    warm: [],
+    allow: 'fullscreen',
+    links: {
+      v1: 'https://gsvegetable.github.io/gongshui-open-source/roman-columns/',
+      v2: 'https://gsvegetable.github.io/gongshui-open-source/roman-columns/versions/2.0/',
+      v3: 'https://gsvegetable.github.io/gongshui-open-source/roman-columns/versions/3.0/',
+      v4: 'https://gsvegetable.github.io/gongshui-open-source/roman-columns/versions/4.0/'
+    },
+    labels: {
+      v1: '罗马立柱 1.0 科林斯柱',
+      v2: '罗马立柱 2.0 科林斯与葡萄藤柱',
+      v3: '罗马立柱 3.0 三柱庭 · 天穹柱',
+      v4: '罗马立柱 4.0 三柱庭 · 人物柱'
+    }
+  });
+
+  // Jungle Rally: the quiet cockpit scene is the default; the race build with
+  // the driving controls and the synthesised engine loads on demand.
+  safeSwitcher({
+    frame: document.querySelector('#jungle-rally-card iframe'),
+    mount: document.querySelector('#jungle-rally-card .preview-mount'),
+    panel: document.getElementById('jungle-rally-work-panel'),
+    attr: 'data-jungle-rally-version',
+    defaultVersion: 'v1',
+    order: ['v1', 'v2'],
+    warm: [],
+    allow: 'fullscreen; autoplay',
+    links: {
+      v1: 'https://gsvegetable.github.io/gongshui-open-source/jungle-rally/',
+      v2: 'https://gsvegetable.github.io/gongshui-open-source/jungle-rally/versions/2.0/'
+    },
+    labels: {
+      v1: '雨林拉力 1.0 车内环视',
+      v2: '雨林拉力 2.0 可驾驶的比赛'
+    }
+  });
+
   // Pause previews at the host layer. This leaves artwork source and rendering
   // parameters untouched, while preventing hidden or surplus WebGL/Canvas loops
   // from competing with the preview the visitor is actually looking at.

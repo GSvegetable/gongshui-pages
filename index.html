@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="./styles/orbit-art.css?v=1.2.2" />
 
 
-  <link rel="stylesheet" href="./styles/portfolio-works.css?v=2.2.2" />
+  <link rel="stylesheet" href="./styles/portfolio-works.css?v=2.3.0" />
   <link rel="stylesheet" href="./styles/responsive.css?v=1.1.0" />
   <link rel="stylesheet" href="./styles/detail-card.css?v=1.1.0" />
 <script defer src="./scripts/privacy-cleanup.js?v=1.0.0"></script>
@@ -157,6 +157,30 @@
            data-detail 填它详情面板的 id（面板加在下面，class 带上 work-detail）。
            展开、放大、关闭的动画 JS 会自动接管，不需要写任何动画代码。 -->
 
+
+      <!-- 作品 14：花朵数字，草地上用花朵拼出数字，默认展示 2.0 渐变花瓣版。 -->
+      <article class="preview-card portfolio-card" id="flower-numbers-card" data-id="flower-numbers" data-tags="花朵 数字 草地 植物 Canvas 互动 动画" data-en="Flower Numbers" data-detail="flower-numbers-work-panel" tabindex="0" aria-label="打开花朵数字作品详情">
+        <div class="preview-mount portfolio-live-mount flower-numbers-mount">
+          <iframe class="portfolio-live-frame" data-ready-on-load data-src="https://gsvegetable.github.io/gongshui-open-source/flower-numbers/versions/2.0/" title="花朵数字 · Flower Numbers 作品展示" loading="lazy" referrerpolicy="no-referrer"></iframe>
+        </div>
+        <div class="card-info"><span class="card-title" data-i18n="card.flower-numbers">花朵数字</span></div>
+      </article>
+
+      <!-- 作品 15：罗马立柱，程序建模的科林斯柱与葡萄藤柱，默认展示 4.0 三柱庭。 -->
+      <article class="preview-card portfolio-card" id="roman-columns-card" data-id="roman-columns" data-tags="立柱 科林斯 大理石 雕塑 建筑 3D Three.js 程序建模" data-en="Roman Columns" data-detail="roman-columns-work-panel" tabindex="0" aria-label="打开罗马立柱作品详情">
+        <div class="preview-mount portfolio-live-mount roman-columns-mount">
+          <iframe class="portfolio-live-frame" data-ready-on-load data-src="https://gsvegetable.github.io/gongshui-open-source/roman-columns/versions/4.0/" title="罗马立柱 · Roman Columns 作品展示" loading="lazy" referrerpolicy="no-referrer" allow="fullscreen"></iframe>
+        </div>
+        <div class="card-info"><span class="card-title" data-i18n="card.roman-columns">罗马立柱</span></div>
+      </article>
+
+      <!-- 作品 16：雨林拉力 · 车内视角，默认展示 1.0 环视场景。 -->
+      <article class="preview-card portfolio-card" id="jungle-rally-card" data-id="jungle-rally" data-tags="拉力 雨林 雨天 车内 驾驶 3D Three.js 声音 风景" data-en="Jungle Rally" data-detail="jungle-rally-work-panel" tabindex="0" aria-label="打开雨林拉力作品详情">
+        <div class="preview-mount portfolio-live-mount jungle-rally-mount">
+          <iframe class="portfolio-live-frame" data-ready-on-load data-src="https://gsvegetable.github.io/gongshui-open-source/jungle-rally/" title="雨林拉力 · 车内视角 · Jungle Rally 作品展示" loading="lazy" referrerpolicy="no-referrer" allow="fullscreen; autoplay"></iframe>
+        </div>
+        <div class="card-info"><span class="card-title" data-i18n="card.jungle-rally">雨林拉力 · 车内视角</span></div>
+      </article>
 
       <div class="empty-state" id="empty-state">
         <div class="empty-icon">🍃</div>
@@ -471,6 +495,89 @@
     </div>
   </section>
 
+  <section class="work-detail portfolio-detail" id="flower-numbers-work-panel" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="detail-overview">
+      <div class="detail-copy">
+        <p class="detail-eyebrow"><span class="detail-index">14</span></p>
+        <h1 data-i18n="detail.flower-numbers">花朵数字</h1>
+        <p class="english-title">FLOWER NUMBERS</p>
+        <div class="detail-tags">
+          <span class="work-tag" data-i18n="tag.botany">植物</span>
+          <span class="work-tag">Canvas 2D</span>
+          <span class="work-tag" data-i18n="tag.interaction">交互</span>
+        </div>
+        <p class="detail-description" data-i18n="detail.flower-numbers.description">草地上用花朵拼出数字。数字的笔画被采样成一组点，每朵花占一个点；花瓣是运行时画出来的，2.0 版每种花有四张渐变变体，还垫了一层叶子。换数字时花不会瞬移，而是自下而上错峰起飞，沿一条弧线落到新位置。也能切成花朵时钟。</p>
+        <div class="detail-actions">
+          <a class="project-link" href="https://gsvegetable.github.io/gongshui-open-source/flower-numbers/versions/2.0/" target="_blank" rel="noopener noreferrer"><span data-i18n="action.open">打开作品</span> <span class="link-arrow">↗</span></a>
+          <a class="creator-link" href="https://github.com/GSvegetable/gongshui-open-source/tree/main/projects/flower-numbers" target="_blank" rel="noopener noreferrer"><span data-i18n="action.source">查看源代码</span> <span class="link-arrow">↗</span></a>
+        </div>
+      </div>
+    </div>
+    <div class="work-version-panel">
+      <h2 data-i18n="section.versions">版本</h2>
+      <div class="work-version-switch" role="group" aria-label="切换花朵数字版本">
+        <button class="work-version-button" type="button" data-flower-numbers-version="v1" data-i18n="flower.version.v1" aria-pressed="false">1.0 原版</button>
+        <button class="work-version-button is-active" type="button" data-flower-numbers-version="v2" data-i18n="flower.version.v2" aria-pressed="true">2.0 渐变花瓣</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="work-detail portfolio-detail" id="roman-columns-work-panel" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="detail-overview">
+      <div class="detail-copy">
+        <p class="detail-eyebrow"><span class="detail-index">15</span></p>
+        <h1 data-i18n="detail.roman-columns">罗马立柱</h1>
+        <p class="english-title">ROMAN COLUMNS</p>
+        <div class="detail-tags">
+          <span class="work-tag">Three.js</span>
+          <span class="work-tag" data-i18n="tag.sculpture">雕塑</span>
+          <span class="work-tag" data-i18n="tag.procedural">程序建模</span>
+        </div>
+        <p class="detail-description" data-i18n="detail.roman-columns.description">用代码建模的罗马立柱，没有一个模型文件。柱身是 24 道带收分的圆头凹槽，柱础旋转成型，柱头的莨苕叶与涡卷都是参数曲面，大理石脉络由着色器注入的值噪声生成。四个版本从单根科林斯柱一路长到三柱庭：科林斯柱、鎏金葡萄藤螺旋柱，以及一根螺旋人物浮雕柱。</p>
+        <div class="detail-actions">
+          <a class="project-link" href="https://gsvegetable.github.io/gongshui-open-source/roman-columns/versions/4.0/" target="_blank" rel="noopener noreferrer"><span data-i18n="action.open">打开作品</span> <span class="link-arrow">↗</span></a>
+          <a class="creator-link" href="https://github.com/GSvegetable/gongshui-open-source/tree/main/projects/roman-columns" target="_blank" rel="noopener noreferrer"><span data-i18n="action.source">查看源代码</span> <span class="link-arrow">↗</span></a>
+        </div>
+      </div>
+    </div>
+    <div class="work-version-panel">
+      <h2 data-i18n="section.versions">版本</h2>
+      <div class="work-version-switch" role="group" aria-label="切换罗马立柱版本">
+        <button class="work-version-button" type="button" data-roman-columns-version="v1" data-i18n="columns.version.v1" aria-pressed="false">1.0 科林斯柱</button>
+        <button class="work-version-button" type="button" data-roman-columns-version="v2" data-i18n="columns.version.v2" aria-pressed="false">2.0 科林斯与葡萄藤</button>
+        <button class="work-version-button" type="button" data-roman-columns-version="v3" data-i18n="columns.version.v3" aria-pressed="false">3.0 三柱庭 · 天穹柱</button>
+        <button class="work-version-button is-active" type="button" data-roman-columns-version="v4" data-i18n="columns.version.v4" aria-pressed="true">4.0 三柱庭 · 人物柱</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="work-detail portfolio-detail" id="jungle-rally-work-panel" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="detail-overview">
+      <div class="detail-copy">
+        <p class="detail-eyebrow"><span class="detail-index">16</span></p>
+        <h1 data-i18n="detail.jungle-rally">雨林拉力 · 车内视角</h1>
+        <p class="english-title">JUNGLE RALLY · IN-COCKPIT</p>
+        <div class="detail-tags">
+          <span class="work-tag">Three.js</span>
+          <span class="work-tag" data-i18n="tag.rain">雨</span>
+          <span class="work-tag" data-i18n="tag.driving">驾驶</span>
+        </div>
+        <p class="detail-description" data-i18n="detail.jungle-rally.description">雨天森林拉力赛的车内视角。挡风玻璃上的雨滴用一张渲染目标加一层全屏着色器画出来，雨刷刮过的水膜也在同一层里。方向盘、仪表台、开关面板、戴手套的双手和戴头盔的车手都在画面里。2.0 版可以真的开：倒计时起步、六挡驾驶，引擎声由四缸点火脉冲经过排气共振模型实时算出来，路书会播报进弯提示。</p>
+        <div class="detail-actions">
+          <a class="project-link" href="https://gsvegetable.github.io/gongshui-open-source/jungle-rally/" target="_blank" rel="noopener noreferrer"><span data-i18n="action.open">打开作品</span> <span class="link-arrow">↗</span></a>
+          <a class="creator-link" href="https://github.com/GSvegetable/gongshui-open-source/tree/main/projects/jungle-rally" target="_blank" rel="noopener noreferrer"><span data-i18n="action.source">查看源代码</span> <span class="link-arrow">↗</span></a>
+        </div>
+      </div>
+    </div>
+    <div class="work-version-panel">
+      <h2 data-i18n="section.versions">版本</h2>
+      <div class="work-version-switch" role="group" aria-label="切换雨林拉力版本">
+        <button class="work-version-button is-active" type="button" data-jungle-rally-version="v1" data-i18n="rally.version.v1" aria-pressed="true">1.0 车内环视</button>
+        <button class="work-version-button" type="button" data-jungle-rally-version="v2" data-i18n="rally.version.v2" aria-pressed="false">2.0 可驾驶的比赛</button>
+      </div>
+    </div>
+  </section>
+
     <div class="work-extras" id="work-extras" hidden>
     <div class="compare-control" id="compare-control">
       <button class="compare-toggle" id="compare-toggle" type="button" aria-pressed="false">版本对比</button>
@@ -508,9 +615,9 @@
   <script defer src="./scripts/account.js?v=1.5.2"></script>
   <script defer src="./scripts/sync.js?v=1.1.0"></script>
   <script defer src="./scripts/risk.js?v=1.0.4"></script>
-  <script defer src="./scripts/home-page.js?v=1.3.2"></script>
+  <script defer src="./scripts/home-page.js?v=1.4.0"></script>
 
 
-  <script defer src="./scripts/portfolio-preview.js?v=2.13.0"></script>
+  <script defer src="./scripts/portfolio-preview.js?v=2.14.0"></script>
 </body>
 </html>

@@ -15,6 +15,12 @@
 .pixel-music-box-mount{background:#f5ecd9}
 /* Pixel Water Tracker：米纸底 + 黄卡片，底色跟作品一致，避免首帧闪黑。 */
 .pixel-water-tracker-mount{background:#f1ecd9}
+/* 花朵数字：草地深绿，挂载底色跟作品一致，避免首帧闪黑。 */
+.flower-numbers-mount{background:#1c3320}
+/* 罗马立柱：作品是暖灰径向底 + 大理石白，跟作品对齐。 */
+.roman-columns-mount{background:radial-gradient(circle at 50% 40%,#d2cbbd,#7c7568)}
+/* 雨林拉力：挡风玻璃外的阴雨灰到车内暗色。 */
+.jungle-rally-mount{background:linear-gradient(180deg,#8f9ca1 0%,#59626a 38%,#0d0f12 100%)}
 
 /* Compact, consistent version controls for works with multiple editions. */
 .work-version-panel{display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:clamp(18px,3vw,28px)}

@@ -1,3 +1,16 @@
+## v2.32.0（2026-12-23）
+
+### Added
+- 首页新增第 14 件作品「花朵数字 Flower Numbers」（`data-id="flower-numbers"`）：独立 iframe 指向作品仓库的 `/flower-numbers/versions/2.0/`，卡片挂载底色改成草地深绿，避免首帧闪黑。
+- 首页新增第 15 件作品「罗马立柱 Roman Columns」（`data-id="roman-columns"`）：独立 iframe 指向作品仓库的 `/roman-columns/versions/4.0/`，挂载底色与作品的大理石暖灰底一致。
+- 首页新增第 16 件作品「雨林拉力 · 车内视角 Jungle Rally」（`data-id="jungle-rally"`）：独立 iframe 指向作品仓库的 `/jungle-rally/`，挂载底色是挡风玻璃外的阴雨灰到车内暗色，卡片放行音频（`allow="autoplay"`）。
+- 三个详情面板补齐编号 14 / 15 / 16、标签、中英日三语标题与描述；搜索关键词新增「花朵 数字 草地 植物 Canvas 互动 动画」「立柱 科林斯 大理石 雕塑 建筑 3D Three.js 程序建模」「拉力 雨林 雨天 车内 驾驶 3D Three.js 声音 风景」。
+- 三件作品各带一个版本面板：花朵数字 2 版、罗马立柱 4 版、雨林拉力 2 版，沿用 `createVersionSwitcher`，切换后「打开作品」跟着指向当前版本。罗马立柱的四个版本全部是 3D 场景，改为点开时才加载，不预热。
+- 作品仓库新增 `projects/flower-numbers/`、`projects/roman-columns/`、`projects/jungle-rally/` 并接入部署与质量工作流；三件作品的 three.js 从 CDN 改成仓库内置副本（r128 沿用现有副本，赛车另加 r149）。
+
+### Changed
+- 缓存版本：`home-page.js?v=1.4.0`、`portfolio-works.css?v=2.3.0`（新增三个挂载底色）、`portfolio-preview.js?v=2.14.0`。
+
 ## v2.31.1（2026-12-21）
 
 ### Changed

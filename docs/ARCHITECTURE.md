@@ -1,7 +1,7 @@
 # 仓库职责与作品代码归属
 
-> 适用版本：gongshui-pages v2.30.0  
-> 最后核对：2026-12-19
+> 适用版本：gongshui-pages v2.32.0  
+> 最后核对：2026-12-23
 
 ## 一、两个仓库分别负责什么
 
@@ -30,6 +30,9 @@
 | 11 | 荆棘玫瑰 `thorn-switch` | `projects/thorn-switch/` | 独立 iframe，宿主按版本切换 |
 | 12 | 像素八音盒 `pixel-music-box` | `projects/pixel-music-box/` | 独立 iframe，宿主在卡片上放行音频（`allow="autoplay"`） |
 | 13 | 像素喝水追踪器 `pixel-water-tracker` | `projects/pixel-water-tracker/` | 独立 iframe，作品内自持饮水记录 |
+| 14 | 花朵数字 `flower-numbers` | `projects/flower-numbers/` | 独立 iframe，宿主按版本切换（2 个版本） |
+| 15 | 罗马立柱 `roman-columns` | `projects/roman-columns/` | 独立 iframe，宿主按版本切换（4 个版本） |
+| 16 | 雨林拉力 · 车内视角 `jungle-rally` | `projects/jungle-rally/` | 独立 iframe，宿主按版本切换（2 个版本）
 
 已下线的作品不再有卡片、面板或源码：导航交互系统（`navigation-interaction`）、压感按钮（`pressure-button`）。
 
