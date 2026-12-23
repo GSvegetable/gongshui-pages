@@ -1,7 +1,7 @@
 # 仓库职责与作品代码归属
 
-> 适用版本：gongshui-pages v2.32.0  
-> 最后核对：2026-12-23
+> 适用版本：gongshui-pages v2.33.0  
+> 最后核对：2026-12-24
 
 ## 一、两个仓库分别负责什么
 
@@ -32,13 +32,20 @@
 | 13 | 像素喝水追踪器 `pixel-water-tracker` | `projects/pixel-water-tracker/` | 独立 iframe，作品内自持饮水记录 |
 | 14 | 花朵数字 `flower-numbers` | `projects/flower-numbers/` | 独立 iframe，宿主按版本切换（2 个版本） |
 | 15 | 罗马立柱 `roman-columns` | `projects/roman-columns/` | 独立 iframe，宿主按版本切换（4 个版本） |
-| 16 | 雨林拉力 · 车内视角 `jungle-rally` | `projects/jungle-rally/` | 独立 iframe，宿主按版本切换（2 个版本）
+| 16 | 雨林拉力 · 车内视角 `jungle-rally` | `projects/jungle-rally/` | 独立 iframe，宿主按版本切换（3 个版本）
+| 17 | 像素收音机 `pixel-radio` | `projects/pixel-radio/` | 独立 iframe，宿主在详情面板提供遥控按钮
 
 已下线的作品不再有卡片、面板或源码：导航交互系统（`navigation-interaction`）、压感按钮（`pressure-button`）。
 
 ### 3_sy 双轨卡片空间
 
 与其它作品使用同一套标准卡片结构（`data-id` / `data-detail`），参与搜索与详情目录。源码位置是 `gongshui-open-source/projects/3-sy/`，访问路径为 `/3-sy/`。
+
+### 作品按钮放在哪
+
+作品可以把按钮交给宿主：作品发 `gongshui:work:hello`，宿主回 `gongshui:work:host`，作品给 `<html>` 加上 `gongshui-panel-controls` 类并用 CSS 收起自己画面上的按钮；宿主在详情面板按 `scripts/work-controls.js` 里的表画按钮，点一下往作品发 `gongshui:work:command`。作品仓库侧的桥接脚本是 `projects/_embed/work-commands.js`。
+
+这样画面上不再压着控件（手机上尤其重要），按钮却还在手边；作品单独打开时按钮照旧在画面上。
 
 ## 三、宿主与作品的边界
 

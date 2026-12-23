@@ -388,7 +388,9 @@
       v2: '罗马立柱 2.0 科林斯与葡萄藤柱',
       v3: '罗马立柱 3.0 三柱庭 · 天穹柱',
       v4: '罗马立柱 4.0 三柱庭 · 人物柱'
-    }
+    },
+    // 每个版本能看的部位不一样，详情面板里的按钮要跟着换
+    onChange: version => window.dispatchEvent(new CustomEvent('gongshui:workversion', { detail: { work: 'roman-columns', version } }))
   });
 
   // Jungle Rally: the quiet cockpit scene is the default; the race build with
@@ -399,16 +401,18 @@
     panel: document.getElementById('jungle-rally-work-panel'),
     attr: 'data-jungle-rally-version',
     defaultVersion: 'v1',
-    order: ['v1', 'v2'],
+    order: ['v1', 'v2', 'v3'],
     warm: [],
     allow: 'fullscreen; autoplay',
     links: {
       v1: 'https://gsvegetable.github.io/gongshui-open-source/jungle-rally/',
-      v2: 'https://gsvegetable.github.io/gongshui-open-source/jungle-rally/versions/2.0/'
+      v2: 'https://gsvegetable.github.io/gongshui-open-source/jungle-rally/versions/2.0/',
+      v3: 'https://gsvegetable.github.io/gongshui-open-source/jungle-rally/versions/3.0/'
     },
     labels: {
       v1: '雨林拉力 1.0 车内环视',
-      v2: '雨林拉力 2.0 可驾驶的比赛'
+      v2: '雨林拉力 2.0 可驾驶的比赛',
+      v3: '雨林拉力 3.0 AAA 版'
     }
   });
 

@@ -319,6 +319,59 @@ body .work-detail .work-version-button.is-active {
   body .work-detail .detail-actions a { min-height: 44px; }
 }
 
+
+/* ── 操作面板：把作品自己的按钮搬到详情卡里 ──
+   作品不再把按钮压在画面上（画面里那块地方归作品自己决定），
+   宿主在详情卡这一侧画一排按钮，点一下就发一条命令过去。
+   样式与版本按钮同族：方角、3px 纯黑边框、硬投影。 */
+body .work-detail .work-control-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  margin: 22px 0 0;
+  padding: 18px 0 0;
+  border-top: 2px solid var(--dc-line);
+}
+body .work-detail .work-control-panel h2 {
+  margin: 0;
+  color: var(--dc-ink-3);
+  font: 900 10px/1 var(--dc-mono);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+body .work-detail .work-control-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+body .work-detail .work-control-button {
+  min-height: 40px;
+  padding: 0 13px;
+  border: 3px solid var(--dc-line);
+  border-radius: 3px;
+  background: var(--dc-gold);
+  color: var(--dc-gold-ink);
+  box-shadow: 3px 4px 0 #000;
+  font: 900 11px/1.2 var(--dc-mono);
+  letter-spacing: .3px;
+  cursor: pointer;
+  transition: transform .1s cubic-bezier(.22,.8,.2,1), box-shadow .1s, background .15s;
+}
+body .work-detail .work-control-button:hover {
+  transform: translate(1px, 2px);
+  box-shadow: 2px 2px 0 #000;
+  background: var(--dc-gold-hi);
+}
+body .work-detail .work-control-button:active {
+  transform: translate(3px, 4px);
+  box-shadow: none;
+}
+body .work-detail .work-control-button:focus-visible {
+  outline: 3px solid var(--dc-ink);
+  outline-offset: 2px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   body .work-detail,
   body .work-detail * {

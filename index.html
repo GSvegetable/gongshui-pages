@@ -14,9 +14,9 @@
   <link rel="stylesheet" href="./styles/orbit-art.css?v=1.2.2" />
 
 
-  <link rel="stylesheet" href="./styles/portfolio-works.css?v=2.3.0" />
+  <link rel="stylesheet" href="./styles/portfolio-works.css?v=2.4.0" />
   <link rel="stylesheet" href="./styles/responsive.css?v=1.1.0" />
-  <link rel="stylesheet" href="./styles/detail-card.css?v=1.1.0" />
+  <link rel="stylesheet" href="./styles/detail-card.css?v=1.2.0" />
 <script defer src="./scripts/privacy-cleanup.js?v=1.0.0"></script>
 </head>
 <body>
@@ -180,6 +180,14 @@
           <iframe class="portfolio-live-frame" data-ready-on-load data-src="https://gsvegetable.github.io/gongshui-open-source/jungle-rally/" title="雨林拉力 · 车内视角 · Jungle Rally 作品展示" loading="lazy" referrerpolicy="no-referrer" allow="fullscreen; autoplay"></iframe>
         </div>
         <div class="card-info"><span class="card-title" data-i18n="card.jungle-rally">雨林拉力 · 车内视角</span></div>
+      </article>
+
+      <!-- 作品 17：像素收音机，转调频盘换台，画面和声音一起变。 -->
+      <article class="preview-card portfolio-card" id="pixel-radio-card" data-id="pixel-radio" data-tags="收音机 调频 电台 像素 CRT 声音 合成 交互" data-en="Pixel Radio" data-detail="pixel-radio-work-panel" tabindex="0" aria-label="打开像素收音机作品详情">
+        <div class="preview-mount portfolio-live-mount pixel-radio-mount">
+          <iframe class="portfolio-live-frame" data-ready-on-load data-src="https://gsvegetable.github.io/gongshui-open-source/pixel-radio/" title="像素收音机 · Pixel Radio 作品展示" loading="lazy" referrerpolicy="no-referrer"></iframe>
+        </div>
+        <div class="card-info"><span class="card-title" data-i18n="card.pixel-radio">像素收音机</span></div>
       </article>
 
       <div class="empty-state" id="empty-state">
@@ -473,6 +481,10 @@
         </div>
       </div>
     </div>
+    <div class="work-control-panel" data-work-controls="pixel-music-box">
+      <h2 data-i18n="section.controls">操作</h2>
+      <div class="work-control-switch"></div>
+    </div>
   </section>
 
   <section class="work-detail portfolio-detail" id="pixel-water-tracker-work-panel" role="dialog" aria-modal="true" aria-hidden="true">
@@ -513,6 +525,10 @@
         </div>
       </div>
     </div>
+    <div class="work-control-panel" data-work-controls="flower-numbers">
+      <h2 data-i18n="section.controls">操作</h2>
+      <div class="work-control-switch"></div>
+    </div>
     <div class="work-version-panel">
       <h2 data-i18n="section.versions">版本</h2>
       <div class="work-version-switch" role="group" aria-label="切换花朵数字版本">
@@ -539,6 +555,10 @@
           <a class="creator-link" href="https://github.com/GSvegetable/gongshui-open-source/tree/main/projects/roman-columns" target="_blank" rel="noopener noreferrer"><span data-i18n="action.source">查看源代码</span> <span class="link-arrow">↗</span></a>
         </div>
       </div>
+    </div>
+    <div class="work-control-panel" data-work-controls="roman-columns">
+      <h2 data-i18n="section.controls">操作</h2>
+      <div class="work-control-switch"></div>
     </div>
     <div class="work-version-panel">
       <h2 data-i18n="section.versions">版本</h2>
@@ -574,7 +594,32 @@
       <div class="work-version-switch" role="group" aria-label="切换雨林拉力版本">
         <button class="work-version-button is-active" type="button" data-jungle-rally-version="v1" data-i18n="rally.version.v1" aria-pressed="true">1.0 车内环视</button>
         <button class="work-version-button" type="button" data-jungle-rally-version="v2" data-i18n="rally.version.v2" aria-pressed="false">2.0 可驾驶的比赛</button>
+        <button class="work-version-button" type="button" data-jungle-rally-version="v3" data-i18n="rally.version.v3" aria-pressed="false">3.0 AAA 版</button>
       </div>
+    </div>
+  </section>
+
+  <section class="work-detail portfolio-detail" id="pixel-radio-work-panel" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="detail-overview">
+      <div class="detail-copy">
+        <p class="detail-eyebrow"><span class="detail-index">17</span></p>
+        <h1 data-i18n="detail.pixel-radio">像素收音机</h1>
+        <p class="english-title">PIXEL RADIO</p>
+        <div class="detail-tags">
+          <span class="work-tag" data-i18n="tag.pixel">像素风</span>
+          <span class="work-tag" data-i18n="tag.sound">声音</span>
+          <span class="work-tag" data-i18n="tag.procedural">程序建模</span>
+        </div>
+        <p class="detail-description" data-i18n="detail.pixel-radio.description">一台用代码画出来的像素收音机。转调频盘在 86 到 110 兆赫之间滑动，五个电台各有自己的画面和一套合成器：海岸的落日与逐层推进的海浪、山城的楼群剪影、跟着声音走的示波器、雷达扫描、从顶上垂下来的极光光幕；对不上电台时是逐像素的雪花。声音全部实时合成，没有一个音频文件。</p>
+        <div class="detail-actions">
+          <a class="project-link" href="https://gsvegetable.github.io/gongshui-open-source/pixel-radio/" target="_blank" rel="noopener noreferrer"><span data-i18n="action.open">打开作品</span> <span class="link-arrow">↗</span></a>
+          <a class="creator-link" href="https://github.com/GSvegetable/gongshui-open-source/tree/main/projects/pixel-radio" target="_blank" rel="noopener noreferrer"><span data-i18n="action.source">查看源代码</span> <span class="link-arrow">↗</span></a>
+        </div>
+      </div>
+    </div>
+    <div class="work-control-panel" data-work-controls="pixel-radio">
+      <h2 data-i18n="section.controls">操作</h2>
+      <div class="work-control-switch"></div>
     </div>
   </section>
 
@@ -615,9 +660,10 @@
   <script defer src="./scripts/account.js?v=1.5.2"></script>
   <script defer src="./scripts/sync.js?v=1.1.0"></script>
   <script defer src="./scripts/risk.js?v=1.0.4"></script>
-  <script defer src="./scripts/home-page.js?v=1.4.0"></script>
+  <script defer src="./scripts/home-page.js?v=1.5.0"></script>
 
 
-  <script defer src="./scripts/portfolio-preview.js?v=2.14.0"></script>
+  <script defer src="./scripts/portfolio-preview.js?v=2.15.0"></script>
+  <script defer src="./scripts/work-controls.js?v=1.0.0"></script>
 </body>
 </html>

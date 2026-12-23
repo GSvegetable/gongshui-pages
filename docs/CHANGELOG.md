@@ -1,3 +1,14 @@
+undefined## v2.33.0（2026-12-24）
+
+### Added
+- 首页新增第 17 件作品「像素收音机 Pixel Radio」（`data-id="pixel-radio"`）：独立 iframe 指向作品仓库的 `/pixel-radio/`，卡片挂载底色是橄榄绿机身色；详情面板带一组遥控按钮（调频、音量、开关机）。
+- 新增 `scripts/work-controls.js`：**把作品自己的按钮从画面上搬到详情面板**。作品先发 `gongshui:work:hello` 打招呼，宿主回 `gongshui:work:host`，作品收起自己压在画面上的按钮，宿主在详情面板画一排按钮，点一下发一条 `gongshui:work:command` 过去。
+- 罗马立柱、花朵数字、像素八音盒接入这条通道：立柱的部位按钮（每个版本按钮不同，换版本时跟着换）、花朵数字的自动 / 下一个 / 时钟、八音盒的播放 / 随机 / 清空 / 速度，现在都在详情面板这一侧。
+- 雨林拉力新增第 3 个版本「3.0 AAA 版」：物理建模的发动机（AudioWorklet 实时合成）、颗粒路噪、内联的 three.js 与几何贴图，单文件约 11 MB；不预载，点开才加载。
+
+### Changed
+- 缓存版本：`home-page.js?v=1.5.0`、`portfolio-preview.js?v=2.15.0`、`work-controls.js?v=1.0.0`、`detail-card.css?v=1.2.0`（新增操作面板样式）、`portfolio-works.css?v=2.4.0`。
+
 ## v2.32.0（2026-12-23）
 
 ### Added

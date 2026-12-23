@@ -21,6 +21,8 @@
 .roman-columns-mount{background:radial-gradient(circle at 50% 40%,#d2cbbd,#7c7568)}
 /* 雨林拉力：挡风玻璃外的阴雨灰到车内暗色。 */
 .jungle-rally-mount{background:linear-gradient(180deg,#8f9ca1 0%,#59626a 38%,#0d0f12 100%)}
+/* 像素收音机：橄榄绿机身 + 琥珀屏，底色跟作品一致。 */
+.pixel-radio-mount{background:#39422f}
 
 /* Compact, consistent version controls for works with multiple editions. */
 .work-version-panel{display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:clamp(18px,3vw,28px)}
