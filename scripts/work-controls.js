@@ -89,6 +89,15 @@
         { id: 'volume-up', zh: '音量 +', en: 'Volume +', ja: '音量 +' },
         { id: 'power', zh: '开关机', en: 'Power', ja: '電源' }
       ]
+    },
+    'valley-year': {
+      buttons: [
+        { id: 'season', zh: '换季', en: 'Next season', ja: '次の季節' },
+        { id: 'weather', zh: '换天气', en: 'Next weather', ja: '次の天気' },
+        { id: 'speed', zh: '时间流速', en: 'Time speed', ja: '時間の速さ' },
+        { id: 'sound', zh: '声音开关', en: 'Sound on / off', ja: '音のオン / オフ' },
+        { id: 'auto', zh: '自动轮换', en: 'Auto on / off', ja: '自動のオン / オフ' }
+      ]
     }
   };
 

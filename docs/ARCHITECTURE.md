@@ -34,6 +34,7 @@
 | 15 | 罗马立柱 `roman-columns` | `projects/roman-columns/` | 独立 iframe，宿主按版本切换（4 个版本） |
 | 16 | 雨林拉力 · 车内视角 `jungle-rally` | `projects/jungle-rally/` | 独立 iframe，宿主按版本切换（3 个版本）
 | 17 | 像素收音机 `pixel-radio` | `projects/pixel-radio/` | 独立 iframe，宿主在详情面板提供遥控按钮
+| 18 | 山谷一年 `valley-year` | `projects/valley-year/` | 独立 iframe，宿主在详情面板提供遥控按钮（换季 / 换天气 / 时间流速 / 声音 / 自动）
 
 已下线的作品不再有卡片、面板或源码：导航交互系统（`navigation-interaction`）、压感按钮（`pressure-button`）。
 

@@ -1,4 +1,13 @@
-undefined## v2.33.0（2026-12-24）
+## v2.34.0（2026-12-24）
+
+### Added
+- 首页新增第 18 件作品「山谷一年 A Year in the Valley」（`data-id="valley-year"`）：独立 iframe 指向作品仓库的 `/valley-year/`，卡片挂载底色是天空蓝到河水深蓝的渐变；详情面板带一组遥控按钮（换季 / 换天气 / 时间流速 / 声音 / 自动）。
+
+### Changed
+- 缓存版本：`home-page.js?v=1.6.0`、`work-controls.js?v=1.1.0`、`portfolio-works.css?v=2.5.0`。
+- 修正 `docs/CHANGELOG.md` 开头残留的 `undefined` 字样。
+
+## v2.33.0（2026-12-24）
 
 ### Added
 - 首页新增第 17 件作品「像素收音机 Pixel Radio」（`data-id="pixel-radio"`）：独立 iframe 指向作品仓库的 `/pixel-radio/`，卡片挂载底色是橄榄绿机身色；详情面板带一组遥控按钮（调频、音量、开关机）。

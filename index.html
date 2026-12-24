@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="./styles/orbit-art.css?v=1.2.2" />
 
 
-  <link rel="stylesheet" href="./styles/portfolio-works.css?v=2.4.0" />
+  <link rel="stylesheet" href="./styles/portfolio-works.css?v=2.5.0" />
   <link rel="stylesheet" href="./styles/responsive.css?v=1.1.0" />
   <link rel="stylesheet" href="./styles/detail-card.css?v=1.2.0" />
 <script defer src="./scripts/privacy-cleanup.js?v=1.0.0"></script>
@@ -188,6 +188,14 @@
           <iframe class="portfolio-live-frame" data-ready-on-load data-src="https://gsvegetable.github.io/gongshui-open-source/pixel-radio/" title="像素收音机 · Pixel Radio 作品展示" loading="lazy" referrerpolicy="no-referrer"></iframe>
         </div>
         <div class="card-info"><span class="card-title" data-i18n="card.pixel-radio">像素收音机</span></div>
+      </article>
+
+      <!-- 作品 18：山谷一年，昼夜、四季、天气与生灵全部由代码生成。 -->
+      <article class="preview-card portfolio-card" id="valley-year-card" data-id="valley-year" data-tags="像素 四季 昼夜 天气 生态 程序生成 交互" data-en="A Year in the Valley" data-detail="valley-year-work-panel" tabindex="0" aria-label="打开山谷一年作品详情">
+        <div class="preview-mount portfolio-live-mount valley-year-mount">
+          <iframe class="portfolio-live-frame" data-ready-on-load data-src="https://gsvegetable.github.io/gongshui-open-source/valley-year/" title="山谷一年 · A Year in the Valley 作品展示" loading="lazy" referrerpolicy="no-referrer" allow="fullscreen; autoplay"></iframe>
+        </div>
+        <div class="card-info"><span class="card-title" data-i18n="card.valley-year">山谷一年</span></div>
       </article>
 
       <div class="empty-state" id="empty-state">
@@ -623,6 +631,30 @@
     </div>
   </section>
 
+  <section class="work-detail portfolio-detail" id="valley-year-work-panel" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="detail-overview">
+      <div class="detail-copy">
+        <p class="detail-eyebrow"><span class="detail-index">18</span></p>
+        <h1 data-i18n="detail.valley-year">山谷一年</h1>
+        <p class="english-title">A YEAR IN THE VALLEY</p>
+        <div class="detail-tags">
+          <span class="work-tag" data-i18n="tag.pixel">像素风</span>
+          <span class="work-tag" data-i18n="tag.procedural">程序建模</span>
+          <span class="work-tag" data-i18n="tag.sound">声音</span>
+        </div>
+        <p class="detail-description" data-i18n="detail.valley-year.description">一座会过完一整年的像素河谷。昼夜连续流动，四季各有地貌与色调，天气从晴走到雨、雪、雾和雷暴；夜里窗灯、孔明灯与火萤会真的照亮山谷。点天空放灯，点河岸种树，点水面起涟漪。全部由代码生成，不加载任何图片、字体或音频文件。</p>
+        <div class="detail-actions">
+          <a class="project-link" href="https://gsvegetable.github.io/gongshui-open-source/valley-year/" target="_blank" rel="noopener noreferrer"><span data-i18n="action.open">打开作品</span> <span class="link-arrow">↗</span></a>
+          <a class="creator-link" href="https://github.com/GSvegetable/gongshui-open-source/tree/main/projects/valley-year" target="_blank" rel="noopener noreferrer"><span data-i18n="action.source">查看源代码</span> <span class="link-arrow">↗</span></a>
+        </div>
+      </div>
+    </div>
+    <div class="work-control-panel" data-work-controls="valley-year">
+      <h2 data-i18n="section.controls">操作</h2>
+      <div class="work-control-switch"></div>
+    </div>
+  </section>
+
     <div class="work-extras" id="work-extras" hidden>
     <div class="compare-control" id="compare-control">
       <button class="compare-toggle" id="compare-toggle" type="button" aria-pressed="false">版本对比</button>
@@ -660,10 +692,10 @@
   <script defer src="./scripts/account.js?v=1.5.2"></script>
   <script defer src="./scripts/sync.js?v=1.1.0"></script>
   <script defer src="./scripts/risk.js?v=1.0.4"></script>
-  <script defer src="./scripts/home-page.js?v=1.5.0"></script>
+  <script defer src="./scripts/home-page.js?v=1.6.0"></script>
 
 
   <script defer src="./scripts/portfolio-preview.js?v=2.15.0"></script>
-  <script defer src="./scripts/work-controls.js?v=1.0.0"></script>
+  <script defer src="./scripts/work-controls.js?v=1.1.0"></script>
 </body>
 </html>
