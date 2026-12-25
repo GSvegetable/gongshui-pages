@@ -13,6 +13,9 @@
   --dur-enter: 520ms;
   --ease: cubic-bezier(.22, .8, .2, 1);
   --site-search-w: 380px;
+  /* 右上角工具组的实际宽度（由 main.js 写入）。搜索栏默认就按它留出空间，
+     这样首屏在延迟脚本还没跑完的时候也不会伸到按钮下面去。 */
+  --top-tools-w: 181px;
 }
 @media (prefers-reduced-motion: reduce) { :root { --dur: 1ms; --dur-enter: 1ms; } }
 
@@ -76,8 +79,10 @@ body.view-closing #mario-nav { transition: none; }
   position: fixed;
   top: 24px;
   left: 24px;
-  /* 搜索栏与右上角三个工具按钮共用一行，右侧固定留出按钮组宽度和16px间距 */
-  right: 24px;
+  /* 搜索栏与右上角三个工具按钮共用一行，右侧按按钮组宽度 + 16px 间距留空。
+     宽度直接写在 CSS 里（--top-tools-w 默认 181px，main.js 再按实测值更新），
+     首屏还没执行脚本时也不会压到按钮组下面。 */
+  right: calc(28px + var(--top-tools-w, 181px) + 16px);
   z-index: 19;
   width: auto;
   display: flex;
@@ -513,7 +518,7 @@ body.view-closing .work-detail.is-active {
 
 /* ---------- 响应式 ---------- */
 @media (max-width:1024px) {
-  .top-bar { right: 14px; }
+  .top-bar { right: calc(28px + var(--top-tools-w, 181px) + 16px); }
 }
 @media (max-width:680px) {
   .detail-overview { grid-template-columns:1fr; gap:22px; }

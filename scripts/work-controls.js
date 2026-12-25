@@ -124,6 +124,17 @@
         { id: 'calm', zh: '静风', en: 'Still air', ja: '無風' }
       ]
     },
+    'flower-bottle': {
+      byVersion: {
+        v3: [
+          { id: 'reset', zh: '复位视角', en: 'Reset view', ja: '視点をリセット' }
+        ],
+        v4: [
+          { id: 'reset', zh: '复位视角', en: 'Reset view', ja: '視点をリセット' },
+          { id: 'replay', zh: '重新生长', en: 'Replay bloom', ja: 'もう一度咲かせる' }
+        ]
+      }
+    },
   };
 
   const language = () => (window.siteI18n && window.siteI18n.lang) || 'zh';

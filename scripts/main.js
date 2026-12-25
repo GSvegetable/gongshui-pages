@@ -15,6 +15,22 @@ const works = [...document.querySelectorAll('.preview-card[data-id]')].map(card 
   stageW: 0      // 作品内容(舞台)的固定像素宽度
 }));
 
+/* 关闭作品 / 打开另一件作品时，把其它 iframe 里还在响的声音全部停掉。
+   作品侧由 _embed/pause-shim.js 统一接管：收到 silence 就挂起所有 AudioContext、
+   暂停所有 <audio>/<video>，并且不会在之后的 resume 里自己回来。 */
+const postWorkSilence = card => {
+  if (!card) return;
+  card.querySelectorAll('.preview-mount iframe').forEach(frame => {
+    if (frame.contentDocument?.location?.href === 'about:blank') return;
+    try {
+      frame.contentWindow?.postMessage({ type: 'gongshui:embed:silence' }, TRUSTED_PREVIEW_ORIGIN);
+    } catch (_) {}
+  });
+};
+const silenceWorkAudio = keepCard => {
+  works.forEach(work => { if (work.card !== keepCard) postWorkSilence(work.card); });
+};
+
 const AppState = {
   currentTab: 'home', // 'home' | 'bookmarks'
   searchQuery: '',
@@ -180,22 +196,29 @@ const searchInput = document.getElementById('search-input');
 const searchWrapper = document.getElementById('search-wrapper');
 const searchClear = document.getElementById('search-clear');
 
-/* 搜索栏自动避让右上角工具组：根据实际按钮组宽度计算，不使用写死的预留值。 */
+/* 搜索栏自动避让右上角工具组：根据实际按钮组宽度计算，不使用写死的预留值。
+   按钮组宽度同时写进 --top-tools-w：style.css 里搜索栏的 right 默认值就是
+   calc(28px + var(--top-tools-w) + 16px)，所以脚本还没执行的首屏也是对的宽度，
+   不会先拉长再被脚本收回来。 */
 (() => {
   const bar = document.getElementById('top-bar');
   const tools = document.getElementById('top-utility');
   if (!bar || !tools) return;
+  const root = document.documentElement;
+  const GAP = 16;
   const update = () => {
     const barStyle = getComputedStyle(bar);
     const toolsStyle = getComputedStyle(tools);
+    const t = tools.getBoundingClientRect();
+    if (toolsStyle.display !== 'none' && toolsStyle.visibility !== 'hidden' && t.width > 0) {
+      root.style.setProperty('--top-tools-w', Math.round(t.width * 100) / 100 + 'px');
+    }
     if (barStyle.display === 'none' || toolsStyle.display === 'none' ||
         toolsStyle.visibility === 'hidden') return;
     const b = bar.getBoundingClientRect();
-    const t = tools.getBoundingClientRect();
     const overlapsVertically = b.top < t.bottom && b.bottom > t.top;
-    const gap = 16;
     const right = overlapsVertically
-      ? Math.max(14, window.innerWidth - t.left + gap)
+      ? Math.max(14, window.innerWidth - t.left + GAP)
       : 24;
     bar.style.right = `${right}px`;
   };
@@ -1326,6 +1349,9 @@ syncSearchUI();
     const card = work.card;
     scrollY0 = window.scrollY;
 
+    // 只留下将要打开的这一件：其它作品全部静音（它们本来也会被暂停）。
+    silenceWorkAudio(card);
+
     current = work;
     mode = 'opening';
     expanded = false;
@@ -1403,6 +1429,10 @@ syncSearchUI();
     const work = current;
     const card = work.card;
     if (settled) unsettle();
+
+    // 关闭的第一步就静音：不管是点红叉、按 Esc 还是浏览器返回，
+    // 这一刻起这件作品不能再有任何声音；其它卡片也一并清干净。
+    silenceWorkAudio(null);
 
     const scrollFrom = window.scrollY;
     const first = snapshot(card);                 // 中途点关闭，也从当前画面接着走

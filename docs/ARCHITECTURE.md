@@ -35,6 +35,12 @@
 | 16 | 雨林拉力 · 车内视角 `jungle-rally` | `projects/jungle-rally/` | 独立 iframe，宿主按版本切换（3 个版本）
 | 17 | 像素收音机 `pixel-radio` | `projects/pixel-radio/` | 独立 iframe，宿主在详情面板提供遥控按钮
 | 18 | 山谷一年 `valley-year` | `projects/valley-year/` | 独立 iframe，宿主在详情面板提供遥控按钮（换季 / 换天气 / 时间流速 / 声音 / 自动）
+| 19 | 磁吸 `magnetic-switch` | `projects/magnetic-switch/` | 独立 iframe，宿主按版本切换（2.0 金属 / 3.0 果冻），详情面板提供遥控按钮 |
+| 20 | 鲸尾 `whale-tail` | `projects/whale-tail/` | 独立 iframe，详情面板提供遥控按钮 |
+| 21 | 一滴水 `water-drop` | `projects/water-drop/` | 独立 iframe，详情面板提供遥控按钮 |
+| 22 | 石阶与白花 `stone-steps` | `projects/stone-steps/` | 独立 iframe，宿主按版本切换（1.0 / 2.0），详情面板提供遥控按钮 |
+| 23 | 瓶中花 `flower-bottle` | `projects/flower-bottle/` | 独立 iframe，宿主按版本切换（3.0 / 4.0），详情面板提供遥控按钮 |
+| 24 | 白教堂区酒馆 `dream-crossroad` | `projects/dream-crossroad/` | 独立 iframe，Godot 4.8 导出的 WebGL2 第一人称场景 |
 
 已下线的作品不再有卡片、面板或源码：导航交互系统（`navigation-interaction`）、压感按钮（`pressure-button`）。
 

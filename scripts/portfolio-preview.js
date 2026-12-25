@@ -282,25 +282,28 @@
   };
 
   // Chrome Cube: V4 is the current edition, V3 the earlier one, V5 the newest.
-  // Siri Glass keeps 2.2.0 as the untouched default and loads later studies on demand.
+  // Siri Glass: 2.5.0 (Dynamic Island rebuild) is on show; 2.2.0 and the
+  // 2.3.0 / 2.4.0 studies stay loadable and untouched.
   safeSwitcher({
     frame: document.querySelector('#siri-glass-card iframe'),
     mount: document.querySelector('#siri-glass-card .preview-mount'),
     panel: document.getElementById('siri-glass-work-panel'),
     attr: 'data-siri-glass-version',
-    defaultVersion: 'v220',
-    order: ['v220', 'v230', 'v240'],
+    defaultVersion: 'v250',
+    order: ['v220', 'v230', 'v240', 'v250'],
     warm: ['v230', 'v240'],
     allow: 'fullscreen',
     links: {
       v220: 'https://gsvegetable.github.io/gongshui-open-source/siri-glass/',
       v230: 'https://gsvegetable.github.io/gongshui-open-source/siri-glass/versions/2.3.0/',
-      v240: 'https://gsvegetable.github.io/gongshui-open-source/siri-glass/versions/2.4.0/'
+      v240: 'https://gsvegetable.github.io/gongshui-open-source/siri-glass/versions/2.4.0/',
+      v250: 'https://gsvegetable.github.io/gongshui-open-source/siri-glass/versions/2.5.0/'
     },
     labels: {
       v220: 'Siri Glass 2.2.0 原版',
       v230: 'Siri Glass 2.3.0 光学实验',
-      v240: 'Siri Glass 2.4.0 参数实验'
+      v240: 'Siri Glass 2.4.0 参数实验',
+      v250: 'Siri Glass 2.5.0 灵动岛'
     },
   });
 
@@ -458,6 +461,29 @@
       v1: '石阶与白花 1.0 基础版',
       v2: '石阶与白花 2.0 写实版'
     }
+  });
+
+  // Flower in a Bottle: 4.0 (the bloom timeline) is on show; the 3.0 original
+  // stays intact and loads on demand.
+  safeSwitcher({
+    frame: document.querySelector('#flower-bottle-card iframe'),
+    mount: document.querySelector('#flower-bottle-card .preview-mount'),
+    panel: document.getElementById('flower-bottle-work-panel'),
+    attr: 'data-flower-bottle-version',
+    defaultVersion: 'v4',
+    order: ['v3', 'v4'],
+    warm: [],
+    allow: 'fullscreen',
+    links: {
+      v3: 'https://gsvegetable.github.io/gongshui-open-source/flower-bottle/versions/3.0/',
+      v4: 'https://gsvegetable.github.io/gongshui-open-source/flower-bottle/'
+    },
+    labels: {
+      v3: '瓶中花 3.0 原版',
+      v4: '瓶中花 4.0 生长版'
+    },
+    // 3.0 只有复位视角，4.0 多一个重新生长：换版本时详情面板的按钮要跟着换
+    onChange: version => window.dispatchEvent(new CustomEvent('gongshui:workversion', { detail: { work: 'flower-bottle', version } }))
   });
 
   // Pause previews at the host layer. This leaves artwork source and rendering

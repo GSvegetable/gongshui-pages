@@ -34,6 +34,8 @@
 .water-drop-mount{background:#000}
 /* 石阶与白花：场景的墨绿底。 */
 .stone-steps-mount{background:#030604}
+.flower-bottle-mount{background:#2a140c}
+.dream-crossroad-mount{background:#242424}
 
 /* Compact, consistent version controls for works with multiple editions. */
 .work-version-panel{display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:clamp(18px,3vw,28px)}

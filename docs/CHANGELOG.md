@@ -1,3 +1,26 @@
+## v2.36.0（2026-12-26）
+
+### Added
+- 首页新增第 23 件作品「瓶中花 Flower in a Bottle」：独立 iframe 指向 `/flower-bottle/`（4.0 生长版），详情面板带版本面板（3.0 原版 / 4.0 生长版）与操作面板（复位视角 / 重新生长），卡片挂载底色取瓶身背景 `#2a140c`。
+- 首页新增第 24 件作品「白教堂区酒馆 Tavern 1888」：独立 iframe 指向作品仓库的 `/dream-crossroad/`（Godot 4.8 导出的 WebGL2 第一人称酒馆），卡片挂载底色 `#242424` 对齐导出页的状态覆盖层。
+- Siri Glass 新增第 4 个版本「2.5.0 灵动岛」并设为默认：纯黑胶囊、四条欠阻尼弹簧（宽 / 高 / 圆角 / 内容）、错峰入场与思考态；2.2.0 液态玻璃气泡、2.3.0 光学实验、2.4.0 参数实验保留可切换，详情面板描述同步改写。
+- 详情面板补齐编号 23 / 24、标签（静物、第一人称、空间、Godot 4.8）、中英日三语标题与描述；搜索关键词同步。
+- `scripts/work-controls.js` 新增瓶中花按版本分组的按钮表（v3 复位视角；v4 复位视角 + 重新生长）。
+
+### Changed
+- 登录页隐私政策与数据处理说明重做：与 `.auth-card` 同纸同描边（`#f5ecd9` + 3px 黑边 + `4px 5px 0 #080808`），改成 kicker / 标题 / 导语 / 四条编号条款 / 底部链接的层次；中英日三套文案重写为正式、硬核的法律技术口径。
+- `scripts/main.js` 新增作品静音调度：打开或关闭作品时向其它作品 iframe 投递 `gongshui:embed:silence`，配合作品侧 `_embed/pause-shim.js` 挂起所有 AudioContext 与 `<audio>/<video>`，并清掉暂停记录，之后的 `resume` 不会把声音带回来。
+- 顶部搜索栏的避让宽度写进 CSS 默认值：`:root { --top-tools-w: 181px }`，`.top-bar` 的 `right` 直接用 `calc(28px + var(--top-tools-w) + 16px)`（≤1024px 为 `calc(14px + … + 16px)`），`main.js` 的量测只负责修正数值，不再依赖脚本执行时机。
+- 缓存版本：`style.css?v=2.16.1`、`portfolio-works.css?v=2.7.0`、`main.js?v=2.20.0`、`portfolio-preview.js?v=2.17.0`、`home-page.js?v=1.8.0`、`work-controls.js?v=1.3.0`、`login-page.js?v=1.1.0`。
+
+### Fixed
+- 首次进入首页时搜索栏被拉长到屏幕右缘、盖到三个按钮下方：原因是 `.top-bar` 的 CSS 默认 `right: 24px` 在脚本写出行内样式之前生效，首屏实测 `barR = 1432`（vw 1440）与 `#top-utility` 重叠；现在默认值即避让宽度。
+- 作品关闭后音频残留、连续开关多个作品会叠加：关闭（红叉 / Esc / 浏览器返回）、打开另一件、页面隐藏（`visibilitychange`）、滚出视口都会静音。
+
+### Validation
+- `node --test tests/*.test.mjs`：13 项全过（含本地资源单一缓存版本、每张卡片 `data-id`/`data-detail`/来源前缀、面板 `.project-link` 与 `.creator-link`、每页 CSP、iframe 全部 `data-src`）。
+- 本地 Playwright（Chromium + SwiftShader，1440×900）：首屏搜索栏右缘与 `#top-utility` 间距 ≥ 16px 且无重叠；24 张卡片与详情面板一一对应；瓶中花在详情面板切 3.0 / 4.0 后 iframe 地址与 `aria-pressed` 同步；Siri Glass 默认落在 2.5.0。
+
 ## v2.35.0（2026-12-25）
 
 ### Added

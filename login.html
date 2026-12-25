@@ -8,7 +8,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://izvdwjqixnhsxskjsolq.supabase.co; frame-src 'none'; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <title>账号 | 宫水.com</title>
 <meta name="description" content="宫水.com 的账号入口。">
-<link rel="stylesheet" href="./styles/style.css?v=2.16.0">
+<link rel="stylesheet" href="./styles/style.css?v=2.16.1">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗂️</text></svg>">
 <style>
 .auth-page{width:min(420px,calc(100% - 32px));margin:0 auto;padding:clamp(28px,7vh,72px) 0 60px}
@@ -77,10 +77,22 @@
 .auth-foot{margin-top:22px;text-align:center;color:#827969;font:700 11px/1.8 ui-monospace,SFMono-Regular,Menlo,monospace}
 .auth-foot a{color:#f4bd3c;text-decoration:none}
 .auth-foot a:hover{color:#ffd36a}
-.privacy-note{margin:16px 0 0;padding:12px 13px;border:1px solid rgba(41,35,25,.25);border-radius:3px;background:rgba(245,236,217,.72);color:#5c4b32;font:600 11px/1.75 ui-monospace,SFMono-Regular,Menlo,monospace}
-.privacy-note summary{cursor:pointer;font-weight:900;color:#51432e}
-.privacy-note p{margin:9px 0 0}
-.privacy-note a{color:#8a6a1c;font-weight:900}
+/* 隐私政策与数据处理说明：和上方登录卡片同一张纸、同一道描边和硬投影，
+   背景色取同一个 #f5ecd9，不再用半透明底叠在页面底色上（避免明暗色差）。
+   文案分「标题 / 导语 / 编号条目 / 页脚链接」四层，严格按字号 · 行高 · 间距递减。 */
+.privacy-note{margin:16px 0 0;padding:15px 15px 13px;border:3px solid #080808;border-radius:3px;background:#f5ecd9;color:#3d3224;box-shadow:4px 5px 0 #080808;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.privacy-note-head{padding-bottom:11px;border-bottom:2px solid #211d15}
+.privacy-note-kicker{margin:0 0 7px;color:#a2701a;font:900 9px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:2px}
+.privacy-note-title{margin:0;color:#211d15;font:900 14px/1.3 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:-.1px}
+.privacy-note-lead{margin:8px 0 0;color:#5c4b32;font:600 10.5px/1.75 ui-monospace,SFMono-Regular,Menlo,monospace}
+.privacy-note-list{list-style:none;margin:0;padding:0}
+.privacy-note-list li{display:grid;grid-template-columns:22px minmax(0,1fr);column-gap:7px;padding:10px 0 0}
+.privacy-note-index{grid-row:span 2;color:#a2701a;font:900 9px/1.8 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.5px}
+.privacy-note-list h3{margin:0;color:#211d15;font:900 11px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.2px}
+.privacy-note-list p{margin:3px 0 0;color:#5c4b32;font:600 10.5px/1.75 ui-monospace,SFMono-Regular,Menlo,monospace}
+.privacy-note-more{margin:12px 0 0;padding-top:11px;border-top:2px solid #211d15;text-align:right}
+.privacy-note-more a{color:#8a6a1c;font:900 11px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;text-decoration:underline;text-underline-offset:3px}
+.privacy-note-more a:hover{color:#211d15}
 </style>
 <link rel="stylesheet" href="./styles/responsive.css?v=1.1.0">
 <style>
@@ -169,13 +181,26 @@
     </form>
   </section>
 
-  <p class="privacy-note"><a href="./privacy.html" data-i18n="privacyLink">隐私政策与数据处理说明 ↗</a></p>
+  <section class="privacy-note" aria-labelledby="privacy-note-title">
+    <header class="privacy-note-head">
+      <p class="privacy-note-kicker" data-i18n="privacyKicker">LEGAL / DATA PROCESSING</p>
+      <h2 class="privacy-note-title" id="privacy-note-title" data-i18n="privacyTitle">隐私政策与数据处理说明</h2>
+      <p class="privacy-note-lead" data-i18n="privacyLead">本摘要陈述本站数据处理的核心事实，完整条款以《隐私政策》为准；术语依 GDPR 第 4 条与 GB/T 35273 定义。</p>
+    </header>
+    <ol class="privacy-note-list">
+      <li><span class="privacy-note-index" aria-hidden="true">01</span><h3 data-i18n="privacyH1">处理者与处理方</h3><p data-i18n="privacyB1">宫水.com 为数据控制者；Supabase 作为受托处理方提供身份认证、数据库与边缘函数，处理活动受数据处理协议约束。</p></li>
+      <li><span class="privacy-note-index" aria-hidden="true">02</span><h3 data-i18n="privacyH2">处理范围与合法性基础</h3><p data-i18n="privacyB2">处理对象限于账号主体标识（邮箱、OAuth 主体标识、用户名）、单向哈希后的设备防滥用标识、收藏与界面偏好。合法性基础为履行账号服务之必要及数据主体同意；本站不实施自动化决策，不构建广告画像。</p></li>
+      <li><span class="privacy-note-index" aria-hidden="true">03</span><h3 data-i18n="privacyH3">第三方处理者与跨境传输</h3><p data-i18n="privacyB3">身份验证由 Google / GitHub 提供方完成，仅接收认证所需的稳定标识与基础资料；口令泄露筛查仅向 Have I Been Pwned 传输 SHA-1 摘要前 5 位（k-匿名），明文口令与完整摘要不出本站。跨境传输依标准合同条款（SCC）执行。</p></li>
+      <li><span class="privacy-note-index" aria-hidden="true">04</span><h3 data-i18n="privacyH4">留存期限与数据主体权利</h3><p data-i18n="privacyB4">账号数据留存至账号注销或撤回同意，限流与风控摘要最长留存 24 小时。数据主体可行使查阅、更正、删除、限制处理、可携带与撤回同意之权利；请求经身份核验后 15 个工作日内答复。</p></li>
+    </ol>
+    <p class="privacy-note-more"><a href="./privacy.html" data-i18n="privacyLink">查阅完整隐私政策 ↗</a></p>
+  </section>
 </main>
 
 <script src="./scripts/fingerprint.js?v=1.1.0"></script>
 <script src="./scripts/auth-config.js?v=1.0.1"></script>
 <script src="./scripts/auth.js?v=1.2.6"></script>
 <script src="./scripts/risk.js?v=1.0.4"></script>
-<script src="./scripts/login-page.js?v=1.0.2"></script>
+<script src="./scripts/login-page.js?v=1.1.0"></script>
 </body>
 </html>
