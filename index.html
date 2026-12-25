@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="./styles/orbit-art.css?v=1.2.2" />
 
 
-  <link rel="stylesheet" href="./styles/portfolio-works.css?v=2.5.0" />
+  <link rel="stylesheet" href="./styles/portfolio-works.css?v=2.6.0" />
   <link rel="stylesheet" href="./styles/responsive.css?v=1.1.0" />
   <link rel="stylesheet" href="./styles/detail-card.css?v=1.2.0" />
 <script defer src="./scripts/privacy-cleanup.js?v=1.0.0"></script>
@@ -196,6 +196,38 @@
           <iframe class="portfolio-live-frame" data-ready-on-load data-src="https://gsvegetable.github.io/gongshui-open-source/valley-year/" title="山谷一年 · A Year in the Valley 作品展示" loading="lazy" referrerpolicy="no-referrer" allow="fullscreen; autoplay"></iframe>
         </div>
         <div class="card-info"><span class="card-title" data-i18n="card.valley-year">山谷一年</span></div>
+      </article>
+
+      <!-- 作品 19：磁吸，2.0 金属版与 3.0 果冻版可切换。 -->
+      <article class="preview-card portfolio-card" id="magnetic-switch-card" data-id="magnetic-switch" data-tags="磁吸 磁力 物理 软体 果冻 金属 交互 程序生成" data-en="Magnetic Switch" data-detail="magnetic-switch-work-panel" tabindex="0" aria-label="打开磁吸作品详情">
+        <div class="preview-mount portfolio-live-mount magnetic-switch-mount">
+          <iframe class="portfolio-live-frame" data-ready-on-load data-src="https://gsvegetable.github.io/gongshui-open-source/magnetic-switch/versions/3.0/" title="磁吸 3.0 果冻版 · Magnetic Switch 作品展示" loading="lazy" referrerpolicy="no-referrer" allow="fullscreen; autoplay"></iframe>
+        </div>
+        <div class="card-info"><span class="card-title" data-i18n="card.magnetic-switch">磁吸</span></div>
+      </article>
+
+      <!-- 作品 20：鲸尾，大肥鱼只留下尾巴。 -->
+      <article class="preview-card portfolio-card" id="whale-tail-card" data-id="whale-tail" data-tags="鲸尾 鲸鱼 大肥鱼 DeepSeek 深海 矢量 品牌色 Canvas 交互" data-en="Whale Tail" data-detail="whale-tail-work-panel" tabindex="0" aria-label="打开鲸尾作品详情">
+        <div class="preview-mount portfolio-live-mount whale-tail-mount">
+          <iframe class="portfolio-live-frame" data-ready-on-load data-src="https://gsvegetable.github.io/gongshui-open-source/whale-tail/" title="鲸尾 · Whale Tail 作品展示" loading="lazy" referrerpolicy="no-referrer"></iframe>
+        </div>
+        <div class="card-info"><span class="card-title" data-i18n="card.whale-tail">鲸尾</span></div>
+      </article>
+
+      <!-- 作品 21：一滴水，折射与焦散都是真的。 -->
+      <article class="preview-card portfolio-card" id="water-drop-card" data-id="water-drop" data-tags="一滴水 水滴 折射 色散 焦散 网格 WebGL2 着色器" data-en="Water Drop" data-detail="water-drop-work-panel" tabindex="0" aria-label="打开一滴水作品详情">
+        <div class="preview-mount portfolio-live-mount water-drop-mount">
+          <iframe class="portfolio-live-frame" data-ready-on-load data-src="https://gsvegetable.github.io/gongshui-open-source/water-drop/" title="一滴水 · Water Drop 作品展示" loading="lazy" referrerpolicy="no-referrer"></iframe>
+        </div>
+        <div class="card-info"><span class="card-title" data-i18n="card.water-drop">一滴水</span></div>
+      </article>
+
+      <!-- 作品 22：石阶与白花，1.0 基础版与 2.0 写实版可切换。 -->
+      <article class="preview-card portfolio-card" id="stone-steps-card" data-id="stone-steps" data-tags="石阶 白花 花瓣 苔藓 植物 写实 Three.js 程序生成 交互" data-en="Stone Steps &amp; White Flowers" data-detail="stone-steps-work-panel" tabindex="0" aria-label="打开石阶与白花作品详情">
+        <div class="preview-mount portfolio-live-mount stone-steps-mount">
+          <iframe class="portfolio-live-frame" data-ready-on-load data-src="https://gsvegetable.github.io/gongshui-open-source/stone-steps/versions/2.0/" title="石阶与白花 2.0 写实版 · Stone Steps 作品展示" loading="lazy" referrerpolicy="no-referrer" allow="fullscreen; autoplay"></iframe>
+        </div>
+        <div class="card-info"><span class="card-title" data-i18n="card.stone-steps">石阶与白花</span></div>
       </article>
 
       <div class="empty-state" id="empty-state">
@@ -655,6 +687,116 @@
     </div>
   </section>
 
+  <section class="work-detail portfolio-detail" id="magnetic-switch-work-panel" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="detail-overview">
+      <div class="detail-copy">
+        <p class="detail-eyebrow"><span class="detail-index">19</span></p>
+        <h1 data-i18n="detail.magnetic-switch">磁吸</h1>
+        <p class="english-title">MAGNETIC SWITCH</p>
+        <div class="detail-tags">
+          <span class="work-tag" data-i18n="tag.physics">物理</span>
+          <span class="work-tag" data-i18n="tag.metal">金属</span>
+          <span class="work-tag" data-i18n="tag.procedural">程序建模</span>
+        </div>
+        <p class="detail-description" data-i18n="detail.magnetic-switch.description">六块方铁靠磁力聚到一起。2.0 是冷金属：18 个磁荷排成 3×3×2 的点阵，用库仑式的磁力互相拉扯，可磁力只有 5–8 N，重力却有 25 N，所以得你亲手把两块拖到一起才能吸住。3.0 果冻版把磁荷模型原样留下，只换掉渲染与形变层：方块变成半透明的软体，吸在一起的地方被压出凹坑，松开后慢慢鼓回原形。</p>
+        <div class="detail-actions">
+          <a class="project-link" href="https://gsvegetable.github.io/gongshui-open-source/magnetic-switch/versions/3.0/" target="_blank" rel="noopener noreferrer"><span data-i18n="action.open">打开作品</span> <span class="link-arrow">↗</span></a>
+          <a class="creator-link" href="https://github.com/GSvegetable/gongshui-open-source/tree/main/projects/magnetic-switch" target="_blank" rel="noopener noreferrer"><span data-i18n="action.source">查看源代码</span> <span class="link-arrow">↗</span></a>
+        </div>
+      </div>
+    </div>
+    <div class="work-control-panel" data-work-controls="magnetic-switch">
+      <h2 data-i18n="section.controls">操作</h2>
+      <div class="work-control-switch"></div>
+    </div>
+    <div class="work-version-panel">
+      <h2 data-i18n="section.versions">版本</h2>
+      <div class="work-version-switch" role="group" aria-label="切换磁吸版本">
+        <button class="work-version-button" type="button" data-magnetic-switch-version="v1" data-i18n="magnet.version.v1" aria-pressed="false">2.0 金属版</button>
+        <button class="work-version-button is-active" type="button" data-magnetic-switch-version="v2" data-i18n="magnet.version.v2" aria-pressed="true">3.0 果冻版</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="work-detail portfolio-detail" id="whale-tail-work-panel" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="detail-overview">
+      <div class="detail-copy">
+        <p class="detail-eyebrow"><span class="detail-index">20</span></p>
+        <h1 data-i18n="detail.whale-tail">鲸尾</h1>
+        <p class="english-title">WHALE TAIL</p>
+        <div class="detail-tags">
+          <span class="work-tag" data-i18n="tag.minimal">极简</span>
+          <span class="work-tag" data-i18n="tag.reflection">反射</span>
+          <span class="work-tag" data-i18n="tag.interaction">交互</span>
+        </div>
+        <p class="detail-description" data-i18n="detail.whale-tail.description">大肥鱼只留下尾巴。DeepSeek 官方标志里的蓝鲸被原样裁出尾鳍：2048×2048 的离屏图渲染出整条鱼，再旋转进尾轴坐标系，用裁剪多边形取走尾巴，切口的位置是启动时采样 1200 个点求出来的真实交点，不是估的。尾鳍在深水里飘着，边缘一道菲涅尔亮边，整体是品牌蓝 #4D6BFE。</p>
+        <div class="detail-actions">
+          <a class="project-link" href="https://gsvegetable.github.io/gongshui-open-source/whale-tail/" target="_blank" rel="noopener noreferrer"><span data-i18n="action.open">打开作品</span> <span class="link-arrow">↗</span></a>
+          <a class="creator-link" href="https://github.com/GSvegetable/gongshui-open-source/tree/main/projects/whale-tail" target="_blank" rel="noopener noreferrer"><span data-i18n="action.source">查看源代码</span> <span class="link-arrow">↗</span></a>
+        </div>
+      </div>
+    </div>
+    <div class="work-control-panel" data-work-controls="whale-tail">
+      <h2 data-i18n="section.controls">操作</h2>
+      <div class="work-control-switch"></div>
+    </div>
+  </section>
+
+  <section class="work-detail portfolio-detail" id="water-drop-work-panel" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="detail-overview">
+      <div class="detail-copy">
+        <p class="detail-eyebrow"><span class="detail-index">21</span></p>
+        <h1 data-i18n="detail.water-drop">一滴水</h1>
+        <p class="english-title">WATER DROP</p>
+        <div class="detail-tags">
+          <span class="work-tag" data-i18n="tag.reflection">反射</span>
+          <span class="work-tag" data-i18n="tag.procedural">程序建模</span>
+          <span class="work-tag">WebGL2</span>
+        </div>
+        <p class="detail-description" data-i18n="detail.water-drop.description">黑底白线格子前面，站着最后一滴水。折射是真的：网格穿过水滴的地方被真实地弯折，边缘镶出色散彩边，地板上的焦散跟着水滴一起流动。水滴是一个 SDF——球体和圆锥平滑融合，所以上尖下圆——用光线步进求出表面法线，再按斯涅尔定律把视线折进背后的网格里；红绿蓝三个通道用略微不同的折射率，彩边就是这么来的。全部由代码生成，不加载任何图片、字体或音频文件。</p>
+        <div class="detail-actions">
+          <a class="project-link" href="https://gsvegetable.github.io/gongshui-open-source/water-drop/" target="_blank" rel="noopener noreferrer"><span data-i18n="action.open">打开作品</span> <span class="link-arrow">↗</span></a>
+          <a class="creator-link" href="https://github.com/GSvegetable/gongshui-open-source/tree/main/projects/water-drop" target="_blank" rel="noopener noreferrer"><span data-i18n="action.source">查看源代码</span> <span class="link-arrow">↗</span></a>
+        </div>
+      </div>
+    </div>
+    <div class="work-control-panel" data-work-controls="water-drop">
+      <h2 data-i18n="section.controls">操作</h2>
+      <div class="work-control-switch"></div>
+    </div>
+  </section>
+
+  <section class="work-detail portfolio-detail" id="stone-steps-work-panel" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="detail-overview">
+      <div class="detail-copy">
+        <p class="detail-eyebrow"><span class="detail-index">22</span></p>
+        <h1 data-i18n="detail.stone-steps">石阶与白花</h1>
+        <p class="english-title">STONE STEPS &amp; WHITE FLOWERS</p>
+        <div class="detail-tags">
+          <span class="work-tag" data-i18n="tag.botany">植物</span>
+          <span class="work-tag" data-i18n="tag.procedural">程序建模</span>
+          <span class="work-tag">Three.js</span>
+        </div>
+        <p class="detail-description" data-i18n="detail.stone-steps.description">石阶、苔痕，还有开在石缝里的一簇白花。石头是圆角方体再拿噪声雕刻出来的，每一块都不一样；花、叶、草、苔藓、花粉和碎屑全部由代码生成，不加载任何图片、字体或外部资源。2.0 写实版给场景补了环境光照、露珠、六种随机花瓣几何、凹凸贴图与高频纹理，还加了一点色散。按住画面滑动，能把花轻轻压开，松手它会慢慢弹回去。</p>
+        <div class="detail-actions">
+          <a class="project-link" href="https://gsvegetable.github.io/gongshui-open-source/stone-steps/versions/2.0/" target="_blank" rel="noopener noreferrer"><span data-i18n="action.open">打开作品</span> <span class="link-arrow">↗</span></a>
+          <a class="creator-link" href="https://github.com/GSvegetable/gongshui-open-source/tree/main/projects/stone-steps" target="_blank" rel="noopener noreferrer"><span data-i18n="action.source">查看源代码</span> <span class="link-arrow">↗</span></a>
+        </div>
+      </div>
+    </div>
+    <div class="work-control-panel" data-work-controls="stone-steps">
+      <h2 data-i18n="section.controls">操作</h2>
+      <div class="work-control-switch"></div>
+    </div>
+    <div class="work-version-panel">
+      <h2 data-i18n="section.versions">版本</h2>
+      <div class="work-version-switch" role="group" aria-label="切换石阶与白花版本">
+        <button class="work-version-button" type="button" data-stone-steps-version="v1" data-i18n="steps.version.v1" aria-pressed="false">1.0 基础版</button>
+        <button class="work-version-button is-active" type="button" data-stone-steps-version="v2" data-i18n="steps.version.v2" aria-pressed="true">2.0 写实版</button>
+      </div>
+    </div>
+  </section>
+
     <div class="work-extras" id="work-extras" hidden>
     <div class="compare-control" id="compare-control">
       <button class="compare-toggle" id="compare-toggle" type="button" aria-pressed="false">版本对比</button>
@@ -692,10 +834,10 @@
   <script defer src="./scripts/account.js?v=1.5.2"></script>
   <script defer src="./scripts/sync.js?v=1.1.0"></script>
   <script defer src="./scripts/risk.js?v=1.0.4"></script>
-  <script defer src="./scripts/home-page.js?v=1.6.0"></script>
+  <script defer src="./scripts/home-page.js?v=1.7.0"></script>
 
 
-  <script defer src="./scripts/portfolio-preview.js?v=2.15.0"></script>
-  <script defer src="./scripts/work-controls.js?v=1.1.0"></script>
+  <script defer src="./scripts/portfolio-preview.js?v=2.16.0"></script>
+  <script defer src="./scripts/work-controls.js?v=1.2.0"></script>
 </body>
 </html>

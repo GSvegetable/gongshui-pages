@@ -1,3 +1,16 @@
+## v2.35.0（2026-12-25）
+
+### Added
+- 首页新增第 19 件作品「磁吸 Magnetic Switch」（`data-id="magnetic-switch"`）：独立 iframe 指向作品仓库的 `/magnetic-switch/versions/3.0/`，卡片挂载底色是果冻版的深灰；详情面板带三个遥控按钮（复位 / 聚拢 / 散开）与版本面板（2.0 金属版、3.0 果冻版）。
+- 首页新增第 20 件作品「鲸尾 Whale Tail」（`data-id="whale-tail"`）：独立 iframe 指向作品仓库的 `/whale-tail/`，卡片挂载底色是深海夜蓝；详情面板带一个遥控按钮（推一下）。
+- 首页新增第 21 件作品「一滴水 Water Drop」（`data-id="water-drop"`）：独立 iframe 指向作品仓库的 `/water-drop/`，卡片挂载底色是纯黑；详情面板带三个遥控按钮（涟漪 / 左倾 / 右倾）。
+- 首页新增第 22 件作品「石阶与白花 Stone Steps & White Flowers」（`data-id="stone-steps"`）：独立 iframe 指向作品仓库的 `/stone-steps/versions/2.0/`，卡片挂载底色是场景的墨绿底；详情面板带两个遥控按钮（阵风 / 静风）与版本面板（1.0 基础版、2.0 写实版）。
+- 四个详情面板补齐编号 19 / 20 / 21 / 22、标签与中英日三语标题和描述；搜索按标题、英文名与描述文本匹配。
+- 作品仓库新增 `projects/magnetic-switch/`、`projects/whale-tail/`、`projects/water-drop/`、`projects/stone-steps/`，并接入部署工作流的路径触发、入口校验与产物校验。
+
+### Changed
+- 缓存版本：`home-page.js?v=1.7.0`、`portfolio-preview.js?v=2.16.0`、`work-controls.js?v=1.2.0`、`portfolio-works.css?v=2.6.0`。
+
 ## v2.34.0（2026-12-24）
 
 ### Added

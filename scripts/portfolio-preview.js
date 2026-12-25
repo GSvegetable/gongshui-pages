@@ -416,6 +416,50 @@
     }
   });
 
+  // Magnetic Switch: 2.0 is the cold metal original, 3.0 turns the same
+  // charge model into a translucent soft body. The jelly edition is the one on
+  // show; the metal one stays intact and loads on demand.
+  safeSwitcher({
+    frame: document.querySelector('#magnetic-switch-card iframe'),
+    mount: document.querySelector('#magnetic-switch-card .preview-mount'),
+    panel: document.getElementById('magnetic-switch-work-panel'),
+    attr: 'data-magnetic-switch-version',
+    defaultVersion: 'v2',
+    order: ['v1', 'v2'],
+    warm: ['v1'],
+    allow: 'fullscreen',
+    links: {
+      v1: 'https://gsvegetable.github.io/gongshui-open-source/magnetic-switch/',
+      v2: 'https://gsvegetable.github.io/gongshui-open-source/magnetic-switch/versions/3.0/'
+    },
+    labels: {
+      v1: '磁吸 2.0 金属版',
+      v2: '磁吸 3.0 果冻版'
+    }
+  });
+
+  // Stone Steps: 1.0 is the plain build, 2.0 adds the photoreal pass —
+  // environment light, dew, six petal shapes, bump maps and dispersion. The
+  // scene is heavy, so the plain edition is not warmed up.
+  safeSwitcher({
+    frame: document.querySelector('#stone-steps-card iframe'),
+    mount: document.querySelector('#stone-steps-card .preview-mount'),
+    panel: document.getElementById('stone-steps-work-panel'),
+    attr: 'data-stone-steps-version',
+    defaultVersion: 'v2',
+    order: ['v1', 'v2'],
+    warm: [],
+    allow: 'fullscreen',
+    links: {
+      v1: 'https://gsvegetable.github.io/gongshui-open-source/stone-steps/',
+      v2: 'https://gsvegetable.github.io/gongshui-open-source/stone-steps/versions/2.0/'
+    },
+    labels: {
+      v1: '石阶与白花 1.0 基础版',
+      v2: '石阶与白花 2.0 写实版'
+    }
+  });
+
   // Pause previews at the host layer. This leaves artwork source and rendering
   // parameters untouched, while preventing hidden or surplus WebGL/Canvas loops
   // from competing with the preview the visitor is actually looking at.

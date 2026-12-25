@@ -98,7 +98,32 @@
         { id: 'sound', zh: '声音开关', en: 'Sound on / off', ja: '音のオン / オフ' },
         { id: 'auto', zh: '自动轮换', en: 'Auto on / off', ja: '自動のオン / オフ' }
       ]
-    }
+    },
+    'magnetic-switch': {
+      buttons: [
+        { id: 'reset', zh: '复位', en: 'Reset', ja: 'リセット' },
+        { id: 'gather', zh: '聚拢', en: 'Gather', ja: '集める' },
+        { id: 'scatter', zh: '散开', en: 'Scatter', ja: '散らす' }
+      ]
+    },
+    'whale-tail': {
+      buttons: [
+        { id: 'kick', zh: '推一下', en: 'Push', ja: '押す' }
+      ]
+    },
+    'water-drop': {
+      buttons: [
+        { id: 'pulse', zh: '涟漪', en: 'Ripple', ja: '波紋' },
+        { id: 'left', zh: '左倾', en: 'Lean left', ja: '左へ傾ける' },
+        { id: 'right', zh: '右倾', en: 'Lean right', ja: '右へ傾ける' }
+      ]
+    },
+    'stone-steps': {
+      buttons: [
+        { id: 'gust', zh: '阵风', en: 'Gust', ja: '突風' },
+        { id: 'calm', zh: '静风', en: 'Still air', ja: '無風' }
+      ]
+    },
   };
 
   const language = () => (window.siteI18n && window.siteI18n.lang) || 'zh';

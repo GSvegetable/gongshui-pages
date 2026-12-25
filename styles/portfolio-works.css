@@ -26,6 +26,15 @@
 /* 山谷一年：从天空蓝到河水深蓝的渐变，底色跟作品一致，避免首帧闪黑。 */
 .valley-year-mount{background:linear-gradient(180deg,#3a74c4 0%,#8fb8e8 46%,#2f5d3a 64%,#12283a 100%)}
 
+/* 磁吸：果冻版的深灰机身色。 */
+.magnetic-switch-mount{background:radial-gradient(120% 80% at 50% 32%,#2a2d33,#0d0e11 78%)}
+/* 鲸尾：深海夜蓝。 */
+.whale-tail-mount{background:#05070f}
+/* 一滴水：纯黑，网格是白的。 */
+.water-drop-mount{background:#000}
+/* 石阶与白花：场景的墨绿底。 */
+.stone-steps-mount{background:#030604}
+
 /* Compact, consistent version controls for works with multiple editions. */
 .work-version-panel{display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:clamp(18px,3vw,28px)}
 .work-version-panel h2{margin:0;color:inherit;font-size:clamp(18px,2vw,23px);font-weight:650;letter-spacing:-.02em}
