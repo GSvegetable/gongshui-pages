@@ -1,3 +1,17 @@
+## v2.37.0（2026-12-27）
+
+### Added
+- 首页新增第 25 件作品「云脊滑降 Cloud Ridge Descent」：独立 iframe 指向作品仓库的 `/cloud-ridge-descent/`，WebGL2 程序化高山雪脊上的无尽下坡滑雪，卡片挂载底色取天空到雪面的渐变（\#8fb6e4 → \#e6cfa4 → \#f3f5f8）。
+- 详情面板补齐编号 25、标签（雪原、程序生成、物理、手势交互）与中英日三语标题与描述；作品本身没有按钮，全部操作靠上下滑动完成，详情里也照此说明。
+- 搜索关键词同步：滑雪、高山、雪原、云海、黄金时刻、程序生成、物理、手势、交互。
+
+### Changed
+- 缓存版本：`portfolio-works.css?v=2.8.0`、`home-page.js?v=1.9.0`。
+
+### Validation
+- `node --test tests/*.test.mjs`：13 项全过（卡片 `data-id`/`data-detail`/来源前缀、面板 `.project-link` 与 `.creator-link` 一一对应）。
+- 本地 Playwright（Chromium + SwiftShader，1440×900）：第 25 张卡片渲染、详情面板可打开、中英日三语标题与描述切换正常。
+
 ## v2.36.0（2026-12-26）
 
 ### Added

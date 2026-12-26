@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="./styles/orbit-art.css?v=1.2.2" />
 
 
-  <link rel="stylesheet" href="./styles/portfolio-works.css?v=2.7.0" />
+  <link rel="stylesheet" href="./styles/portfolio-works.css?v=2.8.0" />
   <link rel="stylesheet" href="./styles/responsive.css?v=1.1.0" />
   <link rel="stylesheet" href="./styles/detail-card.css?v=1.2.0" />
 <script defer src="./scripts/privacy-cleanup.js?v=1.0.0"></script>
@@ -244,6 +244,14 @@
           <iframe class="portfolio-live-frame" data-ready-on-load data-src="https://gsvegetable.github.io/gongshui-open-source/dream-crossroad/" title="白教堂区酒馆 · Tavern 1888 作品展示" loading="lazy" referrerpolicy="no-referrer" allow="fullscreen; autoplay"></iframe>
         </div>
         <div class="card-info"><span class="card-title" data-i18n="card.dream-crossroad">白教堂区酒馆</span></div>
+      </article>
+
+      <!-- 作品 25：云脊滑降，程序化高山雪脊，只用上下滑动操控，没有按钮。 -->
+      <article class="preview-card portfolio-card" id="cloud-ridge-descent-card" data-id="cloud-ridge-descent" data-tags="滑雪 高山 雪原 云海 黄金时刻 程序生成 物理 手势 交互" data-en="Cloud Ridge Descent" data-detail="cloud-ridge-descent-work-panel" tabindex="0" aria-label="打开云脊滑降作品详情">
+        <div class="preview-mount portfolio-live-mount cloud-ridge-descent-mount">
+          <iframe class="portfolio-live-frame" data-ready-on-load data-src="https://gsvegetable.github.io/gongshui-open-source/cloud-ridge-descent/" title="云脊滑降 · Cloud Ridge Descent 作品展示" loading="lazy" referrerpolicy="no-referrer" allow="fullscreen"></iframe>
+        </div>
+        <div class="card-info"><span class="card-title" data-i18n="card.cloud-ridge-descent">云脊滑降</span></div>
       </article>
 
       <div class="empty-state" id="empty-state">
@@ -865,6 +873,27 @@
     </div>
   </section>
 
+  <section class="work-detail portfolio-detail" id="cloud-ridge-descent-work-panel" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="detail-overview">
+      <div class="detail-copy">
+        <p class="detail-eyebrow"><span class="detail-index">25</span></p>
+        <h1 data-i18n="detail.cloud-ridge-descent">云脊滑降</h1>
+        <p class="english-title">CLOUD RIDGE DESCENT</p>
+        <div class="detail-tags">
+          <span class="work-tag" data-i18n="tag.snow">雪原</span>
+          <span class="work-tag" data-i18n="tag.procedural">程序生成</span>
+          <span class="work-tag" data-i18n="tag.physics">物理</span>
+          <span class="work-tag" data-i18n="tag.interaction">手势交互</span>
+        </div>
+        <p class="detail-description" data-i18n="detail.cloud-ridge-descent.description">一场黄金时刻的无尽下坡滑雪。山脊、雪面、云海、天空与光线全部由代码生成：大气散射的天光、GGX 雪面高光、跟着人移动的阴影贴图、HDR 泛光与体积光。山脊每隔一段就断一次崖，腾空 50–70 米、三秒左右——空中怎么调整姿态决定落地，踩平了连击继续涨，横着落地就摔。<b>没有按钮</b>：在屏幕上上下滑动控制俯仰（向上立身刹车、向下收身加速），左右滑动刻滑，松手回到中立姿态；桌面端方向键等价。高度场在 JavaScript 与 GLSL 里各写一份并用 GPU 回读逐点对表，保证脚下的面和眼睛看到的面永远是同一个。</p>
+        <div class="detail-actions">
+          <a class="project-link" href="https://gsvegetable.github.io/gongshui-open-source/cloud-ridge-descent/" target="_blank" rel="noopener noreferrer"><span data-i18n="action.open">打开作品</span> <span class="link-arrow">↗</span></a>
+          <a class="creator-link" href="https://github.com/GSvegetable/gongshui-open-source/tree/main/projects/cloud-ridge-descent" target="_blank" rel="noopener noreferrer"><span data-i18n="action.source">查看源代码</span> <span class="link-arrow">↗</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
     <div class="work-extras" id="work-extras" hidden>
     <div class="compare-control" id="compare-control">
       <button class="compare-toggle" id="compare-toggle" type="button" aria-pressed="false">版本对比</button>
@@ -902,7 +931,7 @@
   <script defer src="./scripts/account.js?v=1.5.2"></script>
   <script defer src="./scripts/sync.js?v=1.1.0"></script>
   <script defer src="./scripts/risk.js?v=1.0.4"></script>
-  <script defer src="./scripts/home-page.js?v=1.8.0"></script>
+  <script defer src="./scripts/home-page.js?v=1.9.0"></script>
 
 
   <script defer src="./scripts/portfolio-preview.js?v=2.17.0"></script>
