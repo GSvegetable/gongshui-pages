@@ -137,6 +137,18 @@
     },
   };
 
+
+  /* 有的按钮要贴在介绍文字旁边，而不是另开一栏。 */
+  const INLINE_CONTROLS = {
+    'blade-flash': {
+      byVersion: {
+        v1: [],
+        v2: [{ id: 'tone', zh: '切换色调', en: 'Toggle tone', ja: 'トーン切替' }],
+        v3: []
+      }
+    }
+  };
+
   const language = () => (window.siteI18n && window.siteI18n.lang) || 'zh';
 
   const activeVersion = work => {
@@ -171,6 +183,29 @@
         value: button.value || ''
       }, WORKS_ORIGIN);
     } catch (_) {}
+  };
+
+
+  const renderInline = () => {
+    const lang = language();
+    document.querySelectorAll('[data-inline-controls]').forEach(host => {
+      const work = host.getAttribute('data-inline-controls');
+      const table = INLINE_CONTROLS[work];
+      if (!table) return;
+      const version = activeVersion(work);
+      const list = (version && table.byVersion[version]) || [];
+      host.textContent = '';
+      list.forEach(button => {
+        const el = document.createElement('button');
+        el.type = 'button';
+        el.className = 'detail-inline-button';
+        el.textContent = button[lang] || button.zh;
+        el.dataset.workCommand = button.id;
+        if (button.value) el.dataset.workValue = button.value;
+        el.addEventListener('click', () => send(work, button));
+        host.appendChild(el);
+      });
+    });
   };
 
   const render = () => {
@@ -208,8 +243,9 @@
   });
 
   /* 换版本会换一套按钮（罗马立柱每个版本不一样）。 */
-  window.addEventListener('gongshui:workversion', render);
-  document.addEventListener('site:languagechange', render);
+  window.addEventListener('gongshui:workversion', () => { render(); renderInline(); });
+  document.addEventListener('site:languagechange', () => { render(); renderInline(); });
 
   render();
+  renderInline();
 })();

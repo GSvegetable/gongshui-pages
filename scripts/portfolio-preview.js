@@ -427,7 +427,7 @@
     mount: document.querySelector('#magnetic-switch-card .preview-mount'),
     panel: document.getElementById('magnetic-switch-work-panel'),
     attr: 'data-magnetic-switch-version',
-    defaultVersion: 'v2',
+    defaultVersion: 'v1',
     order: ['v1', 'v2'],
     warm: ['v1'],
     allow: 'fullscreen',
@@ -470,7 +470,7 @@
     mount: document.querySelector('#flower-bottle-card .preview-mount'),
     panel: document.getElementById('flower-bottle-work-panel'),
     attr: 'data-flower-bottle-version',
-    defaultVersion: 'v4',
+    defaultVersion: 'v3',
     order: ['v3', 'v4'],
     warm: [],
     allow: 'fullscreen',
@@ -484,6 +484,56 @@
     },
     // 3.0 只有复位视角，4.0 多一个重新生长：换版本时详情面板的按钮要跟着换
     onChange: version => window.dispatchEvent(new CustomEvent('gongshui:workversion', { detail: { work: 'flower-bottle', version } }))
+  });
+
+
+  // Blade Flash: three editions of the same slash. The 2.0 edition (the one on
+  // show) hides the G gesture, and only that edition has the tone toggle - so
+  // the inline button in the detail panel follows the version.
+  safeSwitcher({
+    frame: document.querySelector('#blade-flash-card iframe'),
+    mount: document.querySelector('#blade-flash-card .preview-mount'),
+    panel: document.getElementById('blade-flash-work-panel'),
+    attr: 'data-blade-flash-version',
+    defaultVersion: 'v2',
+    order: ['v1', 'v2', 'v3'],
+    warm: [],
+    allow: 'fullscreen; autoplay',
+    links: {
+      v1: 'https://gsvegetable.github.io/gongshui-open-source/blade-flash/',
+      v2: 'https://gsvegetable.github.io/gongshui-open-source/blade-flash/versions/2.0/',
+      v3: 'https://gsvegetable.github.io/gongshui-open-source/blade-flash/versions/3.0/'
+    },
+    labels: {
+      v1: '刀光 1.0 简洁版',
+      v2: '刀光 2.0 彩蛋版',
+      v3: '刀光 3.0 完整渲染版'
+    },
+    onChange: version => window.dispatchEvent(new CustomEvent('gongshui:workversion', { detail: { work: 'blade-flash', version } }))
+  });
+
+  // Chernobyl Corridor: the same abandoned corridor in three fidelity steps. The
+  // 3.0 edition (the one on show) is the photo level 2 build with day and night.
+  safeSwitcher({
+    frame: document.querySelector('#chernobyl-corridor-card iframe'),
+    mount: document.querySelector('#chernobyl-corridor-card .preview-mount'),
+    panel: document.getElementById('chernobyl-corridor-work-panel'),
+    attr: 'data-chernobyl-corridor-version',
+    defaultVersion: 'v3',
+    order: ['v1', 'v2', 'v3'],
+    warm: [],
+    allow: 'fullscreen',
+    links: {
+      v1: 'https://gsvegetable.github.io/gongshui-open-source/chernobyl-corridor/',
+      v2: 'https://gsvegetable.github.io/gongshui-open-source/chernobyl-corridor/versions/2.0/',
+      v3: 'https://gsvegetable.github.io/gongshui-open-source/chernobyl-corridor/versions/3.0/'
+    },
+    labels: {
+      v1: '切尔诺贝利辐射走廊 1.0 基础版',
+      v2: '切尔诺贝利辐射走廊 2.0 照片级',
+      v3: '切尔诺贝利辐射走廊 3.0 照片级 2'
+    },
+    onChange: version => window.dispatchEvent(new CustomEvent('gongshui:workversion', { detail: { work: 'chernobyl-corridor', version } }))
   });
 
   // Pause previews at the host layer. This leaves artwork source and rendering

@@ -1,3 +1,37 @@
+## v2.39.0（2026-12-29）
+
+### Added
+- 首页新增第 27 件作品「切尔诺贝利辐射走廊 Chernobyl Corridor」：独立 iframe 指向作品仓库的 `/chernobyl-corridor/versions/3.0/`（照片级 2），卡片挂载底色 `#000` 对齐作品的纯黑背景。
+- 详情面板补齐编号 27、标签（第一人称、空间、WebGL2）与中英日三语标题与描述；描述写清白天窗光、体积光束与夜里的手电筒，不展开技术细节。
+- 详情面板新增版本切换：1.0 基础版 / 2.0 照片级 / 3.0 照片级 2，默认选中 3.0，与作品仓库 `embed.js` 的默认版本一致。
+- 搜索关键词同步：走廊、废墟、混凝土、体积光、手电筒、昼夜、第一人称、程序生成、漫游。
+
+### Changed
+- 缓存版本：`portfolio-works.css?v=2.10.0`、`home-page.js?v=1.11.0`、`portfolio-preview.js?v=2.19.0`。
+
+### Validation
+- 站点 `node --test tests/*.test.mjs`：13 项全过。
+- 作品仓库 `node scripts/quality-gate.mjs`：27 件全过；切尔诺贝利辐射走廊冒烟测试全过。
+
+## v2.38.0（2026-12-28）
+
+### Added
+- 首页新增第 26 件作品「刀光 Blade Flash」：独立 iframe 指向作品仓库的 `/blade-flash/versions/2.0/`（彩蛋版），卡片挂载底色 `#05040c` 对齐作品的深蓝黑背景。
+- 详情面板补齐编号 26、标签（微交互、声音、程序生成）与中英日三语标题与描述；描述里带一句 2.0 版的「画 G」彩蛋，不展开。
+- 详情面板新增「介绍旁边的按钮」这一档：`.detail-inline-controls` 紧贴说明文字下方，样式与版本按钮同族（3px 黑边 + 硬投影）。刀光的色调切换（蓝白 / 墨黑）从这里驱动，画面上那颗圆形按钮不再出现在站内。
+- `scripts/work-controls.js` 新增按版本分组的内联按钮表（blade-flash：v2 切换色调，v1 / v3 无按钮），换版本时面板按钮跟着换。
+
+### Changed
+- 瓶中花默认版本改成 3.0 原版：卡片 iframe 指向 `/flower-bottle/versions/3.0/`，版本面板默认选中 3.0，「打开作品」指向 3.0。
+- 磁吸默认版本改成 2.0 金属版：卡片 iframe 指向 `/magnetic-switch/`（根目录即金属版），版本面板默认选中 2.0，「打开作品」指向金属版。
+- 白教堂区酒馆默认不再自动巡览：进屋即自由走动，自动巡览保留在右上角按钮里。
+- 白教堂区酒馆的初始俯仰角修正：原来按脚下（y=0）算，比眼睛高度低了约 13°，一睁眼整屏是天花板；现在按眼睛高度算，巡览路线每一站的取景也跟着改对。
+- 缓存版本：`portfolio-works.css?v=2.9.0`、`detail-card.css?v=1.3.0`、`home-page.js?v=1.10.0`、`portfolio-preview.js?v=2.18.0`、`work-controls.js?v=1.4.0`。
+
+### Validation
+- 站点 `node --test tests/*.test.mjs`：13 项全过。
+- 作品仓库 `node scripts/quality-gate.mjs`：26 件全过；刀光、瓶中花、磁吸、白教堂四份冒烟测试全过。
+- 白教堂导出物在本地 Chromium + SwiftShader 里对拍（1024×640）：修正后是平视吧台构图、HUD 显示「自由走动」；修正前是满屏天花板、HUD 显示「巡览中」。
 ## v2.37.0（2026-12-27）
 
 ### Added

@@ -235,6 +235,43 @@ body .work-detail .detail-actions a:active {
   box-shadow: none;
 }
 
+
+/* ── 介绍旁边的按钮：色调开关就放这儿 ──
+   有些开关跟介绍文字是一件事（这条刀光是蓝白还是墨黑），单独开一栏反而断开，
+   所以宿主把按钮直接画在说明文字下面，样式与版本按钮同族。 */
+body .work-detail .detail-inline-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: -8px 0 18px;
+}
+body .work-detail .detail-inline-button {
+  min-height: 34px;
+  padding: 0 12px;
+  border: 3px solid var(--dc-line);
+  border-radius: 3px;
+  background: var(--dc-paper-2);
+  color: var(--dc-ink);
+  box-shadow: 3px 4px 0 #000;
+  font: 900 11px/1.2 var(--dc-mono);
+  letter-spacing: .3px;
+  cursor: pointer;
+  transition: transform .1s cubic-bezier(.22,.8,.2,1), box-shadow .1s, background .15s;
+}
+body .work-detail .detail-inline-button:hover {
+  transform: translate(1px, 2px);
+  box-shadow: 2px 2px 0 #000;
+  background: var(--dc-gold-hi);
+}
+body .work-detail .detail-inline-button:active {
+  transform: translate(3px, 4px);
+  box-shadow: none;
+}
+body .work-detail .detail-inline-button:focus-visible {
+  outline: 3px solid var(--dc-ink);
+  outline-offset: 2px;
+}
+
 /* ── 版本 / 场景：按下的是当前版本 ── */
 body .work-detail .work-version-panel {
   display: flex;
