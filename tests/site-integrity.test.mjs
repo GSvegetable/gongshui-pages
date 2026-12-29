@@ -203,3 +203,23 @@ test('the copy-prompt button always has a prompt to copy', async () => {
     assert.ok(!/https?:\/\//.test(entry.zh) && !/https?:\/\//.test(entry.en), name + ' must not carry links');
   }
 });
+
+test('the gallery is reshuffled on every load and detail panels carry no index number', async () => {
+  const html = await read('index.html');
+  const shuffleAt = html.indexOf('./scripts/shuffle-works.js?v=');
+  const bootAt = html.indexOf('./scripts/preview-boot.js?v=');
+  assert.ok(shuffleAt > 0, 'index.html loads scripts/shuffle-works.js');
+  assert.ok(bootAt > shuffleAt, 'the shuffle must run before preview-boot.js / main.js read the DOM order');
+  assert.match(html, /<script defer src="\.\/scripts\/shuffle-works\.js\?v=[^"]+"><\/script>/,
+    'the shuffle script must be deferred and cache-versioned');
+  const js = await read('scripts/shuffle-works.js');
+  assert.match(js, /Math\.random/, 'the gallery order must be re-randomised on every load');
+  assert.match(js, /appendChild|append\(|insertBefore|prepend/, 'cards must actually be moved in the DOM');
+  assert.ok(!/localStorage|sessionStorage|cookie/.test(js), 'the shuffle must not be persisted across visits');
+  assert.ok(!/detail-index/.test(html), 'detail panels must not show the little index number any more');
+  const panels = [...html.matchAll(/<section[^>]*class="[^"]*work-detail[^"]*"[^>]*>[\s\S]*?<\/section>/g)].map(m => m[0]);
+  assert.ok(panels.length >= 24, 'detail panels found');
+  for (const panel of panels) {
+    assert.ok(!/<span[^>]*>\s*\d+\s*<\/span>/.test(panel), 'no numbered badge at the top of a detail panel');
+  }
+});

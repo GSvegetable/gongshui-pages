@@ -1,3 +1,13 @@
+## v2.43.4（2026-12-30）
+
+### Changed
+- 首页作品顺序每次刷新都重新随机打乱：新增 scripts/shuffle-works.js（defer，排在 preview-boot.js 与 main.js 之前），用 Fisher–Yates 把 #works 下的 28 张 .preview-card 重排，不写 localStorage，刷新即重排。
+- 详情面板最上面的小小编号（01–28）删除：保留 .detail-eyebrow 这一行给右上角关闭按钮留白，但不再显示数字。
+
+### Validation
+- node --test 全部通过；新增检查：打乱脚本在 preview-boot 之前加载、不做持久化、详情面板里没有编号徽章。
+- 本地无头浏览器连续加载两次：卡片顺序不同且 28 张齐全；详情面板 eyebrow 为空。
+
 ## v2.43.3（2026-12-30）
 
 ### Added
