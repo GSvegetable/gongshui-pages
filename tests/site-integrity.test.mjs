@@ -175,16 +175,26 @@ test('opening a work is a slower, curved move and the detail panel shares its cl
 
 test('the copy-prompt button always has a prompt to copy', async () => {
   const html = await read('index.html');
-  const js = await read('scripts/prompt-copy.js');
   const ids = [...html.matchAll(/data-prompt-copy="([^"]+)"/g)].map(match => match[1]);
-  assert.ok(ids.length >= 1, 'at least one work should offer its prompt');
-  const missing = ids.filter(id => !js.includes(JSON.stringify(id)));
-  assert.deepEqual(missing, [], 'every copy-prompt button needs a prompt entry in scripts/prompt-copy.js');
+  assert.ok(ids.length >= 12, 'most works should offer their prompt');
+  const missing = [];
+  for (const id of ids) {
+    try {
+      await stat(path.join(root, 'prompts', id + '.json'));
+    } catch (_) {
+      missing.push(id);
+    }
+  }
+  assert.deepEqual(missing, [], 'every copy-prompt button needs a prompts/<work>.json file');
   assert.match(html, /<script defer src="\.\/scripts\/prompt-copy\.js\?v=[^"]+"><\/script>/,
     'the prompt script must load deferred and with a cache version');
-  const block = (js.match(/BEGIN PROMPT DATA[\s\S]*?END PROMPT DATA/) || [])[0] || '';
-  assert.ok(block.length > 0, 'scripts/prompt-copy.js must keep its generated data block');
-  assert.ok(block.includes('1318.51'), 'the generated prompt block must carry the note table of the work');
-  assert.ok(block.includes('pixel-music-box:pattern:v1'), 'the generated prompt block must carry the storage key of the work');
-  assert.ok(!/https?:\/\//.test(block), 'the prompt text itself must not carry links');
+  const js = await read('scripts/prompt-copy.js');
+  assert.match(js, /fetch\('\.\/prompts\/'/, 'the prompt must be fetched on demand, not shipped inside the first paint');
+  const entries = await readdir(path.join(root, 'prompts'));
+  for (const name of entries) {
+    const entry = JSON.parse(await read(path.join('prompts', name)));
+    assert.ok(entry.zh && entry.en, name + ' must carry both languages');
+    assert.ok(entry.zh.length > 900 && entry.en.length > 900, name + ' looks too thin to rebuild a work');
+    assert.ok(!/https?:\/\//.test(entry.zh) && !/https?:\/\//.test(entry.en), name + ' must not carry links');
+  }
 });
