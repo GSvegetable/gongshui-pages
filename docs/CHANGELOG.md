@@ -1,3 +1,11 @@
+## v2.43.2（2026-12-30）
+
+### Changed
+- 冷焰 2.0.0 上线：详情面板文案（中文 / 英文 / 日文）从「19 片花瓣、96 根雄蕊、约 24 秒」改为「18 片花瓣分四轮、88 根雄蕊、约 23 秒」，并补上「一片正对镜头飞来、从中间烧开、洞里能看到底下的花」与「有的飞远、有的只在花边」。
+
+### Validation
+- 站点 `node --test tests/site-integrity.test.mjs` 与 `tests/sync-concurrency.test.mjs` 通过；作品仓库 `quality-gate` / `smoke` / `check_prompts` 通过。
+
 ## v2.43.1（2026-12-29）
 
 ### Fixed
