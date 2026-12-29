@@ -1641,6 +1641,76 @@ syncSearchUI();
   };
   buildDetailNav();
 
+  /* ---------- 排序：更新时间 / 源码行数 ----------
+     默认是每次刷新随机（shuffle-works.js）。点排序条才接管顺序：
+     用 CSS order 重排网格、不动 DOM 节点 —— 卡片里的 iframe 一旦被搬走就会重载。
+     顺序同时写回 works 数组，所以「上一件 / 下一件」翻的也是排好序的这一列。 */
+  const sortBar = document.getElementById('sort-bar');
+  const sortState = { key: null, dir: 'desc' };
+  const SORT_LABELS = {
+    updated: { desc: ['sort.updated.desc', '最近更新'], asc: ['sort.updated.asc', '最早更新'] },
+    size: { desc: ['sort.size.desc', '源码最多'], asc: ['sort.size.asc', '源码最少'] }
+  };
+  const sortValueOf = (work, key) => key === 'updated'
+    ? (work.panel?.querySelector('.detail-updated')?.getAttribute('datetime') || '')
+    : (parseInt(work.card.dataset.lines, 10) || 0);
+
+  const refreshSortLabels = () => {
+    if (!sortBar) return;
+    sortBar.querySelectorAll('.sort-btn').forEach(btn => {
+      const key = btn.dataset.sort;
+      if (!SORT_LABELS[key]) return;
+      const active = sortState.key === key;
+      const pair = SORT_LABELS[key][active ? sortState.dir : 'desc'];
+      const label = btn.querySelector('.sort-btn-text');
+      if (label) label.textContent = tr(pair[0], pair[1]);
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', String(active));
+    });
+  };
+
+  const applySort = (key, dir) => {
+    const sign = dir === 'asc' ? 1 : -1;
+    const ordered = [...works].sort((a, b) => {
+      const av = sortValueOf(a, key), bv = sortValueOf(b, key);
+      if (av === bv) return 0;
+      return (av > bv ? 1 : -1) * sign;
+    });
+    // 先量旧位置，再改 order，再量新位置 —— 然后让每张卡从旧位置滑到新位置。
+    const firstRects = new Map(works.map(w => [w.card, w.card.getBoundingClientRect()]));
+    ordered.forEach((work, index) => { work.card.style.order = String(index); });
+    ordered.forEach((work, index) => { works[index] = work; });
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    ordered.forEach(work => {
+      const card = work.card;
+      if (card.classList.contains('hidden')) return;
+      const first = firstRects.get(card);
+      const last = card.getBoundingClientRect();
+      const dx = Math.round(first.left - last.left);
+      const dy = Math.round(first.top - last.top);
+      if (!dx && !dy) return;
+      card.animate(
+        [{ transform: 'translate(' + dx + 'px,' + dy + 'px)' }, { transform: 'none' }],
+        { duration: 420, easing: 'cubic-bezier(.22,.8,.2,1)' }
+      );
+    });
+  };
+
+  if (sortBar) {
+    sortBar.addEventListener('click', event => {
+      const btn = event.target.closest('.sort-btn');
+      if (!btn) return;
+      event.stopPropagation();
+      const key = btn.dataset.sort;
+      if (!SORT_LABELS[key]) return;
+      if (sortState.key === key) sortState.dir = sortState.dir === 'desc' ? 'asc' : 'desc';
+      else { sortState.key = key; sortState.dir = 'desc'; }
+      applySort(sortState.key, sortState.dir);
+      refreshSortLabels();
+    });
+    refreshSortLabels();
+  }
+
   /* ---------- 事件 ---------- */
   works.forEach(work => {
     const card = work.card;
@@ -1797,6 +1867,7 @@ syncSearchUI();
     syncSearchUI();
     setExpandControl(expanded);
     refreshRingLabels();
+    refreshSortLabels();
   });
 
   /* 尺寸变化要重新量一遍布局。resize 在拖窗口和手机地址栏收放时会连续触发，

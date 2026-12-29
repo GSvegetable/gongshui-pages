@@ -1,0 +1,72 @@
+/* ==========================================================================
+   sort-bar.css — 首页排序条（更新时间 / 源码行数）
+   --------------------------------------------------------------------------
+   跟详情卡同一套纸片按键：米纸底、3px 纯黑边、硬投影；
+   当前生效的那个是金块（全站唯一饱和色只在这里再用一次，和版本按钮同义）。
+   两个按钮各自记方向：再点一次就前后对调（最近更新 ↔ 最早更新）。
+   ========================================================================== */
+
+.sort-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 0 18px;
+}
+
+.sort-label {
+  margin-right: 2px;
+  color: #8a7a5c;
+  font: 900 10px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  user-select: none;
+}
+
+.sort-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 0 13px;
+  border: 3px solid #080808;
+  border-radius: 3px;
+  background: #efe6d2;
+  color: #1a1712;
+  box-shadow: 3px 4px 0 #000;
+  font: 900 11px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  letter-spacing: .4px;
+  cursor: pointer;
+  transition: transform .1s, box-shadow .1s, background .15s;
+}
+
+.sort-btn:hover {
+  transform: translate(1px, 2px);
+  box-shadow: 2px 2px 0 #000;
+  background: #ffd36a;
+}
+
+.sort-btn:active {
+  transform: translate(3px, 4px);
+  box-shadow: none;
+}
+
+.sort-btn.is-active {
+  background: #f4bd3c;
+  color: #1b160e;
+}
+
+.sort-btn:focus-visible {
+  outline: 3px solid #f4bd3c;
+  outline-offset: 2px;
+}
+
+@media (max-width: 680px) {
+  .sort-bar { gap: 8px; margin-bottom: 14px; }
+  .sort-btn { min-height: 36px; padding: 0 11px; font-size: 10px; }
+}
+
+/* 手机窄屏：右上角那排工具按钮（布局 / 地球 / 登录）挪到了第二行（top:72px），
+   排序条得往下让开它，不然两个会叠在一起。 */
+@media (max-width: 600px) {
+  .sort-bar { margin-top: 46px; }
+}
