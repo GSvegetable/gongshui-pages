@@ -104,6 +104,11 @@ test('every work card opens a detail panel that links to the works repository', 
     const panelId = (tag.match(/data-detail="([^"]+)"/) || [])[1];
     const source = (tag.match(/data-src="([^"]+)"/) || tag.match(/data-embed-src="([^"]+)"/) || [])[1];
     if (!id || !panelId) { problems.push('card without data-id / data-detail: ' + tag.slice(0, 90)); continue; }
+    const inner = tag.slice(tag.indexOf('>') + 1, tag.lastIndexOf('</article>'));
+    if (/<article\b/.test(inner)) {
+      problems.push(id + ': this card is nested inside another card - a closing </article> is missing on the previous one');
+      continue;
+    }
     if (!source || !source.startsWith('https://gsvegetable.github.io/gongshui-open-source/')) {
       problems.push(id + ': the card must load the artwork from the works repository');
     }
