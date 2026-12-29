@@ -223,3 +223,35 @@ test('the gallery is reshuffled on every load and detail panels carry no index n
     assert.ok(!/<span[^>]*>\s*\d+\s*<\/span>/.test(panel), 'no numbered badge at the top of a detail panel');
   }
 });
+
+test('detail panels say when the work last changed and where to submit one', async () => {
+  const html = await read('index.html');
+  const panels = [...html.matchAll(/<section[^>]*class="[^"]*work-detail[^"]*"[^>]*>[\s\S]*?<\/section>/g)].map(m => m[0]);
+  assert.ok(panels.length >= 24, 'detail panels found');
+  for (const panel of panels) {
+    assert.match(
+      panel,
+      /<p class="detail-meta"><span class="detail-meta-label" data-i18n="detail\.updated">[^<]+<\/span> <time class="detail-updated" datetime="\d{4}-\d{2}-\d{2}">\d{4}-\d{2}-\d{2}<\/time><\/p>/,
+      'every detail panel carries a "latest version updated" line with a real date'
+    );
+    assert.match(
+      panel,
+      /<a class="submit-link" href="https:\/\/x\.com\/messages\/compose\?recipient_id=\d+" target="_blank" rel="noopener noreferrer">/,
+      'every detail panel links to the author DM box for submissions'
+    );
+  }
+});
+
+test('the action row is two columns and the panel can step to the previous or next work', async () => {
+  const html = await read('index.html');
+  const css = await read('styles/detail-card.css');
+  const js = await read('scripts/main.js');
+  assert.match(css, /grid-template-columns:\s*repeat\(2, minmax\(0, 1fr\)\)/, 'detail actions sit two per row');
+  assert.match(css, /\.detail-nav-btn\s*\{/, 'the previous / next buttons are styled like the other paper keys');
+  assert.match(js, /const switchWork = \(target, dir\) =>/, 'main.js can swap the open work for its neighbour');
+  assert.match(js, /const buildDetailNav = \(\) =>/, 'every detail panel gets the previous / next pair');
+  assert.match(js, /ArrowLeft/, 'arrow keys step between works while one is open');
+  assert.match(js, /detail-nav-btn\[data-nav=/, 'focus follows the same direction after a step');
+  assert.match(html, /<script defer src="\.\/scripts\/main\.js\?v=[^"]+"><\/script>/, 'main.js stays deferred and cache-versioned');
+  assert.match(html, /<link rel="stylesheet" href="\.\/styles\/detail-card\.css\?v=[^"]+" \/>/, 'detail-card.css stays cache-versioned');
+});

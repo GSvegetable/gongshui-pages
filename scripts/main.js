@@ -1468,6 +1468,7 @@ syncSearchUI();
   };
 
   const closeWork = () => {
+    if (switching) return;
     if (mode === 'closed' || mode === 'closing' || !current) return;
     window.siteFolderPicker?.close?.();
     window.siteNav?.close('work');
@@ -1479,7 +1480,7 @@ syncSearchUI();
   // 打开 / 放大还在动画途中就点按钮，也要接得住：从当前画面接着走。
   // 以前 mode !== 'open' 直接 return，点击等于被吞掉，要等动画走完再点才有反应。
   const toggleExpand = () => {
-    if (!current || mode === 'closed' || mode === 'closing') return;
+    if (switching || !current || mode === 'closed' || mode === 'closing') return;
     const work = current;
     const card = work.card;
     if (settled) unsettle();
@@ -1521,6 +1522,124 @@ syncSearchUI();
   const updateBookmarkBtn = () => {
     bookmarkBtn.setAttribute('aria-pressed', String(AppState.bookmarks.includes(AppState.activeWorkId)));
   };
+
+  /* ---------- 上一件 / 下一件 ----------
+     顺序就是画廊当下的顺序（每次刷新都重排过），首尾相接。
+     切换不重走「从网格飞出来」的入场弧线：旧卡片与旧面板先淡出，
+     新作品按打开态的版式直接摆好、再淡入，中间不留空档，也不会两张卡同时占位。 */
+  let switching = false;
+  const neighborOf = (work, step) => {
+    const i = works.indexOf(work);
+    if (i < 0 || !works.length) return null;
+    return works[(i + step + works.length) % works.length];
+  };
+
+  const switchWork = (target, dir) => {
+    if (!target || target === current || !current) return;
+    if (mode !== 'open' || expanded || switching || !target.panel) return;
+    const from = current;
+    const fromCard = from.card;
+    const to = target;
+    const toCard = to.card;
+    const ease = getEasing();
+    const outMs = Math.min(getDuration(), 200);
+
+    switching = true;
+    mode = 'opening';
+
+    const cardOut = fromCard.animate(
+      [{ opacity: 1, transform: 'scale(1)' }, { opacity: 0, transform: 'scale(.985)' }],
+      { duration: outMs, easing: ease, fill: 'forwards' }
+    );
+    const panelOut = from.panel.animate(
+      [{ opacity: 1, transform: 'translateY(0)' }, { opacity: 0, transform: 'translateY(16px)' }],
+      { duration: outMs, easing: ease, fill: 'forwards' }
+    );
+
+    Promise.allSettled([cardOut.finished, panelOut.finished]).then(() => {
+      if (current !== from) return;
+      cardOut.cancel();
+      panelOut.cancel();
+
+      // ① 旧作品退场：撤掉占位、卡片放回网格原位、构图回到首页裁切
+      if (from.ghost) { from.ghost.remove(); from.ghost = null; }
+      ['position', 'left', 'top', 'width', 'height'].forEach(p => fromCard.style.removeProperty(p));
+      fromCard.classList.remove('is-open', 'is-animating', 'is-closing', 'is-artwork-expanded');
+      setComposition(from, 'art');
+      if (compareOn) setCompareOn(false);
+
+      // ② 新作品进场：记下它原来的槽位，关闭时页面要回到「槽位落在视口中间」的位置
+      silenceWorkAudio(toCard);
+      AppState.activeWorkId = to.id;
+      updateBookmarkBtn();
+      setExpandControl(false);
+
+      if (to.ghost) { to.ghost.remove(); to.ghost = null; }
+      const slot = snapshot(toCard);
+      const center = Math.round((window.innerHeight - slot.height) / 2);
+      const slotDocTop = slot.top + window.scrollY;
+      const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      to.openViewTop = slot.top + clampNum(slotDocTop - center, 0, maxScroll) - window.scrollY;
+      to.ghost = makeGhost(toCard);
+      toCard.parentNode.insertBefore(to.ghost, toCard);
+
+      current = to;
+      setActivePanel(to);
+      setComposition(to, 'full');
+      if (to.panel) to.panel.scrollTop = 0;
+      toCard.classList.add('is-open');
+      applyBox(toCard, openBox());
+      positionDetailPanel();
+      settle();
+      mode = 'open';
+      switching = false;
+
+      toCard.animate(
+        [{ opacity: 0, transform: 'scale(.985)' }, { opacity: 1, transform: 'scale(1)' }],
+        { duration: getEnterDuration(), easing: ease }
+      );
+      // 焦点跟到新面板同方向的按钮上，连点就能一件一件往下翻
+      to.panel.querySelector('.detail-nav-btn[data-nav="' + dir + '"]')?.focus({ preventScroll: true });
+    });
+  };
+
+  // 每张详情面板末尾放一对「上一件 / 下一件」。文案用 data-i18n，跟着站点语言一起变。
+  const buildDetailNav = () => {
+    const items = [
+      ['prev', '←', 'nav.prev', '上一个'],
+      ['next', '→', 'nav.next', '下一个']
+    ];
+    works.forEach(work => {
+      const copy = work.panel?.querySelector('.detail-copy');
+      if (!copy) return;
+      const nav = document.createElement('div');
+      nav.className = 'detail-nav';
+      items.forEach(([dir, arrow, key, label]) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'detail-nav-btn';
+        btn.dataset.nav = dir;
+        const arrowEl = document.createElement('span');
+        arrowEl.className = 'detail-nav-arrow';
+        arrowEl.setAttribute('aria-hidden', 'true');
+        arrowEl.textContent = arrow;
+        const text = document.createElement('span');
+        text.dataset.i18n = key;
+        text.textContent = label;
+        if (dir === 'prev') btn.append(arrowEl, text); else btn.append(text, arrowEl);
+        nav.appendChild(btn);
+      });
+      nav.addEventListener('click', event => {
+        const btn = event.target.closest('.detail-nav-btn');
+        if (!btn) return;
+        event.stopPropagation();
+        const dir = btn.dataset.nav === 'prev' ? 'prev' : 'next';
+        switchWork(neighborOf(work, dir === 'prev' ? -1 : 1), dir);
+      });
+      copy.appendChild(nav);
+    });
+  };
+  buildDetailNav();
 
   /* ---------- 事件 ---------- */
   works.forEach(work => {
@@ -1653,6 +1772,16 @@ syncSearchUI();
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && (mode === 'open' || mode === 'opening' || mode === 'expanding')) {
       if (expanded) toggleExpand(); else closeWork();
+      return;
+    }
+    // ← → 翻到上一件 / 下一件
+    if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && mode === 'open' && !expanded && !switching) {
+      if (e.target instanceof Element && e.target.closest('input, textarea, select, [contenteditable]')) return;
+      const step = e.key === 'ArrowRight' ? 1 : -1;
+      const neighbor = neighborOf(current, step);
+      if (!neighbor) return;
+      e.preventDefault();
+      switchWork(neighbor, step > 0 ? 'next' : 'prev');
     }
   });
 
