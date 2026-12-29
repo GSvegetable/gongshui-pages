@@ -172,3 +172,19 @@ test('opening a work is a slower, curved move and the detail panel shares its cl
   assert.match(js, /const arcFrames = \(first, last\) =>/, 'the open move must follow an arc, not a straight line');
   assert.match(js, /\{ duration: getEnterDuration\(\), arc: true \}/, 'openWork must ask for the slower, arced move');
 });
+
+test('the copy-prompt button always has a prompt to copy', async () => {
+  const html = await read('index.html');
+  const js = await read('scripts/prompt-copy.js');
+  const ids = [...html.matchAll(/data-prompt-copy="([^"]+)"/g)].map(match => match[1]);
+  assert.ok(ids.length >= 1, 'at least one work should offer its prompt');
+  const missing = ids.filter(id => !js.includes(JSON.stringify(id)));
+  assert.deepEqual(missing, [], 'every copy-prompt button needs a prompt entry in scripts/prompt-copy.js');
+  assert.match(html, /<script defer src="\.\/scripts\/prompt-copy\.js\?v=[^"]+"><\/script>/,
+    'the prompt script must load deferred and with a cache version');
+  const block = (js.match(/BEGIN PROMPT DATA[\s\S]*?END PROMPT DATA/) || [])[0] || '';
+  assert.ok(block.length > 0, 'scripts/prompt-copy.js must keep its generated data block');
+  assert.ok(block.includes('1318.51'), 'the generated prompt block must carry the note table of the work');
+  assert.ok(block.includes('pixel-music-box:pattern:v1'), 'the generated prompt block must carry the storage key of the work');
+  assert.ok(!/https?:\/\//.test(block), 'the prompt text itself must not carry links');
+});

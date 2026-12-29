@@ -1,3 +1,17 @@
+## v2.40.0（2026-12-29）
+
+### Added
+- 作品详情面板新增「复制提示词」按钮（虚线边纸块，`.prompt-link`）：复制这件作品的 AI 提示词，粘给自己的 AI 就能做出同款。当前只有像素八音盒有提示词，其余作品按钮待逐件补齐。
+- 新增 `scripts/prompt-copy.js`：提示词文本由作品仓库的 `projects/pixel-music-box/prompt.zh.txt` / `prompt.en.txt` 生成（`scripts/build_prompt.py`），站点与仓库不会漂移；剪贴板在非安全上下文（file://、老浏览器）降级为隐藏 textarea + `execCommand`。
+- 提示词正文提供中文版与英文版；站点语言为日文时回落到英文版。
+
+### Changed
+- 缓存版本：`detail-card.css?v=1.4.0`、`home-page.js?v=1.12.0`。
+
+### Validation
+- 站点 `node --test tests/*.test.mjs` 全过。
+- 作品仓库 `node scripts/quality-gate.mjs` 全过；像素八音盒冒烟测试全过。
+
 ## v2.39.0（2026-12-29）
 
 ### Added
