@@ -1,3 +1,11 @@
+## v2.43.3（2026-12-30）
+
+### Added
+- 冷焰详情面板新增「复制提示词」按钮（data-prompt-copy="coldfire"），对应 prompts/coldfire.json：中英文提示词按作品 2.6.0 源码重写（多文件交付、48×20 花瓣网格 + 0.009 薄壳与侧壁、花心为花托 + 子房 + 三裂柱头、88 根雄蕊、22.6 秒周期、逐层掉落 0.48 间隔与层间停顿、共享阵风、主控花瓣、粒子池 6400），由作品仓库 scripts/build_prompt.py 生成，中文约 1.9 万字符、英文约 2.8 万字符。
+
+### Validation
+- node --test 全部通过，含 site-integrity 的「复制提示词按钮必须有提示词可复制」用例；作品仓库 quality-gate / smoke / check_prompts 通过，冷焰无 warning。
+
 ## v2.43.2（2026-12-30）
 
 ### Changed
