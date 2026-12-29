@@ -1,3 +1,13 @@
+## v2.43.0（2026-12-29）
+
+### Added
+- 接入第 28 件作品「冷焰」（Cold Kindling，`coldfire`）：一朵由代码生成的白花——19 片花瓣、96 根雄蕊都是运行时现算的网格；花瓣逐片从花上揭起、飘走，燃烧前沿从瓣尖与一侧边缘向内吃，先炭化再烧穿成洞，碎成冷蓝色火星；约 24 秒一轮，烧完重新开放。
+- 首页新增 `coldfire` 卡片与详情面板（编号 28，英文 / 日文文案补齐，标签：植物 / 程序生成 / 枯萎 / WebGL）。
+- 作品仓库新增 `projects/coldfire/` 并进入发布工作流：`https://gsvegetable.github.io/gongshui-open-source/coldfire/`。
+
+### Validation
+- 站点 `node --test` 通过；作品仓库 `node scripts/quality-gate.mjs`、`node projects/coldfire/tests/smoke.mjs`、`python3 scripts/check_prompts.py` 通过。
+
 ## v2.42.0（2026-12-29）
 
 ### Added
