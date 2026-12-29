@@ -24,6 +24,7 @@ ALIASES = {
     "globe": "contributors-globe",
     "corridor": "bookmark-hall",
     "orbit-detail-panel": "pixel-orbit",
+    "dual-track-card-space-panel": "3-sy",
 }
 
 BUTTON = (

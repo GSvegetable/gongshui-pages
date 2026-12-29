@@ -176,7 +176,7 @@ test('opening a work is a slower, curved move and the detail panel shares its cl
 test('the copy-prompt button always has a prompt to copy', async () => {
   const html = await read('index.html');
   const ids = [...html.matchAll(/data-prompt-copy="([^"]+)"/g)].map(match => match[1]);
-  assert.ok(ids.length >= 12, 'most works should offer their prompt');
+  assert.ok(ids.length >= 24, 'most works should offer their prompt');
   const missing = [];
   for (const id of ids) {
     try {

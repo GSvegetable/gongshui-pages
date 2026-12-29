@@ -1,3 +1,13 @@
+## v2.42.0（2026-12-29）
+
+### Added
+- 「复制提示词」按钮补齐剩余 10 个作品面板：contributors-globe、bookmark-hall、3-sy（面板 id 为 dual-track-card-space-panel）、siri-glass、pixel-water-tracker、jungle-rally、valley-year、flower-bottle、dream-crossroad、chernobyl-corridor。现在 27 件作品中 26 件有按钮（像素昼夜开关在站点没有详情面板，提示词在作品仓库里）。
+- `prompts/<slug>.json` 补齐到 27 份。
+- `scripts/add_prompt_buttons.py` 增加 `dual-track-card-space-panel` → `3-sy` 的别名。
+
+### Validation
+- 站点 `node --test` 14/14；浏览器逐件点验 26/26 剪贴板内容与真源逐字相同。
+
 ## v2.41.0（2026-12-29）
 
 ### Added
