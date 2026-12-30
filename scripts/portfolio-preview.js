@@ -46,6 +46,8 @@
   // Set by the preview-activity section below; called when a mount becomes ready
   // so the render budget can immediately park works that are over quota.
   let activityRecompute = () => {};
+  // 打开作品时让其它预览立刻让路（不等下一帧扫描）。
+  let pauseAllExceptPreviews = () => {};
 
   const setMountState = (element, state, message) => {
     // Live embed events originate from the inner slot, while the loader and
@@ -75,6 +77,8 @@
       activityRecompute();
     }
   };
+  // 超时从「这件作品真正开始加载」那一刻算起。启动改成队列后，远处的卡片
+  // 可能排队十几秒才轮到；如果仍按进入视口计时，会把还在排队的作品误判成加载失败。
   const watchVisibleMount = (mount, onTimeout, delay = 15000) => {
     let started = false;
     const start = () => {
@@ -82,14 +86,13 @@
       started = true;
       loadingTimers.set(mount, window.setTimeout(onTimeout, delay));
     };
-    if (!('IntersectionObserver' in window)) { start(); return; }
-    const observer = new IntersectionObserver(entries => {
-      if (entries.some(entry => entry.isIntersecting)) {
-        start();
-        observer.disconnect();
-      }
-    }, { rootMargin: '180px' });
-    observer.observe(mount);
+    if (mount.querySelector('iframe[data-preview-booted], iframe[src], script[src*="gongshui-open-source"]')) {
+      start();
+      return;
+    }
+    const card = mount.closest('.preview-card');
+    if (!card) { start(); return; }
+    card.addEventListener('site:previewboot', start, { once: true });
   };
   const PREVIEW_ORIGIN = 'https://gsvegetable.github.io';
   const previewFrames = [...document.querySelectorAll('.preview-card .preview-mount iframe')];
@@ -593,6 +596,12 @@
     // paused right at "load" stays on a blank canvas until the visitor hovers it.
     const readyAt = new WeakMap();
     let graceTimer = 0;
+    // 滚动时所有预览先停帧（滚停 160ms 再恢复），滚动手感不再被 WebGL 画布拖住。
+    let scrollLock = false;
+    let scrollTimer = 0;
+    // 空闲旋转只在用户真正停下来一会儿之后才发生，不和滚动 / 操作抢帧。
+    let lastInteraction = performance.now();
+    const markInteraction = () => { lastInteraction = performance.now(); };
 
     const isReady = card => {
       const mount = card.querySelector('.preview-mount');
@@ -631,16 +640,20 @@
       let active;
       if (busy.length) {
         active = new Set(busy);
+      } else if (scrollLock) {
+        active = new Set();
       } else if (wanted.length > budget && rotation) {
         const start = rotation % wanted.length;
         active = new Set(wanted.slice(start).concat(wanted.slice(0, start)).slice(0, budget));
       } else {
         active = new Set(wanted.slice(0, budget));
       }
+      const quiet = busy.length > 0 || scrollLock;
       previewCards.forEach(card => {
         const hide = !inViewport.get(card) && !isAnimating(card) && card !== promoted;
         // Works that have not finished their ready handshake are left alone until then.
-        const freeze = !active.has(card) && isReady(card) && warmEnough(card);
+        // 打开作品或正在滚动时，已经就绪的作品立刻停，不必再等 800ms 预热。
+        const freeze = !active.has(card) && isReady(card) && (quiet || warmEnough(card));
         const paused = hide || freeze;
         card.classList.toggle('site-preview-paused', hide);
         card.classList.toggle('site-preview-frozen', freeze);
@@ -678,7 +691,7 @@
           sampleStart = now;
           // A hidden tab wakes up with one long gap, and frames drawn while a work is
           // open say nothing about the gallery: only judge the idle gallery.
-          if (elapsed < 3000 && now > settleUntil && !previewCards.some(isAnimating)) {
+          if (elapsed < 3000 && now > settleUntil && !previewCards.some(isAnimating) && !scrollLock) {
             if (fps < 40) {
               fastStreak = 0;
               slowStreak++;
@@ -709,7 +722,8 @@
       if (rotateTimer) return;
       rotateTimer = window.setTimeout(() => {
         rotateTimer = 0;
-        if (!document.hidden && !promoted && !previewCards.some(isAnimating)) {
+        if (!document.hidden && !promoted && !scrollLock && !previewCards.some(isAnimating)
+            && performance.now() - lastInteraction > 6000) {
           rotation = (rotation + 1) % 1000000;
           scheduleRecompute();
         }
@@ -746,9 +760,53 @@
       const card = event.target.closest?.('.preview-card');
       if (card) promote(card);
     }, true);
+
+    // 滚动期间停掉所有预览帧；手停下来 160ms 再按当前能见范围恢复。
+    window.addEventListener('scroll', () => {
+      markInteraction();
+      if (!scrollLock) {
+        scrollLock = true;
+        scheduleRecompute();
+      }
+      clearTimeout(scrollTimer);
+      scrollTimer = window.setTimeout(() => {
+        scrollLock = false;
+        scheduleRecompute();
+      }, 160);
+    }, { passive: true });
+    ['pointerdown', 'pointermove', 'touchstart', 'wheel', 'keydown'].forEach(type => {
+      window.addEventListener(type, markInteraction, { passive: true });
+    });
+
+    // 卡片里的 iframe（尤其是嵌入脚本后建的）晚于暂停状态才载入时，补发一次 pause。
+    document.addEventListener('load', event => {
+      const frame = event.target;
+      if (!frame || frame.tagName !== 'IFRAME') return;
+      const card = frame.closest?.('.preview-card');
+      if (!card || pausedNow.get(card) !== true) return;
+      if (frame.contentDocument?.location?.href === 'about:blank') return;
+      try {
+        frame.contentWindow?.postMessage({ type: 'gongshui:embed:pause' }, PREVIEW_ORIGIN);
+      } catch (_) {}
+    }, true);
+
+    // 打开作品的一瞬间就把其它已就绪的作品按下去，不等 class 变化触发的下一帧。
+    pauseAllExceptPreviews = keepCard => {
+      previewCards.forEach(card => {
+        if (card === keepCard || !isReady(card)) return;
+        if (pausedNow.get(card) === true) return;
+        pausedNow.set(card, true);
+        postPreviewActivity(card, true);
+      });
+    };
+
     scheduleRecompute();
     armRotation();
   }
+
+  window.sitePreviewActivity = {
+    pauseAllExcept: card => pauseAllExceptPreviews(card)
+  };
 
   initArtworkLoading();
   // Re-ping in case an eager iframe finished before this script installed its listener.

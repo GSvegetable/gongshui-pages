@@ -31,6 +31,18 @@ const silenceWorkAudio = keepCard => {
   works.forEach(work => { if (work.card !== keepCard) postWorkSilence(work.card); });
 };
 
+/* 打开作品时：这一件优先启动，后台预览队列暂停，
+   其它已经就绪的预览立刻停帧 —— 打开动画和作品体验不再和十几张卡抢 GPU / 网络。 */
+const focusOnWork = work => {
+  if (!work) return;
+  window.sitePreviewBoot?.bootNow?.(work.card);
+  window.sitePreviewBoot?.hold?.(true);
+  window.sitePreviewActivity?.pauseAllExcept?.(work.card);
+};
+const releaseWorkFocus = () => {
+  window.sitePreviewBoot?.hold?.(false);
+};
+
 const AppState = {
   currentTab: 'home', // 'home' | 'bookmarks'
   searchQuery: '',
@@ -1427,6 +1439,7 @@ syncSearchUI();
 
     // 只留下将要打开的这一件：其它作品全部静音（它们本来也会被暂停）。
     silenceWorkAudio(card);
+    focusOnWork(work);
 
     current = work;
     mode = 'opening';
@@ -1481,6 +1494,7 @@ syncSearchUI();
     current = null;
     expanded = false;
     settled = false;
+    releaseWorkFocus();
     compareOn = false;
     selectedView = null;
     if (workExtras) workExtras.hidden = true;
@@ -1622,6 +1636,8 @@ syncSearchUI();
 
     switching = true;
     mode = 'opening';
+    // 下一件立刻开始加载，趁旧作品 200ms 淡出的空档把网络先占上
+    window.sitePreviewBoot?.bootNow?.(toCard);
 
     const cardOut = fromCard.animate(
       [{ opacity: 1, transform: 'scale(1)' }, { opacity: 0, transform: 'scale(.985)' }],
@@ -1636,6 +1652,9 @@ syncSearchUI();
       if (current !== from) return;
       cardOut.cancel();
       panelOut.cancel();
+
+      // ② 新作品优先启动，其它预览继续让路（队列保持暂停，直到关闭作品）
+      focusOnWork(to);
 
       // ① 旧作品退场：撤掉占位、卡片放回网格原位、构图回到首页裁切
       if (from.ghost) { from.ghost.remove(); from.ghost = null; }

@@ -154,6 +154,24 @@ test('removed dead scripts are no longer referenced', async () => {
   assert.deepEqual(stale, []);
 });
 
+test('preview boot is a limited queue and opening a work parks the rest', async () => {
+  const boot = await read('scripts/preview-boot.js');
+  const main = await read('scripts/main.js');
+  const pp = await read('scripts/portfolio-preview.js');
+  assert.match(boot, /const MAX_CONCURRENT = coarse \? 1 : 2/, 'previews start one or two at a time, never the whole gallery');
+  assert.match(boot, /window\.sitePreviewBoot = /, 'the boot queue exposes a small control surface');
+  assert.match(boot, /hold\(value\)/, 'the queue can be held while a work is open');
+  assert.match(boot, /site:previewboot/, 'cards announce when they actually start loading');
+  assert.match(boot, /frame\.loading = 'eager'/, 'queued off-screen previews are not deferred again by native lazy loading');
+  assert.match(main, /window\.sitePreviewBoot\?\.hold\?\.\(true\)/, 'opening a work holds the background boot queue');
+  assert.match(main, /window\.sitePreviewActivity\?\.pauseAllExcept\?\./, 'opening a work pauses every other preview immediately');
+  assert.match(main, /window\.sitePreviewBoot\?\.bootNow\?\.\(toCard\)/, 'switching to the next work prioritises its boot');
+  assert.match(pp, /scrollLock/, 'scrolling parks preview frames');
+  assert.match(pp, /pauseAllExceptPreviews/, 'the host can park previews before the next frame');
+  assert.match(pp, /window\.sitePreviewActivity = /, 'the pause API is exposed to main.js');
+  assert.match(pp, /site:previewboot/, 'loading timeouts start when a preview actually starts loading');
+});
+
 test('the render cap is a ceiling, not a floor: it never walks back up to every work', async () => {
   const js = await read('scripts/portfolio-preview.js');
   assert.match(js, /const MAX_ACTIVE = /, 'the number of works allowed to render at once must be a constant');
