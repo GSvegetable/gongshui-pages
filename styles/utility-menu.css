@@ -1,0 +1,109 @@
+/* ==========================================================================
+   utility-menu.css — 右上角「布局与排序」下拉菜单
+   --------------------------------------------------------------------------
+   点网格方块展开：排序方法 / 布局列数 / 投稿作品入口。
+   米纸底、3px 纯黑边、硬投影，跟站内马里奥方块同一套；选中的那一项是金块。
+   ========================================================================== */
+
+.utility-menu {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  z-index: 121;
+  width: 264px;
+  padding: 12px 14px 14px;
+  background: #f4ecd9;
+  color: #211d15;
+  border: 3px solid #080808;
+  border-radius: 3px;
+  box-shadow: 5px 6px 0 #000;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  animation: utility-menu-in .16s ease-out;
+}
+.utility-menu[hidden] { display: none; }
+@keyframes utility-menu-in {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .utility-menu { animation: none; } }
+
+.utility-menu-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 0 0 8px;
+  color: #8a7a5c;
+  font: 900 10px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+}
+.utility-menu-title:not(:first-child) {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 2px solid #211d15;
+}
+.utility-menu-title em {
+  font-style: normal;
+  font-size: 9px;
+  letter-spacing: 1.4px;
+}
+
+.utility-menu-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.utility-option {
+  min-height: 34px;
+  padding: 0 8px;
+  border: 2px solid #080808;
+  border-radius: 2px;
+  background: #efe6d2;
+  color: #211d15;
+  box-shadow: 2px 3px 0 #000;
+  font: 900 10px/1.2 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  letter-spacing: .2px;
+  cursor: pointer;
+  transition: transform .1s, box-shadow .1s, background .15s;
+}
+.utility-option:hover {
+  transform: translate(1px, 2px);
+  box-shadow: 1px 1px 0 #000;
+  background: #ffd36a;
+}
+.utility-option:active {
+  transform: translate(2px, 3px);
+  box-shadow: none;
+}
+.utility-option:focus-visible {
+  outline: 3px solid #f4bd3c;
+  outline-offset: 2px;
+}
+.utility-option.is-active {
+  background: #f4bd3c;
+  color: #1b160e;
+}
+
+.utility-menu-submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  margin-top: 14px;
+  padding: 0 12px;
+  border: 3px dashed #080808;
+  border-radius: 3px;
+  background: transparent;
+  color: #211d15;
+  font: 900 11px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  letter-spacing: .4px;
+  text-decoration: none;
+  transition: background .15s, transform .1s;
+}
+.utility-menu-submit:hover { background: #ffd36a; }
+.utility-menu-submit:active { transform: translate(2px, 3px); }
+
+@media (max-width: 600px) {
+  .utility-menu { top: calc(100% + 9px); width: 246px; padding: 12px; }
+}

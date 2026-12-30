@@ -207,7 +207,7 @@ html.search-collapsed .search-status { opacity: 0; }
 
 /* ---------- 页面基础布局 ---------- */
 main { min-height: calc(100vh + 420px); padding: 94px 24px 180px; }
-.grid { display:grid; grid-template-columns:repeat(var(--gallery-columns, 1), minmax(0,1fr)); gap:24px; padding-left:0; }
+.grid { position:relative; display:grid; grid-template-columns:repeat(var(--gallery-columns, 1), minmax(0,1fr)); gap:24px; padding-left:0; }
 
 /* 卡片：缩略态。外框收紧，给作品画面更多空间。 */
 .preview-card {
@@ -224,6 +224,8 @@ main { min-height: calc(100vh + 420px); padding: 94px 24px 180px; }
   overscroll-behavior: auto;
 }
 .preview-card.hidden { display: none !important; }
+/* 搜索过滤时正在滑出的卡片：脱离网格占位，剩下的卡片才能真正往上收。 */
+.preview-card.is-leaving { position: absolute; z-index: 1; margin: 0 !important; pointer-events: none; }
 .preview-card:focus-visible { outline: 3px solid #f5bd32; outline-offset: 6px; }
 
 /* 展开时留在原地占位的"影子卡片"（JS 克隆出来的，布局和真卡片完全一样） */

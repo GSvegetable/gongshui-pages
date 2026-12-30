@@ -264,19 +264,102 @@ const searchDescOf = card => {
   return panel?.querySelector('.detail-description')?.textContent || '';
 };
 
+/* 搜索过渡：没命中的卡片留在原地（absolute）往下滑出屏幕再隐藏，
+   新命中的卡片从屏幕下方滑上来落进网格。用 Web Animations + CSS 类，
+   不改 DOM 节点，卡片里的 iframe 不会重载。 */
+const leavingAnimations = new Map();
+const clearLeavingStyle = item => {
+  item.classList.remove('is-leaving');
+  item.style.left = '';
+  item.style.top = '';
+  item.style.width = '';
+  item.style.height = '';
+};
+
 const renderGallery = () => {
   // The site is a single portfolio page; the old bookmarks tab is no longer navigable.
   AppState.currentTab = 'home';
   document.body.classList.remove('is-bookmarks');
   const query = norm(AppState.searchQuery);
+  const reducedMotion = !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  const grid = document.getElementById('works');
+  const gridRect = grid?.getBoundingClientRect();
+  const leaving = [];
+  const entering = [];
   let visibleWorks = 0;
+
   galleryCards.forEach(item => {
     const searchMatch = query
       ? (fuzzyMatch(searchTextOf(item), query) || norm(searchDescOf(item)).includes(query))
       : true;
-    item.classList.toggle('hidden', !searchMatch);
-    if (searchMatch) visibleWorks++;
+    const wasHidden = item.classList.contains('hidden');
+    const wasLeaving = item.classList.contains('is-leaving');
+    if (searchMatch) {
+      if (wasLeaving) {
+        // 搜索词又改回来了：停下下滑动画，把卡片拉回网格原位。
+        leavingAnimations.get(item)?.cancel();
+        leavingAnimations.delete(item);
+        clearLeavingStyle(item);
+      } else if (wasHidden) {
+        item.classList.remove('hidden');
+        if (!reducedMotion) entering.push(item);
+      }
+      visibleWorks++;
+    } else if (!wasHidden && !wasLeaving) {
+      if (reducedMotion) item.classList.add('hidden');
+      else leaving.push(item);
+    }
   });
+
+  if (leaving.length && grid && gridRect) {
+    const gridStyle = getComputedStyle(grid);
+    const borderLeft = parseFloat(gridStyle.borderLeftWidth) || 0;
+    const borderTop = parseFloat(gridStyle.borderTopWidth) || 0;
+    leaving.forEach(item => {
+      const rect = item.getBoundingClientRect();
+      item.style.left = (rect.left - gridRect.left - borderLeft) + 'px';
+      item.style.top = (rect.top - gridRect.top - borderTop) + 'px';
+      item.style.width = rect.width + 'px';
+      item.style.height = rect.height + 'px';
+      item.classList.add('is-leaving');
+      const distance = Math.max(180, window.innerHeight - rect.top + 60);
+      const anim = item.animate(
+        [
+          { transform: 'translateY(0)', opacity: 1 },
+          { transform: 'translateY(' + distance + 'px)', opacity: 0 }
+        ],
+        { duration: 360, easing: 'cubic-bezier(.4, 0, .6, 1)' }
+      );
+      leavingAnimations.set(item, anim);
+      const settle = () => {
+        if (leavingAnimations.get(item) !== anim) return;
+        leavingAnimations.delete(item);
+        clearLeavingStyle(item);
+        item.classList.add('hidden');
+      };
+      anim.addEventListener('finish', settle);
+      anim.addEventListener('cancel', () => {
+        if (leavingAnimations.get(item) === anim) leavingAnimations.delete(item);
+      });
+    });
+  }
+
+  if (entering.length) {
+    requestAnimationFrame(() => {
+      entering.forEach(item => {
+        if (!item.isConnected || item.classList.contains('hidden')) return;
+        const rect = item.getBoundingClientRect();
+        const distance = Math.max(160, window.innerHeight - rect.top + 24);
+        item.animate(
+          [
+            { transform: 'translateY(' + distance + 'px)', opacity: 0 },
+            { transform: 'none', opacity: 1 }
+          ],
+          { duration: 420, easing: 'cubic-bezier(.22, .8, .2, 1)' }
+        );
+      });
+    });
+  }
 
   if (!visibleWorks) {
     emptyDesc.textContent = query
@@ -622,12 +705,7 @@ syncSearchUI();
   };
 
   const syncButton = () => {
-    const moreColumns = mode === 'more';
-    button.setAttribute('aria-pressed', String(moreColumns));
-    const label = window.siteI18n?.t(moreColumns ? 'layout.toggle.auto' : 'layout.toggle.two')
-      || (moreColumns ? '恢复默认排列' : '增加一列布局');
-    button.setAttribute('aria-label', label);
-    button.title = label;
+    button.dataset.layoutMode = mode;
   };
 
   const tapFeedback = () => {
@@ -659,6 +737,7 @@ syncSearchUI();
     mode = normalized;
     applyColumns();
     syncButton();
+    document.dispatchEvent(new CustomEvent('site:layoutchange', { detail: { layout: mode } }));
 
     requestAnimationFrame(() => {
       if (reducedMotion()) return;
@@ -736,14 +815,11 @@ syncSearchUI();
   window.visualViewport?.addEventListener('resize', scheduleResize, { passive: true });
   window.addEventListener('orientationchange', scheduleResize, { passive: true });
 
-  button.addEventListener('click', () => {
-    tapFeedback();
-    setLayout(mode === 'more' ? 'auto' : 'more');
-  });
   window.siteGalleryLayout = {
     get: () => mode,
     set: (next, options = {}) => setLayout(next, options),
-    refresh: scheduleResize
+    refresh: scheduleResize,
+    tap: tapFeedback
   };
 })();
 /* =========================================================
@@ -1603,79 +1679,106 @@ syncSearchUI();
     });
   };
 
-  // 每张详情面板末尾放一对「上一件 / 下一件」。文案用 data-i18n，跟着站点语言一起变。
+  /* ---------- 详情面板的六个像素按钮 ----------
+     参考「像素按钮组」：16×16 像素图标 + 像素缺角边框（四条 4px 阴影）+ 3u 厚底投影。
+     这里只把图标塞进现有的 a / button 里（按钮结构和 data-i18n 文案都不动），
+     排版（整行金块 / 两列 / 整行虚线）全交给 detail-card.css 的 grid order。 */
+  const PIXEL = {
+    K: '#1a1712', W: '#fffdf4', Y: '#ffc21c', B: '#6c8cff', L: '#b9c8ff', R: '#e8605a', T: '#c98b52'
+  };
+  const ARROW_LEFT = [
+    [7, 1, 2, 14, 'K'], [5, 3, 2, 10, 'K'], [3, 5, 2, 6, 'K'], [1, 7, 2, 2, 'K'],
+    [9, 5, 6, 6, 'K'], [7, 3, 1, 10, 'B'], [5, 5, 2, 6, 'B'], [3, 7, 2, 2, 'B'],
+    [8, 6, 6, 4, 'B'], [7, 3, 1, 2, 'L'], [5, 5, 2, 1, 'L'], [3, 7, 2, 1, 'L'], [8, 6, 6, 1, 'L']
+  ];
+  const PIXEL_ICONS = {
+    prev: ARROW_LEFT,
+    next: ARROW_LEFT.map(([x, y, w, h, c]) => [16 - x - w, y, w, h, c]),
+    open: [
+      [2, 4, 2, 10, 'K'], [2, 4, 8, 2, 'K'], [2, 12, 10, 2, 'K'], [10, 10, 2, 4, 'K'],
+      [6, 11, 2, 2, 'B'], [8, 9, 2, 2, 'B'], [10, 7, 2, 2, 'B'], [12, 5, 2, 2, 'B'],
+      [9, 2, 7, 2, 'K'], [14, 2, 2, 7, 'K'],
+      [10, 3, 4, 1, 'W'], [13, 3, 1, 4, 'L']
+    ],
+    copy: [
+      [2, 2, 12, 14, 'K'], [3, 3, 10, 12, 'T'], [4, 4, 8, 10, 'W'], [5, 0, 6, 4, 'K'], [6, 1, 4, 2, 'Y'],
+      [5, 6, 6, 1, 'K'], [5, 8, 4, 1, 'K'], [5, 10, 6, 1, 'K'], [4, 13, 8, 1, 'L']
+    ],
+    done: [
+      [1, 7, 3, 3, 'K'], [3, 9, 3, 3, 'K'], [5, 11, 3, 3, 'K'], [7, 9, 3, 3, 'K'],
+      [9, 7, 3, 3, 'K'], [11, 5, 3, 3, 'K'], [13, 3, 3, 3, 'K']
+    ],
+    source: [
+      [4, 4, 2, 1, 'K'], [3, 5, 2, 1, 'K'], [2, 6, 2, 1, 'K'], [1, 7, 2, 2, 'K'], [2, 9, 2, 1, 'K'],
+      [3, 10, 2, 1, 'K'], [4, 11, 2, 1, 'K'],
+      [10, 4, 2, 1, 'K'], [11, 5, 2, 1, 'K'], [12, 6, 2, 1, 'K'], [13, 7, 2, 2, 'K'], [12, 9, 2, 1, 'K'],
+      [11, 10, 2, 1, 'K'], [10, 11, 2, 1, 'K'],
+      [8, 2, 2, 3, 'R'], [7, 5, 2, 3, 'R'], [7, 8, 2, 3, 'R'], [6, 11, 2, 3, 'R']
+    ],
+    submit: [
+      [0, 3, 16, 11, 'K'], [1, 4, 14, 9, 'W'], [1, 4, 2, 1, 'L'], [2, 5, 2, 1, 'K'], [4, 6, 2, 1, 'K'],
+      [6, 7, 4, 1, 'K'], [10, 6, 2, 1, 'K'], [12, 5, 2, 1, 'K'], [1, 12, 14, 1, 'L'], [6, 7, 1, 3, 'K'],
+      [9, 7, 1, 3, 'K'], [7, 7, 2, 4, 'R'], [6, 8, 4, 2, 'R']
+    ]
+  };
+  const pixelIconSvg = name => '<svg class="detail-ico detail-ico--' + name + '" viewBox="0 0 16 16" aria-hidden="true" focusable="false">'
+    + (PIXEL_ICONS[name] || []).map(([x, y, w, h, c]) => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="' + PIXEL[c] + '"/>').join('')
+    + '</svg>';
+
+  const decorateDetailButtons = () => {
+    works.forEach(work => {
+      const actions = work.panel?.querySelector('.detail-actions');
+      if (!actions) return;
+      actions.querySelectorAll('.project-link').forEach(el => el.insertAdjacentHTML('afterbegin', pixelIconSvg('open')));
+      actions.querySelectorAll('.prompt-link').forEach(el => el.insertAdjacentHTML('afterbegin', pixelIconSvg('copy') + pixelIconSvg('done')));
+      actions.querySelectorAll('.creator-link').forEach(el => el.insertAdjacentHTML('afterbegin', pixelIconSvg('source')));
+      actions.querySelectorAll('.submit-link').forEach(el => el.insertAdjacentHTML('afterbegin', pixelIconSvg('submit')));
+    });
+  };
+
+  // 每张详情面板里放一对「上一件 / 下一件」，跟其它动作同处一个像素按钮组。
   const buildDetailNav = () => {
     const items = [
-      ['prev', '←', 'nav.prev', '上一个'],
-      ['next', '→', 'nav.next', '下一个']
+      ['prev', 'nav.prev', '上一个'],
+      ['next', 'nav.next', '下一个']
     ];
     works.forEach(work => {
-      const copy = work.panel?.querySelector('.detail-copy');
-      if (!copy) return;
-      const nav = document.createElement('div');
-      nav.className = 'detail-nav';
-      items.forEach(([dir, arrow, key, label]) => {
+      const actions = work.panel?.querySelector('.detail-actions');
+      if (!actions) return;
+      items.forEach(([dir, key, label]) => {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'detail-nav-btn';
         btn.dataset.nav = dir;
-        const arrowEl = document.createElement('span');
-        arrowEl.className = 'detail-nav-arrow';
-        arrowEl.setAttribute('aria-hidden', 'true');
-        arrowEl.textContent = arrow;
-        const text = document.createElement('span');
-        text.dataset.i18n = key;
-        text.textContent = label;
-        if (dir === 'prev') btn.append(arrowEl, text); else btn.append(text, arrowEl);
-        nav.appendChild(btn);
+        btn.innerHTML = pixelIconSvg(dir) + '<span class="detail-ico-label" data-i18n="' + key + '">' + label + '</span>';
+        btn.addEventListener('click', event => {
+          event.stopPropagation();
+          switchWork(neighborOf(work, dir === 'prev' ? -1 : 1), dir);
+        });
+        actions.appendChild(btn);
       });
-      nav.addEventListener('click', event => {
-        const btn = event.target.closest('.detail-nav-btn');
-        if (!btn) return;
-        event.stopPropagation();
-        const dir = btn.dataset.nav === 'prev' ? 'prev' : 'next';
-        switchWork(neighborOf(work, dir === 'prev' ? -1 : 1), dir);
-      });
-      copy.appendChild(nav);
     });
   };
+  decorateDetailButtons();
   buildDetailNav();
 
-  /* ---------- 排序：更新时间 / 源码行数 ----------
-     默认是每次刷新随机（shuffle-works.js）。点排序条才接管顺序：
-     用 CSS order 重排网格、不动 DOM 节点 —— 卡片里的 iframe 一旦被搬走就会重载。
-     顺序同时写回 works 数组，所以「上一件 / 下一件」翻的也是排好序的这一列。 */
-  const sortBar = document.getElementById('sort-bar');
-  const sortState = { key: null, dir: 'desc' };
-  const SORT_LABELS = {
-    updated: { desc: ['sort.updated.desc', '最近更新'], asc: ['sort.updated.asc', '最早更新'] },
-    size: { desc: ['sort.size.desc', '源码最多'], asc: ['sort.size.asc', '源码最少'] }
+  /* ---------- 排序：菜单里的五种排法 ----------
+     默认是每次刷新随机（shuffle-works.js）。选排序时用 CSS order 重排网格、不动 DOM 节点 ——
+     卡片里的 iframe 一旦被搬走就会重载。顺序同时写回 works 数组，
+     所以「上一件 / 下一件」翻的也是排好序的这一列。 */
+  const sortState = { option: 'random', key: null, dir: 'desc' };
+  const SORT_OPTIONS = {
+    'random': null,
+    'updated-desc': ['updated', 'desc'],
+    'updated-asc': ['updated', 'asc'],
+    'size-desc': ['size', 'desc'],
+    'size-asc': ['size', 'asc']
   };
   const sortValueOf = (work, key) => key === 'updated'
     ? (work.panel?.querySelector('.detail-updated')?.getAttribute('datetime') || '')
     : (parseInt(work.card.dataset.lines, 10) || 0);
 
-  const refreshSortLabels = () => {
-    if (!sortBar) return;
-    sortBar.querySelectorAll('.sort-btn').forEach(btn => {
-      const key = btn.dataset.sort;
-      if (!SORT_LABELS[key]) return;
-      const active = sortState.key === key;
-      const pair = SORT_LABELS[key][active ? sortState.dir : 'desc'];
-      const label = btn.querySelector('.sort-btn-text');
-      if (label) label.textContent = tr(pair[0], pair[1]);
-      btn.classList.toggle('is-active', active);
-      btn.setAttribute('aria-pressed', String(active));
-    });
-  };
-
-  const applySort = (key, dir) => {
-    const sign = dir === 'asc' ? 1 : -1;
-    const ordered = [...works].sort((a, b) => {
-      const av = sortValueOf(a, key), bv = sortValueOf(b, key);
-      if (av === bv) return 0;
-      return (av > bv ? 1 : -1) * sign;
-    });
+  const reorderCards = ordered => {
     // 先量旧位置，再改 order，再量新位置 —— 然后让每张卡从旧位置滑到新位置。
     const firstRects = new Map(works.map(w => [w.card, w.card.getBoundingClientRect()]));
     ordered.forEach((work, index) => { work.card.style.order = String(index); });
@@ -1683,7 +1786,7 @@ syncSearchUI();
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     ordered.forEach(work => {
       const card = work.card;
-      if (card.classList.contains('hidden')) return;
+      if (card.classList.contains('hidden') || card.classList.contains('is-leaving')) return;
       const first = firstRects.get(card);
       const last = card.getBoundingClientRect();
       const dx = Math.round(first.left - last.left);
@@ -1696,20 +1799,99 @@ syncSearchUI();
     });
   };
 
-  if (sortBar) {
-    sortBar.addEventListener('click', event => {
-      const btn = event.target.closest('.sort-btn');
-      if (!btn) return;
-      event.stopPropagation();
-      const key = btn.dataset.sort;
-      if (!SORT_LABELS[key]) return;
-      if (sortState.key === key) sortState.dir = sortState.dir === 'desc' ? 'asc' : 'desc';
-      else { sortState.key = key; sortState.dir = 'desc'; }
-      applySort(sortState.key, sortState.dir);
-      refreshSortLabels();
+  const applySortOption = option => {
+    const spec = SORT_OPTIONS[option] || null;
+    sortState.option = option;
+    if (!spec) {
+      // 随机：Fisher–Yates 给每张卡一个随机 order（同样走动画，不刷新页面）
+      sortState.key = null;
+      sortState.dir = 'desc';
+      const shuffled = [...works];
+      for (let i = shuffled.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+      }
+      reorderCards(shuffled);
+      return;
+    }
+    sortState.key = spec[0];
+    sortState.dir = spec[1];
+    const sign = spec[1] === 'asc' ? 1 : -1;
+    const ordered = [...works].sort((a, b) => {
+      const av = sortValueOf(a, spec[0]), bv = sortValueOf(b, spec[0]);
+      if (av === bv) return 0;
+      return (av > bv ? 1 : -1) * sign;
     });
-    refreshSortLabels();
+    reorderCards(ordered);
+  };
+
+  /* ---------- 右上角「布局与排序」菜单 ---------- */
+  const menuButton = document.getElementById('layout-toggle');
+  const utilityMenu = document.getElementById('utility-menu');
+
+  const refreshUtilityMenu = () => {
+    if (!utilityMenu) return;
+    utilityMenu.querySelectorAll('[data-sort-option]').forEach(btn => {
+      const on = btn.dataset.sortOption === sortState.option;
+      btn.classList.toggle('is-active', on);
+      btn.setAttribute('aria-checked', String(on));
+    });
+    const layoutMode = window.siteGalleryLayout?.get?.() === 'more' ? 'more' : 'auto';
+    utilityMenu.querySelectorAll('[data-layout-option]').forEach(btn => {
+      const on = btn.dataset.layoutOption === layoutMode;
+      btn.classList.toggle('is-active', on);
+      btn.setAttribute('aria-checked', String(on));
+    });
+  };
+
+  const setUtilityMenuOpen = open => {
+    if (!utilityMenu || !menuButton) return;
+    if (utilityMenu.hidden === !open) return;
+    if (open) refreshUtilityMenu();
+    utilityMenu.hidden = !open;
+    menuButton.setAttribute('aria-expanded', String(open));
+    if (open) window.siteNav?.open('utility-menu', () => setUtilityMenuOpen(false));
+    else window.siteNav?.close('utility-menu');
+  };
+
+  if (menuButton && utilityMenu) {
+    menuButton.addEventListener('click', event => {
+      event.stopPropagation();
+      window.siteGalleryLayout?.tap?.();
+      setUtilityMenuOpen(utilityMenu.hidden);
+    });
+    utilityMenu.addEventListener('click', event => {
+      const sortBtn = event.target.closest('[data-sort-option]');
+      const layoutBtn = event.target.closest('[data-layout-option]');
+      if (sortBtn) {
+        applySortOption(sortBtn.dataset.sortOption);
+        refreshUtilityMenu();
+        setUtilityMenuOpen(false);
+        return;
+      }
+      if (layoutBtn) {
+        window.siteGalleryLayout?.set?.(layoutBtn.dataset.layoutOption);
+        refreshUtilityMenu();
+        setUtilityMenuOpen(false);
+        return;
+      }
+      if (event.target.closest('.utility-menu-submit')) setUtilityMenuOpen(false);
+    });
+    document.addEventListener('click', event => {
+      if (utilityMenu.hidden) return;
+      if (utilityMenu.contains(event.target) || menuButton.contains(event.target)) return;
+      setUtilityMenuOpen(false);
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key !== 'Escape' || utilityMenu.hidden) return;
+      setUtilityMenuOpen(false);
+      menuButton.focus();
+    });
+    document.addEventListener('site:layoutchange', refreshUtilityMenu);
+    refreshUtilityMenu();
   }
+
+  window.siteSort = { apply: applySortOption, state: () => Object.assign({}, sortState) };
 
   /* ---------- 事件 ---------- */
   works.forEach(work => {
@@ -1867,7 +2049,7 @@ syncSearchUI();
     syncSearchUI();
     setExpandControl(expanded);
     refreshRingLabels();
-    refreshSortLabels();
+    refreshUtilityMenu();
   });
 
   /* 尺寸变化要重新量一遍布局。resize 在拖窗口和手机地址栏收放时会连续触发，

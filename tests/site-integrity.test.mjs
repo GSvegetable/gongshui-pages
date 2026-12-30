@@ -256,26 +256,32 @@ test('the action row is two columns and the panel can step to the previous or ne
   assert.match(html, /<link rel="stylesheet" href="\.\/styles\/detail-card\.css\?v=[^"]+" \/>/, 'detail-card.css stays cache-versioned');
 });
 
-test('the sort bar orders the gallery by update date or source lines without touching the DOM', async () => {
+test('the utility menu orders the gallery and switches layout without touching the DOM', async () => {
   const html = await read('index.html');
   const js = await read('scripts/main.js');
-  const css = await read('styles/sort-bar.css');
+  const css = await read('styles/utility-menu.css');
   const i18n = await read('scripts/home-page.js');
-  assert.match(html, /<div class="sort-bar" id="sort-bar" role="group" aria-label="作品排序">/);
-  assert.match(html, /data-sort="updated"/, 'sorting by update date is offered');
-  assert.match(html, /data-sort="size"/, 'sorting by source size is offered');
-  assert.match(html, /<link rel="stylesheet" href="\.\/styles\/sort-bar\.css\?v=[^"]+" \/>/, 'sort-bar.css stays cache-versioned');
+  assert.match(html, /<div class="utility-menu" id="utility-menu" role="menu"/, 'the top-right button opens a dropdown menu');
+  assert.match(html, /aria-controls="utility-menu"/, 'the menu button points at its menu');
+  for (const key of ['random', 'updated-desc', 'updated-asc', 'size-desc', 'size-asc']) {
+    assert.ok(html.includes('data-sort-option="' + key + '"'), 'sort option ' + key + ' is offered');
+  }
+  for (const key of ['auto', 'more']) {
+    assert.ok(html.includes('data-layout-option="' + key + '"'), 'layout option ' + key + ' is offered');
+  }
+  assert.match(html, /class="utility-menu-submit"/, 'the menu links to the submission DM');
+  assert.match(html, /<link rel="stylesheet" href="\.\/styles\/utility-menu\.css\?v=[^"]+" \/>/, 'utility-menu.css stays cache-versioned');
   const cards = [...html.matchAll(/<article\b[^>]*data-id="([^"]+)"[^>]*data-lines="(\d+)"/g)];
   assert.equal(cards.length, 28, 'every work card carries its source line count');
   assert.ok(cards.every(([, , n]) => Number(n) > 0), 'every line count is a positive number');
-  const body = (js.match(/const applySort = \(key, dir\) => \{[\s\S]*?\n  \};/) || [''])[0];
-  assert.ok(body, 'main.js defines applySort');
+  const body = (js.match(/const reorderCards = ordered => \{[\s\S]*?\n  \};/) || [''])[0];
+  assert.ok(body, 'main.js defines reorderCards');
   assert.match(body, /style\.order/, 'cards are reordered with CSS order');
   assert.ok(!/appendChild|insertBefore|prepend/.test(body), 'sorting must not move DOM nodes: that would reload the work iframes');
   assert.match(js, /work\.panel\?\.querySelector\('\.detail-updated'\)/, 'the date sort reads the panel timestamp');
   assert.match(js, /dataset\.lines/, 'the size sort reads the line count baked into the card');
-  assert.match(css, /\.sort-btn\.is-active/);
-  for (const key of ['sort.updated.desc', 'sort.updated.asc', 'sort.size.desc', 'sort.size.asc']) {
+  assert.match(css, /\.utility-option\.is-active/);
+  for (const key of ['sort.random', 'sort.updated.desc', 'sort.updated.asc', 'sort.size.desc', 'sort.size.asc', 'menu.layout']) {
     assert.ok(i18n.includes("'" + key + "'"), key + ' must be translated');
   }
 });

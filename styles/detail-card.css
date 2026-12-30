@@ -206,134 +206,124 @@ body .work-detail .detail-meta .detail-updated {
   font-variant-numeric: tabular-nums;
 }
 
-/* ── 操作：一排两个，主操作是金块，次操作是纸块 ── */
+/* ── 操作：像素按钮组（6 键）──
+   出自「像素按钮组」参考稿：四块 4px 边阴影拼出缺角边框 + 3u 厚底投影 + 内高光 / 暗边，
+   按下去整块下沉 8px、底投影消失。排版：整行金块（打开作品）→
+   复制提示词 | 查看源代码 → 上一个 | 下一个 → 整行虚线的安静键（投稿作品）。 */
 body .work-detail .detail-actions {
+  --px-u: 4px;
+  --px-line: var(--dc-line);
+  --px-shade: #d3c4a2;
+  --px-face: var(--dc-paper);
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-  margin: 0;
-  padding: 0;
+  gap: 18px 12px;
+  margin: 2px 0 0;
+  padding: 6px 4px 8px;
   border: 0;
 }
-/* 没有提示词的作品只有三个动作：最后一个占满整行，不留一个空格子 */
-body .work-detail .detail-actions > :last-child:nth-child(odd) {
-  grid-column: 1 / -1;
-}
-body .work-detail .detail-actions a {
+body .work-detail .detail-actions > * {
+  --face: var(--px-face);
+  --low: var(--px-shade);
+  --face-hi: #fbf5e6;
+  position: relative;
   display: flex;
   align-items: center;
-  gap: 10px;
+  justify-content: center;
+  gap: 9px;
   min-width: 0;
-  min-height: 46px;
+  min-height: 58px;
   margin: 0;
-  padding: 0 14px;
-  border: 3px solid var(--dc-line);
-  border-radius: 3px;
-  box-shadow: 3px 4px 0 #000;
-  font: 900 12px/1 var(--dc-mono);
-  letter-spacing: .5px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 0;
+  background: var(--face);
+  color: var(--dc-ink);
+  box-shadow:
+    0 calc(-1 * var(--px-u)) var(--px-line),
+    0 var(--px-u) var(--px-line),
+    calc(-1 * var(--px-u)) 0 var(--px-line),
+    var(--px-u) 0 var(--px-line),
+    0 calc(var(--px-u) * 3) var(--px-line),
+    inset 0 calc(-1 * var(--px-u)) var(--low),
+    inset 0 var(--px-u) rgba(255, 255, 255, .55);
+  font: 900 12px/1.15 var(--dc-mono);
+  letter-spacing: .4px;
+  text-align: center;
   text-decoration: none;
   cursor: pointer;
-  transition: transform .1s, box-shadow .1s, background .15s;
+  transition: transform .08s ease-out, box-shadow .08s ease-out, background .15s;
 }
+body .work-detail .detail-actions > *:hover { background: var(--face-hi); }
+body .work-detail .detail-actions > *:active {
+  transform: translateY(8px);
+  box-shadow:
+    0 calc(-1 * var(--px-u)) var(--px-line),
+    0 var(--px-u) var(--px-line),
+    calc(-1 * var(--px-u)) 0 var(--px-line),
+    var(--px-u) 0 var(--px-line),
+    inset 0 var(--px-u) var(--low);
+}
+body .work-detail .detail-actions > *:focus-visible { outline: 3px solid var(--dc-gold); outline-offset: 3px; }
+
+/* 打开作品：整行金块，最高最显眼 */
 body .work-detail .detail-actions .project-link {
-  background: var(--dc-gold);
+  --face: var(--dc-gold);
+  --low: #c38e12;
+  --face-hi: var(--dc-gold-hi);
+  grid-column: 1 / -1;
+  order: 0;
+  min-height: 68px;
   color: var(--dc-gold-ink);
+  font-size: 14px;
+  letter-spacing: .8px;
 }
-body .work-detail .detail-actions .creator-link {
-  background: var(--dc-paper-2);
-  color: var(--dc-ink);
-}
-/* 投稿作品：跟标签同一套记号系统（# 是标签，@ 是投稿） */
-body .work-detail .detail-actions .submit-link {
-  background: var(--dc-paper-2);
-  color: var(--dc-ink);
-}
-body .work-detail .detail-actions .submit-link::before {
-  content: "@";
-  color: #a2701a;
-  font-weight: 900;
-}
-/* 复制提示词：虚线边表示「这是可以拿走的东西」，跟两个外链区分开 */
-body .work-detail .detail-actions .prompt-link {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-width: 0;
-  min-height: 46px;
-  margin: 0;
-  padding: 0 14px;
-  border: 3px dashed var(--dc-line);
-  border-radius: 3px;
-  background: var(--dc-paper);
-  color: var(--dc-ink);
-  font: 900 12px/1 var(--dc-mono);
-  letter-spacing: .5px;
-  text-align: left;
-  cursor: pointer;
-  box-shadow: 3px 4px 0 #000;
-  transition: transform .1s, box-shadow .1s, background .15s;
-}
-body .work-detail .detail-actions .prompt-link:hover { background: var(--dc-gold-hi); }
-body .work-detail .detail-actions .prompt-link:active {
-  transform: translate(3px, 4px);
-  box-shadow: none;
-}
+/* 复制提示词 / 查看源代码：纸片，左右各一 */
+body .work-detail .detail-actions .prompt-link { order: 1; }
+body .work-detail .detail-actions .creator-link { order: 2; }
 body .work-detail .detail-actions .prompt-link.is-done {
-  background: var(--dc-gold);
-  border-style: solid;
+  --face: var(--dc-gold);
+  --low: #c38e12;
+  --face-hi: var(--dc-gold-hi);
 }
-body .work-detail .detail-actions .link-arrow {
-  margin: 0 0 0 auto;
-  font-size: 15px;
-}
-body .work-detail .detail-actions a:hover {
-  transform: translate(1px, 2px);
-  box-shadow: 2px 2px 0 #000;
-}
-body .work-detail .detail-actions .project-link:hover { background: var(--dc-gold-hi); }
-body .work-detail .detail-actions a:active {
-  transform: translate(3px, 4px);
+/* 上一件 / 下一件 */
+body .work-detail .detail-actions .detail-nav-btn { order: 3; }
+body .work-detail .detail-actions .detail-nav-btn[data-nav="next"] { order: 4; }
+/* 投稿作品：整行安静键（虚线、透明底、不挂厚底投影） */
+body .work-detail .detail-actions .submit-link {
+  order: 5;
+  grid-column: 1 / -1;
+  min-height: 46px;
+  background: transparent;
+  border: var(--px-u) dashed var(--px-line);
   box-shadow: none;
+  font-size: 11px;
+}
+body .work-detail .detail-actions .submit-link:hover { background: rgba(244, 189, 60, .3); }
+body .work-detail .detail-actions .submit-link:active { transform: translateY(2px); box-shadow: none; }
+/* 没有提示词的那一件：查看源代码也占满整行，不留空格 */
+body .work-detail .detail-actions:not(:has(.prompt-link)) .creator-link {
+  grid-column: 1 / -1;
 }
 
-/* ── 上一件 / 下一件：同样两块方角按键，左右各一 ── */
-body .work-detail .detail-nav {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-  margin: 10px 0 0;
+/* 像素图标（16×16 网格） */
+body .work-detail .detail-actions .detail-ico {
+  display: block;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  image-rendering: pixelated;
+  shape-rendering: crispEdges;
+  pointer-events: none;
 }
-body .work-detail .detail-nav-btn {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-width: 0;
-  min-height: 46px;
-  margin: 0;
-  padding: 0 14px;
-  border: 3px solid var(--dc-line);
-  border-radius: 3px;
-  background: var(--dc-paper-2);
-  color: var(--dc-ink);
-  box-shadow: 3px 4px 0 #000;
-  font: 900 12px/1 var(--dc-mono);
-  letter-spacing: .5px;
-  text-align: left;
-  cursor: pointer;
-  transition: transform .1s, box-shadow .1s, background .15s;
-}
-body .work-detail .detail-nav-btn[data-nav="next"] { justify-content: flex-end; }
-body .work-detail .detail-nav-btn:hover {
-  transform: translate(1px, 2px);
-  box-shadow: 2px 2px 0 #000;
-  background: var(--dc-gold-hi);
-}
-body .work-detail .detail-nav-btn:active {
-  transform: translate(3px, 4px);
-  box-shadow: none;
-}
-body .work-detail .detail-nav-arrow { font-size: 14px; line-height: 1; }
+body .work-detail .detail-actions .project-link .detail-ico { width: 30px; height: 30px; }
+body .work-detail .detail-actions .submit-link .detail-ico { width: 20px; height: 20px; }
+body .work-detail .detail-actions .detail-ico--done { display: none; }
+body .work-detail .detail-actions .prompt-link.is-done .detail-ico--copy { display: none; }
+body .work-detail .detail-actions .prompt-link.is-done .detail-ico--done { display: block; }
+
+/* 外链 ↗ 文字箭头已由像素图标取代，不占位 */
+body .work-detail .detail-actions .link-arrow { display: none; }
 
 
 /* ── 介绍旁边的按钮：色调开关就放这儿 ──
@@ -447,17 +437,19 @@ body .work-detail .work-version-button.is-active {
   body .work-detail .detail-eyebrow { min-height: 40px; }
   body .work-detail .detail-copy h1 { font-size: clamp(19px, 2.2vw, 24px); }
   body .work-detail .detail-description { margin-bottom: 14px; font-size: 13px; line-height: 1.75; }
-  body .work-detail .detail-actions a { min-height: 42px; }
-  body .work-detail .detail-actions .prompt-link { min-height: 42px; }
-  body .work-detail .detail-nav-btn { min-height: 42px; }
+  body .work-detail .detail-actions { gap: 14px 10px; }
+  body .work-detail .detail-actions > * { min-height: 46px; }
+  body .work-detail .detail-actions .project-link { min-height: 54px; }
+  body .work-detail .detail-actions .submit-link { min-height: 40px; }
   body .work-detail .work-version-panel { margin-top: 16px; padding-top: 14px; }
 }
 
 @media (max-width: 380px) {
   body .work-detail { padding-inline: 14px; }
-  body .work-detail .detail-actions a { min-height: 44px; padding: 0 10px; gap: 6px; font-size: 11px; }
-  body .work-detail .detail-actions .prompt-link { min-height: 44px; padding: 0 10px; gap: 6px; font-size: 11px; }
-  body .work-detail .detail-nav-btn { min-height: 44px; padding: 0 10px; gap: 6px; font-size: 11px; }
+  body .work-detail .detail-actions { --px-u: 3px; gap: 15px 8px; padding-inline: 3px; }
+  body .work-detail .detail-actions > * { gap: 6px; padding: 0 6px; font-size: 11px; }
+  body .work-detail .detail-actions .detail-ico { width: 22px; height: 22px; }
+  body .work-detail .detail-actions .project-link .detail-ico { width: 26px; height: 26px; }
 }
 
 

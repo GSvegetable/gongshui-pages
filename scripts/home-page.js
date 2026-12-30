@@ -1,40 +1,5 @@
 (() => {
     /* =========================================================
-       设置面板：齿轮开合 — v3.3.24
-       ---------------------------------------------------------
-       v3.3.9 把中英文切换收进设置面板时只改了界面，漏掉了开合逻辑：
-       面板的 hidden 属性永远不会被移除，齿轮按钮点不动，
-       整个语言切换在生产环境不可达。这里补回开合行为。
-       ========================================================= */
-    const settingsToggle = document.getElementById('settings-toggle');
-    const settingsPanel = document.getElementById('settings-panel');
-
-    const setPanelOpen = open => {
-      if (!settingsPanel || !settingsToggle) return;
-      settingsPanel.hidden = !open;
-      settingsToggle.setAttribute('aria-expanded', String(open));
-      if (open) window.siteNav?.open('settings', () => setPanelOpen(false));
-      else window.siteNav?.close('settings');
-    };
-
-    if (settingsToggle && settingsPanel) {
-      settingsToggle.addEventListener('click', event => {
-        event.stopPropagation();
-        setPanelOpen(settingsPanel.hidden);
-      });
-      document.addEventListener('click', event => {
-        if (settingsPanel.hidden) return;
-        if (settingsPanel.contains(event.target) || settingsToggle.contains(event.target)) return;
-        setPanelOpen(false);
-      });
-      document.addEventListener('keydown', event => {
-        if (event.key !== 'Escape' || settingsPanel.hidden) return;
-        setPanelOpen(false);
-        settingsToggle.focus();
-      });
-    }
-
-    /* =========================================================
        中英文切换 — v3.3.24
        ---------------------------------------------------------
        旧实现用「选择器@属性」的扁平表：选择器一旦撞车就会互相覆盖
@@ -51,8 +16,11 @@
     const strings = {
       'nav.contributors': 'Contributors',
       'nav.settings': 'Settings',
+      'nav.layout': 'Layout & sort',
+      'menu.layout': 'Layout',
       'layout.toggle.two': 'Add one column',
-      'layout.toggle.auto': 'Restore default columns',
+      'layout.toggle.auto': 'Default columns',
+      'sort.random': 'Random',
       'nav.language': 'Switch language',
       'account.entry': 'Sign in / Sign up',
       'account.signout': 'Sign out',
@@ -355,7 +323,7 @@
 
     const japanese = {
       'nav.contributors':'クリエイター・貢献者',
-      'nav.settings':'設定','layout.toggle.two':'列を1つ増やす','layout.toggle.auto':'既定の列数に戻す',
+      'nav.settings':'設定','nav.layout':'レイアウトと並び替え','menu.layout':'レイアウト','layout.toggle.two':'列を1つ増やす','layout.toggle.auto':'既定の列数','sort.random':'ランダム',
       'nav.language':'言語を切り替え','account.entry':'ログイン / 新規登録','account.signout':'ログアウト',
       'settings.title':'設定','mario.home':'ホーム','mario.compass':'コンパス','mario.bookmarks':'ブックマーク',
       'search.placeholder':'作品を検索…','search.label':'作品を検索','empty.title':'該当する作品はありません',
@@ -482,9 +450,8 @@
 
     // [字符串 key, 目标选择器, 属性名(留空表示改文本)]
     const targets = [
-      ['nav.settings', '#settings-toggle', 'aria-label'],
-      ['layout.toggle.two', '#layout-toggle', 'aria-label'],
-      ['layout.toggle.two', '#layout-toggle', 'title'],
+      ['nav.layout', '#layout-toggle', 'aria-label'],
+      ['nav.layout', '#layout-toggle', 'title'],
       ['nav.language', '#language-toggle', 'aria-label'],
       ['account.entry', '#account-entry'],
       ['search.placeholder', '#search-input', 'placeholder'],
