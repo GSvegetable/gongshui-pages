@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="./styles/orbit-art.css?v=1.2.2" />
 
 
-  <link rel="stylesheet" href="./styles/portfolio-works.css?v=2.10.0" />
+  <link rel="stylesheet" href="./styles/portfolio-works.css?v=2.11.0" />
   <link rel="stylesheet" href="./styles/responsive.css?v=1.1.0" />
   <link rel="stylesheet" href="./styles/detail-card.css?v=1.6.0" />
   <link rel="stylesheet" href="./styles/utility-menu.css?v=1.0.0" />
@@ -64,6 +64,13 @@
   <main>
     <div id="bookmarks-view" hidden aria-label="收藏长廊"></div>
     <div class="grid" id="works">
+      <!-- 作品 30：糸守湖（固定第 1 位 · 占 2×2 格 · 不参与任何排序）：新海诚《你的名字》里的陨石坑湖，numpy 地形 + 程序化天空，Blender Cycles 渲染。 -->
+      <article class="preview-card portfolio-card itomori-lake-card is-featured" id="itomori-lake-card" data-id="itomori-lake" data-lines="1704" data-pinned="1" data-tags="糸守湖 你的名字 新海诚 陨石坑湖 火山口湖 湖 彗星 黄昏 程序生成 3D 风景 Blender Cycles" data-en="Itomori Lake" data-detail="itomori-lake-work-panel" tabindex="0" aria-label="打开糸守湖作品详情">
+        <div class="preview-mount portfolio-live-mount itomori-lake-mount">
+          <iframe class="portfolio-live-frame" data-ready-on-load data-src="https://gsvegetable.github.io/gongshui-open-source/itomori-lake/" title="糸守湖 · Itomori Lake 作品展示" loading="lazy" referrerpolicy="no-referrer" allow="fullscreen"></iframe>
+        </div>
+        <div class="card-info"><span class="card-title" data-i18n="card.itomori-lake">糸守湖</span></div>
+      </article>
       <!-- 作品 1 -->
       <article class="preview-card" id="lighthouse-card" data-id="pixel-daylight-switch" data-lines="2802" data-tags="像素风" data-en="Pixel Daylight Switch" data-detail="detail-panel" tabindex="0" aria-label="打开像素昼夜开关作品详情">
         <div class="preview-mount">
@@ -1147,7 +1154,31 @@
     </div>
   </section>
 
-    <div class="work-extras" id="work-extras" hidden>
+    <section class="work-detail portfolio-detail" id="itomori-lake-work-panel" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="detail-overview">
+      <div class="detail-copy">
+        <p class="detail-eyebrow" aria-hidden="true"></p>
+        <h1 data-i18n="detail.itomori-lake">糸守湖</h1>
+        <p class="english-title">ITOMORI LAKE</p>
+        <div class="detail-tags">
+          <span class="work-tag" data-i18n="tag.procedural">程序生成</span>
+          <span class="work-tag" data-i18n="tag.daynight">昼夜</span>
+          <span class="work-tag" data-i18n="tag.interaction">交互</span>
+          <span class="work-tag">Blender</span>
+          <span class="work-tag">Cycles</span>
+        </div>
+        <p class="detail-description" data-i18n="detail.itomori-lake.description">新海诚《你的名字》里那座陨石坑湖的程序化重建：一整圈火山口内壁围着一汪湖水，湖心一座小岛，东侧被冲开的缺口外是镇子、学校与稻田。地形是 numpy 算出的 960×960 高度场（湖面约 1.2 平方公里、最深处 92 米），天空是 4096×2048 的等距柱状贴图——云、太阳光晕和彗星都画在里面——最后交给 Blender 4.2 的 Cycles 光线追踪成黄昏、白昼和一张正交俯瞰图。拖动画面对比黄昏与白昼，或者切到俯瞰看看火山口的轮廓。</p>
+        <p class="detail-meta"><span class="detail-meta-label" data-i18n="detail.updated">最新版本更新于</span> <time class="detail-updated" datetime="2026-12-30">2026-12-30</time></p>
+        <div class="detail-actions">
+          <a class="project-link" href="https://gsvegetable.github.io/gongshui-open-source/itomori-lake/" target="_blank" rel="noopener noreferrer"><span data-i18n="action.open">打开作品</span> <span class="link-arrow">↗</span></a>
+          <a class="creator-link" href="https://github.com/GSvegetable/gongshui-open-source/tree/main/projects/itomori-lake" target="_blank" rel="noopener noreferrer"><span data-i18n="action.source">查看源代码</span> <span class="link-arrow">↗</span></a>
+          <a class="submit-link" href="https://x.com/messages/compose?recipient_id=1848236861174743040" target="_blank" rel="noopener noreferrer"><span data-i18n="action.submit">投稿作品</span> <span class="link-arrow">↗</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="work-extras" id="work-extras" hidden>
     <div class="compare-control" id="compare-control">
       <button class="compare-toggle" id="compare-toggle" type="button" aria-pressed="false">版本对比</button>
       <p class="compare-hint" id="compare-hint">点画面外框选中要换版本的那张，画面中间照常可玩</p>
@@ -1172,9 +1203,9 @@
   <!-- v2.13.3: reliable globe theme control and touch-feedback cleanup -->
 
 
-  <script defer src="./scripts/shuffle-works.js?v=1.0.0"></script>
+  <script defer src="./scripts/shuffle-works.js?v=1.1.0"></script>
   <script defer src="./scripts/preview-boot.js?v=2.0.0"></script>
-  <script defer src="./scripts/main.js?v=2.24.0"></script>
+  <script defer src="./scripts/main.js?v=2.25.0"></script>
   <script defer src="./scripts/nav-history.js?v=1.0.0"></script>
   <script defer src="./scripts/compare.js?v=1.3.2"></script>
   <script defer src="./scripts/orbit-versions.js?v=1.5.0"></script>
@@ -1185,7 +1216,7 @@
   <script defer src="./scripts/account.js?v=1.5.2"></script>
   <script defer src="./scripts/sync.js?v=1.1.0"></script>
   <script defer src="./scripts/risk.js?v=1.0.4"></script>
-  <script defer src="./scripts/home-page.js?v=1.16.0"></script>
+  <script defer src="./scripts/home-page.js?v=1.17.0"></script>
 
 
   <script defer src="./scripts/portfolio-preview.js?v=2.20.0"></script>

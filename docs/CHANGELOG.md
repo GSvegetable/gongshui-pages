@@ -1,3 +1,21 @@
+## v2.48.0（2026-12-30）
+
+### Added
+- 新作品「糸守湖」（#itomori-lake-card，第 30 件）：新海诚《你的名字》里的陨石坑湖，numpy 程序化地形（960×960 高度场、湖面 1.19 km²、最深 92 m）与程序化天空，Blender 4.2 Cycles 渲染出黄昏、白昼 / 正交俯瞰三张图版；作品源码在 gongshui-open-source 的 projects/itomori-lake/（index.html、assets/*.webp、src/*.py、tests/smoke.mjs），deploy-project-sites 与 independent-projects-quality 两条工作流已加入校验、装配与独立页检查。
+- 首位固定大卡：卡片带 data-pinned 与 .is-featured，占 2×2 格（grid-column / grid-row: span 2，卡片拉伸到两行总高，作品框 flex 吃掉标题栏以外的剩余高度）；main.js 的 refreshStages 按实测宽高写回 --mount-ratio，展开作品时保持同一画面比例；只有两列时（手机）大卡独占前两行，按普通卡片的实测行高写死「两行 + 行距」，第三行起的间距与它对齐。
+- 详情面板 #itomori-lake-work-panel：更新日期 2026-12-30、打开作品 / 查看源代码 / 投稿作品（按要求不做 AI 提示词按钮与 prompts 文件）；标签「程序生成 昼夜 交互 Blender Cycles」。
+
+### Changed
+- 不参与排序：shuffle-works.js 1.1.0 每次刷新只洗非固定卡，并把固定卡放回网格最前；main.js 2.25.0 的随机 / 最近更新 / 最早更新 / 源码最多 / 源码最少五种排法都以 withPinnedFirst 把 data-pinned 的卡片钉在第 1 格、不参与比较。
+- 三语文案（home-page.js 1.17.0）：card.itomori-lake、card.itomori-lake.aria、detail.itomori-lake、detail.itomori-lake.description（中英日）。
+- 资源版本：portfolio-works.css 2.11.0（大卡布局 + .itomori-lake-mount 挂载底色）、shuffle-works.js 1.1.0、main.js 2.25.0、home-page.js 1.17.0。
+- tests/site-integrity.test.mjs 的作品卡计数从 29 改为 30。
+
+### Validation
+- node --check scripts/main.js、scripts/shuffle-works.js、scripts/home-page.js 与 node --test tests/*.test.mjs 19 项通过。
+- 作品仓 node scripts/quality-gate.mjs（30 件）、node projects/itomori-lake/tests/smoke.mjs 通过。
+- 本地镜像（Playwright）实测：大卡宽 = 2 列 + 列距、高 = 2 行 + 行距（桌面 600.3×430.9 对 288.6×203.9 的普通卡），手机两列同样对齐；五种排序与多次刷新洗牌后都留在第 1 格；点开 / 关闭、详情面板、iframe 内的黄昏 / 白昼 / 俯瞰切换都正常，无控制台报错。
+
 ## v2.47.0（2026-12-30）
 
 ### Added

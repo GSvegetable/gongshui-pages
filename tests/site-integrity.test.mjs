@@ -290,7 +290,7 @@ test('the utility menu orders the gallery and switches layout without touching t
   assert.match(html, /class="utility-menu-submit"/, 'the menu links to the submission DM');
   assert.match(html, /<link rel="stylesheet" href="\.\/styles\/utility-menu\.css\?v=[^"]+" \/>/, 'utility-menu.css stays cache-versioned');
   const cards = [...html.matchAll(/<article\b[^>]*data-id="([^"]+)"[^>]*data-lines="(\d+)"/g)];
-  assert.equal(cards.length, 29, 'every work card carries its source line count');
+  assert.equal(cards.length, 30, 'every work card carries its source line count');
   assert.ok(cards.every(([, , n]) => Number(n) > 0), 'every line count is a positive number');
   const body = (js.match(/const reorderCards = ordered => \{[\s\S]*?\n  \};/) || [''])[0];
   assert.ok(body, 'main.js defines reorderCards');

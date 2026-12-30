@@ -1166,6 +1166,30 @@ syncSearchUI();
   // 舞台宽度 = 展开态作品内容的宽度（这样详情页里内容是原生 1:1 渲染），
   // 如果缩略卡反而更宽（比如手机单列），就取更大的，保证缩略图永远只缩小、不放大变糊。
   const refreshStages = () => {
+    // 只有两列时（手机），大卡独占前两行，行高没有普通卡片来撑 —— 按普通卡片的实测高度
+    // 把「两行 + 行距」直接写给它，下面从第三行起的卡片间距才和它完全对得上。
+    // 三列以上时它和普通卡片共享前两行，行高由别的卡片决定，不写死高度。
+    const featured = works.find(work => work.card.classList.contains('is-featured'));
+    if (featured && mode === 'closed' && !featured.card.classList.contains('hidden')) {
+      const grid = featured.card.parentElement;
+      const gridStyle = getComputedStyle(grid);
+      const columns = parseInt(gridStyle.getPropertyValue('--gallery-columns'), 10) || 0;
+      const ref = works.find(work => work !== featured && !work.card.classList.contains('hidden'));
+      if (columns === 2 && ref) {
+        const rowHeight = ref.card.getBoundingClientRect().height;
+        if (rowHeight > 0) featured.card.style.height = (2 * rowHeight + (parseFloat(gridStyle.rowGap) || 0)) + 'px';
+      } else {
+        featured.card.style.height = '';
+      }
+    }
+    // 占 2×2 格的固定大卡（data-pinned / .is-featured）：作品框的高度是两行行高加起来，
+    // 不是固定的 1.6439。先把实测的宽高比写回 --mount-ratio，舞台（iframe）才正好铺满这个框。
+    works.forEach(work => {
+      if (!work.mount || !work.card.classList.contains('is-featured')) return;
+      const rect = work.mount.getBoundingClientRect();
+      const width = rect.width - 4, height = rect.height - 4;   // 作品框左右各 2px 边框
+      if (width > 0 && height > 0) work.mount.style.setProperty('--mount-ratio', (width / height).toFixed(4));
+    });
     const openInner = openBox().width - OPEN_CHROME;
     // Read every measurement first, then write every style. Interleaving reads and
     // writes (the old shape) forces one synchronous layout per work — 11 of them at
@@ -1797,6 +1821,14 @@ syncSearchUI();
     ? (work.panel?.querySelector('.detail-updated')?.getAttribute('datetime') || '')
     : (parseInt(work.card.dataset.lines, 10) || 0);
 
+  // data-pinned 的卡片（糸守湖）固定第一格：随机、更新时间、源码量五种排法都不动它，
+  // 剩下的作品在它后面排。它不参加比较，所以也不会被挤到第二格去。
+  const isPinnedWork = work => work.card.hasAttribute('data-pinned');
+  const withPinnedFirst = list => {
+    const pinned = works.filter(isPinnedWork);
+    return pinned.length ? pinned.concat(list.filter(work => !isPinnedWork(work))) : list;
+  };
+
   const reorderCards = ordered => {
     // 先量旧位置，再改 order，再量新位置 —— 然后让每张卡从旧位置滑到新位置。
     const firstRects = new Map(works.map(w => [w.card, w.card.getBoundingClientRect()]));
@@ -1825,23 +1857,23 @@ syncSearchUI();
       // 随机：Fisher–Yates 给每张卡一个随机 order（同样走动画，不刷新页面）
       sortState.key = null;
       sortState.dir = 'desc';
-      const shuffled = [...works];
+      const shuffled = works.filter(work => !isPinnedWork(work));
       for (let i = shuffled.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
       }
-      reorderCards(shuffled);
+      reorderCards(withPinnedFirst(shuffled));
       return;
     }
     sortState.key = spec[0];
     sortState.dir = spec[1];
     const sign = spec[1] === 'asc' ? 1 : -1;
-    const ordered = [...works].sort((a, b) => {
+    const ordered = works.filter(work => !isPinnedWork(work)).sort((a, b) => {
       const av = sortValueOf(a, spec[0]), bv = sortValueOf(b, spec[0]);
       if (av === bv) return 0;
       return (av > bv ? 1 : -1) * sign;
     });
-    reorderCards(ordered);
+    reorderCards(withPinnedFirst(ordered));
   };
 
   /* ---------- 右上角「布局与排序」菜单 ---------- */

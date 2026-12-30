@@ -50,3 +50,20 @@
 .blade-flash-mount{background:#05040c}
 .chernobyl-corridor-mount{background:#000}
 .coldfire-mount{background:#030408}
+/* 糸守湖：黄昏天空的淡紫到湖面的深蓝，作品首帧画出来之前先垫这层，不闪黑。 */
+.itomori-lake-mount{background:linear-gradient(180deg,#cfc4de 0%,#f1d7b8 32%,#263f6f 54%,#15346f 100%)}
+
+/* 固定首位的大卡（糸守湖）：横跨 2 列 × 2 行，和相邻卡片共用同一套行高。
+   卡片拉伸填满这两行，作品框吃掉标题栏以外的剩余高度；舞台比例由 main.js
+   按实测宽高写回 --mount-ratio，这样展开成作品时还是同一个画面比例。 */
+.grid > .preview-card.is-featured {
+  grid-column: span 2;
+  grid-row: span 2;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+}
+.grid > .preview-card.is-featured .preview-mount {
+  flex: 1 1 auto;
+  min-height: 0;
+}
