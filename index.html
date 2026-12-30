@@ -288,6 +288,14 @@
         <div class="card-info"><span class="card-title" data-i18n="card.coldfire">冷焰</span></div>
       </article>
 
+      <!-- 作品 29：凝视 · 字符之眼，黑底上一只由红白字符拼成的眼睛。 -->
+      <article class="preview-card portfolio-card" id="gaze-eye-card" data-id="gaze-eye" data-lines="255" data-tags="凝视 眼睛 字符 眨眼 故障 极简 交互 WebGL" data-en="Gaze · Eye of Characters" data-detail="gaze-eye-work-panel" tabindex="0" aria-label="打开凝视 · 字符之眼作品详情">
+        <div class="preview-mount portfolio-live-mount gaze-eye-mount">
+          <iframe class="portfolio-live-frame" data-src="https://gsvegetable.github.io/gongshui-open-source/gaze-eye/" title="凝视 · 字符之眼作品展示" loading="lazy" referrerpolicy="no-referrer"></iframe>
+        </div>
+        <div class="card-info"><span class="card-title" data-i18n="card.gaze-eye">凝视 · 字符之眼</span></div>
+      </article>
+
       <div class="empty-state" id="empty-state">
         <div class="empty-icon">🍃</div>
         <p class="empty-title">空空如也</p>
@@ -1114,6 +1122,31 @@
     </div>
   </section>
 
+  <section class="work-detail portfolio-detail" id="gaze-eye-work-panel" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="detail-overview">
+      <div class="detail-copy">
+        <p class="detail-eyebrow" aria-hidden="true"></p>
+        <h1 data-i18n="detail.gaze-eye">凝视 · 字符之眼</h1>
+        <p class="english-title">GAZE · EYE OF CHARACTERS</p>
+        <div class="detail-tags">
+          <span class="work-tag" data-i18n="tag.minimal">极简</span>
+          <span class="work-tag" data-i18n="tag.ascii">字符</span>
+          <span class="work-tag" data-i18n="tag.glitch">故障</span>
+          <span class="work-tag">WebGL</span>
+        </div>
+        <p class="detail-description" data-i18n="detail.gaze-eye.description">黑色背景上一只由红白字符拼成的眼睛：字符图集在运行时现画（69 个字符排进 16×5 的网格），上眼睑、下眼睑、睫毛、眉毛与周围皮肤的褶皱都在同一个片元着色器里逐格查表拼出。按住拖动，它会注意到你、过一会儿瞥过来；不碰时自己走神看向一旁，还会眨眼、瞳孔随注视缩放，每隔几秒有一块整行字符错位闪一下。单文件 WebGL，没有图片与字体文件。</p>
+        <p class="detail-meta"><span class="detail-meta-label" data-i18n="detail.updated">最新版本更新于</span> <time class="detail-updated" datetime="2026-12-30">2026-12-30</time></p>
+        <div class="detail-actions">
+          <a class="project-link" href="https://gsvegetable.github.io/gongshui-open-source/gaze-eye/" target="_blank" rel="noopener noreferrer"><span data-i18n="action.open">打开作品</span> <span class="link-arrow">↗</span></a>
+          <a class="creator-link" href="https://github.com/GSvegetable/gongshui-open-source/tree/main/projects/gaze-eye" target="_blank" rel="noopener noreferrer"><span data-i18n="action.source">查看源代码</span> <span class="link-arrow">↗</span></a>
+        
+          <button class="prompt-link" type="button" data-prompt-copy="gaze-eye"><span data-i18n="action.prompt" data-prompt-label>复制提示词</span></button>
+          <a class="submit-link" href="https://x.com/messages/compose?recipient_id=1848236861174743040" target="_blank" rel="noopener noreferrer"><span data-i18n="action.submit">投稿作品</span> <span class="link-arrow">↗</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
     <div class="work-extras" id="work-extras" hidden>
     <div class="compare-control" id="compare-control">
       <button class="compare-toggle" id="compare-toggle" type="button" aria-pressed="false">版本对比</button>
@@ -1152,7 +1185,7 @@
   <script defer src="./scripts/account.js?v=1.5.2"></script>
   <script defer src="./scripts/sync.js?v=1.1.0"></script>
   <script defer src="./scripts/risk.js?v=1.0.4"></script>
-  <script defer src="./scripts/home-page.js?v=1.15.0"></script>
+  <script defer src="./scripts/home-page.js?v=1.16.0"></script>
 
 
   <script defer src="./scripts/portfolio-preview.js?v=2.20.0"></script>

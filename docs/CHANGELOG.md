@@ -1,3 +1,18 @@
+## v2.47.0（2026-12-30）
+
+### Added
+- 新作品「凝视 · 字符之眼」（#gaze-eye-card，第 29 张卡）：黑底上一只由红白字符拼成的眼睛，单文件 WebGL、无外部资源；作品源码进 gongshui-open-source 的 projects/gaze-eye/，并在 deploy-project-sites 与 independent-projects-quality 两个工作流里加入校验、装配与独立页检查。
+- 详情面板 #gaze-eye-work-panel：更新日期 2026-12-30、打开作品 / 查看源代码 / 复制提示词（prompts/gaze-eye.json）/ 投稿作品；标签「极简 字符 故障 WebGL」。
+- 三语文案（home-page.js 1.16.0）：card.gaze-eye、card.gaze-eye.aria、detail.gaze-eye、detail.gaze-eye.description（中英日）与 tag.ascii、tag.glitch。
+
+### Changed
+- 资源版本：home-page.js 1.16.0。
+- tests/site-integrity.test.mjs 的作品卡计数从 28 改为 29。
+
+### Validation
+- node --check scripts/home-page.js 与 node --test 通过（含 data-prompt-copy="gaze-eye" 对应 prompts/gaze-eye.json、面板更新时间与投稿链接、29 张卡都带 data-lines）。
+- 作品仓 node scripts/quality-gate.mjs（29 件作品）、python3 scripts/check_prompts.py、node projects/gaze-eye/tests/smoke.mjs 通过。
+
 ## v2.46.0（2026-12-30）
 
 ### Fixed

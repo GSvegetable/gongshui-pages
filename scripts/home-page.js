@@ -143,6 +143,10 @@
       'blade.version.v1': '1.0 Clean',
       'blade.version.v2': '2.0 Easter egg',
       'blade.version.v3': '3.0 Full render',
+      'card.gaze-eye': 'Gaze · Eye of Characters',
+      'card.gaze-eye.aria': 'Open Gaze · Eye of Characters details',
+      'detail.gaze-eye': 'Gaze · Eye of Characters',
+      'detail.gaze-eye.description': 'An eye made of red and white characters on a black field. The glyph atlas is drawn at runtime — 69 characters laid out on a 16 × 5 grid — and the lids, lashes, eyebrow and skin creases are all looked up cell by cell inside one fragment shader. Hold and drag: the eye notices you and glances over after a moment; left alone it drifts to one side, blinks, its pupil breathes and shrinks as it focuses, and every few seconds a block of character rows slips sideways. A single WebGL file with no image and no font file.',
       'card.coldfire': 'Cold Kindling',
       'card.coldfire.aria': 'Open Cold Kindling details',
       'detail.coldfire': 'Cold Kindling',
@@ -318,6 +322,8 @@
       'tag.glass': 'Liquid glass',
       'tag.botany': 'Botany',
       'tag.decay': 'Decay',
+      'tag.ascii': 'Characters',
+      'tag.glitch': 'Glitch',
       'site.version': 'Site version'
     };
 
@@ -357,6 +363,8 @@
       'corridor.version.v1':'1.0 ベース版','corridor.version.v2':'2.0 写真レベル版','corridor.version.v3':'3.0 写真レベル 2',
       'card.coldfire':'冷焔','card.coldfire.aria':'冷焔の詳細を開く','detail.coldfire':'冷焔',
       'detail.coldfire.description':'暗がりに浮かぶ、コードで生成された白い花。4 輪 18 枚の花びら、88 本の雄しべ、花心と花托はすべて実行時に計算されるメッシュで、テクスチャもモデルファイルもありません。約 23 秒で一巡：花びらが一枚ずつ花から剥がれ、遠くへ飛ぶものもあればその場で燃えるものもあり、一枚はこちらへ向かって飛んできて中央から焼け抜け、穴から下の花が見えます。燃焼の前線が先端と片側の縁から内側へ進み、まず炭化して黒くなり、次に穴が開いて焼け抜け、冷たい青の余燼・冷たい炎・煙になって崩れます。焼け落ちたあとは再び咲きます。ポインタでなぞると余燼を払い、タップすると近くの花びらに火がつきます。ボタンも文字もありません。',
+      'card.gaze-eye':'凝視 · 文字の目','card.gaze-eye.aria':'凝視 · 文字の目の詳細を開く','detail.gaze-eye':'凝視 · 文字の目',
+      'detail.gaze-eye.description':'黒い背景に浮かぶ、赤と白の文字で描かれた一つの目。文字アトラスは実行時に描画され（69 文字を 16×5 の格子に並べる）、まぶた・まつげ・眉・肌のしわまですべて一つのフラグメントシェーダーが一文字ずつ照らし合わせて組み立てます。押したままドラッグすると、少し間をおいて視線を向けてくれます。触れなければ勝手に横へ視線を流し、まばたきをし、瞳孔は呼吸のように収縮し、数秒ごとに文字の行がひと塊ずれて揺らぎます。画像もフォントファイルも使わない単一 WebGL ファイル。',
       'card.cloud-ridge-descent':'クラウド・リッジ降下','card.cloud-ridge-descent.aria':'クラウド・リッジ降下の詳細を開く','detail.cloud-ridge-descent':'クラウド・リッジ降下','detail.cloud-ridge-descent.description':'黄金时刻の無限 downhill スキー。稜線、雪原、雲海、空、光はすべてコードで生成しています。大気散射の空、GGX の雪面ハイライト、プレイヤーについて動くシャドウマップ、HDR のブルームと光芒。稜線は数百メートルごとに崖になり、50-70メートル・約3秒的空中で飛べます。空中の姿勢で着地が決まり、平らに着地すればコンボは伸び、傾きすぎれば転落します。ボタンはありません。画面を上下にスワイプして姿勢を操作し、横にスワイプしてカーヴし、指を離せば中立に戻ります。デスクトップでは矢印キーと同じです。高さ場は JavaScript と GLSL に二重に置き、GPU の読み戻しで点ごとに突き合わせて，所以你乗り的土地と見える土地がずれることはありません。','tag.snow':'雪原',
       'detail.siri-glass.description':'上部のカプセルを軽くタップすると、Apple のダイナミックアイランドが実際に伸びるのと同じように育ちます。純黒のカプセルがカードへ広がり、幅・高さ・角丸がそれぞれ独自の減衰不足のバネで動き、わずかに行き過ぎてから落ち着きます。左に Siri の光球が燈り、タイトルと五本の波形バーが時間差で入り、下半分をタップすると思考状態に入ります。2.5.0 は DOM と四本のバネによる書き直し版で、2.2.0 の液態ガラス泡、2.3.0 光学実験、2.4.0 パラメータ実験はバージョンから切り替えられます。',
       'tag.still-life':'静物','tag.first-person':'一人称',
@@ -444,7 +452,7 @@
       'detail.liquid.description':'動かせる水銀スイッチ。バネで動く本体、メタボール表面、飛沫と回流はすべて固定ステップでリアルタイムに計算されます。4つの独立したバージョンが并存：オリジナル 1.7.3、数学版 3.1.0、数学版 2.0.4、第4版 4.0.0。',
       'detail.dual-track':'デュアルトラック・カードスペース',
       'detail.dual-track.description':'2本の連続した軌道が上下のカードウィンドウをつなぎます。3つの空間状態を切り替えて、カードが軌道に沿って動き、収まる様子を確認できます。',
-      'tag.daynight':'昼夜','tag.minimal':'ミニマル','tag.black':'純黒','tag.physics':'物理','tag.metal':'メタル','tag.reflection':'反射','tag.cards':'カード','tag.space':'空間','tag.sound':'音','tag.glass':'液体ガラス','tag.botany':'植物','tag.decay':'枯れ',
+      'tag.daynight':'昼夜','tag.minimal':'ミニマル','tag.black':'純黒','tag.physics':'物理','tag.metal':'メタル','tag.reflection':'反射','tag.cards':'カード','tag.space':'空間','tag.sound':'音','tag.glass':'液体ガラス','tag.botany':'植物','tag.decay':'枯れ','tag.ascii':'文字','tag.glitch':'グリッチ',
       'site.version':'サイトバージョン'
     };
 
@@ -484,6 +492,8 @@
       ['card.blade-flash.aria', '#blade-flash-card', 'aria-label'],
       ['card.chernobyl-corridor.aria', '#chernobyl-corridor-card', 'aria-label'],
       ['card.coldfire.aria', '#coldfire-card', 'aria-label'],
+      ['card.gaze-eye', '#gaze-eye-card .card-title'],
+      ['card.gaze-eye.aria', '#gaze-eye-card', 'aria-label'],
       ['card.red', '#red-card .card-title'],
       ['card.red.aria', '#red-card', 'aria-label'],
       ['card.thorn-switch.aria', '#thorn-switch-card', 'aria-label'],
