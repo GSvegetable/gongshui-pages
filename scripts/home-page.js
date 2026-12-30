@@ -146,7 +146,7 @@
       'card.itomori-lake': 'Itomori Lake',
       'card.itomori-lake.aria': 'Open Itomori Lake details',
       'detail.itomori-lake': 'Itomori Lake',
-      'detail.itomori-lake.description': 'A procedural rebuild of the crater lake from Your Name by Makoto Shinkai: a full ring of volcanic walls around the water, a wooded island at its centre, and the town, school and rice paddies that spill out through the breach on the east side. The terrain is a 960 × 960 height field computed in numpy (the lake covers about 1.2 square kilometres and reaches 92 metres at its deepest), the sky is a 4096 × 2048 equirectangular plate with the clouds, the sun halo and the comet painted into it, and Blender 4.2 Cycles ray-traces the whole scene into a dusk, a noon and an orthographic survey plate. Drag across the picture to move between dusk and noon, or switch to the survey view to read the outline of the crater.',
+      'detail.itomori-lake.description': 'A photoreal rebuild of the crater lake from Your Name by Makoto Shinkai: a full ring of volcanic walls around the water, a wooded island at its centre, and the town, school and rice paddies that spill out through the breach on the east side. The terrain is a 1024 × 1024 height field that is then eroded by a stream-power landscape-evolution model (the lake covers about 1.5 square kilometres and reaches 92 metres at its deepest), the sky is a photographed 4K HDRI with the sun realigned to match, the ground is covered by CC0 PBR photographs and the forest by scanned trees, and Blender 4.2 Cycles ray-traces the whole scene into a dusk, a day and an orthographic survey plate. Drag across the picture to move between dusk and day, or switch to the survey view to read the outline of the crater.',
       'card.gaze-eye': 'Gaze · Eye of Characters',
       'card.gaze-eye.aria': 'Open Gaze · Eye of Characters details',
       'detail.gaze-eye': 'Gaze · Eye of Characters',
@@ -368,7 +368,7 @@
       'card.coldfire':'冷焔','card.coldfire.aria':'冷焔の詳細を開く','detail.coldfire':'冷焔',
       'detail.coldfire.description':'暗がりに浮かぶ、コードで生成された白い花。4 輪 18 枚の花びら、88 本の雄しべ、花心と花托はすべて実行時に計算されるメッシュで、テクスチャもモデルファイルもありません。約 23 秒で一巡：花びらが一枚ずつ花から剥がれ、遠くへ飛ぶものもあればその場で燃えるものもあり、一枚はこちらへ向かって飛んできて中央から焼け抜け、穴から下の花が見えます。燃焼の前線が先端と片側の縁から内側へ進み、まず炭化して黒くなり、次に穴が開いて焼け抜け、冷たい青の余燼・冷たい炎・煙になって崩れます。焼け落ちたあとは再び咲きます。ポインタでなぞると余燼を払い、タップすると近くの花びらに火がつきます。ボタンも文字もありません。',
       'card.itomori-lake':'糸守湖','card.itomori-lake.aria':'糸守湖の詳細を開く','detail.itomori-lake':'糸守湖',
-      'detail.itomori-lake.description':'新海誠《君の名は。》に登場する隕石孔の湖を、手続き生成で再構築しました。火山口の内壁が湖をぐるりと囲み、中央には小さな島、東側の切れ目からは町と学校と田んぼが広がります。地形は numpy で計算した 960×960 の高さ場（湖の面積は約 1.2 平方キロ、最深部は 92 メートル）、空は 4096×2048 の正距円筒図法テクスチャで、雲も太陽の暈も彗星もその中に描き込んであります。それを Blender 4.2 の Cycles でレイトレースし、夕暮れ・白昼・真上からの俯瞰図の三枚にしました。画面をドラッグすると夕暮れと白昼が入れ替わり、俯瞰に切り替えれば火山口の輪郭が読めます。',
+      'detail.itomori-lake.description':'新海誠《君の名は。》に登場する隕石孔の湖を、実写素材で書き直しました。火山口の内壁が湖をぐるりと囲み、中央には小さな島、東側の切れ目からは町と学校と田んぼが広がります。地形は 1024×1024 の高さ場を流量侵食の地貌モデルで削り込んで（湖の面積は約 1.5 平方キロ、最深部は 92 メートル）、空は 4K の実写 HDRI に太陽を合わせて、地面は CC0 の PBR 素材、樹木はスキャンした树木で埋めています。それを Blender 4.2 の Cycles でレイトレースし、夕暮れ・白昼・真上からの俯瞰図の三枚にしました。画面をドラッグすると夕暮れと白昼が入れ替わり、俯瞰に切り替えれば火山口の輪郭が読めます。',
       'card.gaze-eye':'凝視 · 文字の目','card.gaze-eye.aria':'凝視 · 文字の目の詳細を開く','detail.gaze-eye':'凝視 · 文字の目',
       'detail.gaze-eye.description':'黒い背景に浮かぶ、赤と白の文字で描かれた一つの目。文字アトラスは実行時に描画され（69 文字を 16×5 の格子に並べる）、まぶた・まつげ・眉・肌のしわまですべて一つのフラグメントシェーダーが一文字ずつ照らし合わせて組み立てます。押したままドラッグすると、少し間をおいて視線を向けてくれます。触れなければ勝手に横へ視線を流し、まばたきをし、瞳孔は呼吸のように収縮し、数秒ごとに文字の行がひと塊ずれて揺らぎます。画像もフォントファイルも使わない単一 WebGL ファイル。',
       'card.cloud-ridge-descent':'クラウド・リッジ降下','card.cloud-ridge-descent.aria':'クラウド・リッジ降下の詳細を開く','detail.cloud-ridge-descent':'クラウド・リッジ降下','detail.cloud-ridge-descent.description':'黄金时刻の無限 downhill スキー。稜線、雪原、雲海、空、光はすべてコードで生成しています。大気散射の空、GGX の雪面ハイライト、プレイヤーについて動くシャドウマップ、HDR のブルームと光芒。稜線は数百メートルごとに崖になり、50-70メートル・約3秒的空中で飛べます。空中の姿勢で着地が決まり、平らに着地すればコンボは伸び、傾きすぎれば転落します。ボタンはありません。画面を上下にスワイプして姿勢を操作し、横にスワイプしてカーヴし、指を離せば中立に戻ります。デスクトップでは矢印キーと同じです。高さ場は JavaScript と GLSL に二重に置き、GPU の読み戻しで点ごとに突き合わせて，所以你乗り的土地と見える土地がずれることはありません。','tag.snow':'雪原',
@@ -459,6 +459,8 @@
       'detail.dual-track':'デュアルトラック・カードスペース',
       'detail.dual-track.description':'2本の連続した軌道が上下のカードウィンドウをつなぎます。3つの空間状態を切り替えて、カードが軌道に沿って動き、収まる様子を確認できます。',
       'tag.daynight':'昼夜','tag.minimal':'ミニマル','tag.black':'純黒','tag.physics':'物理','tag.metal':'メタル','tag.reflection':'反射','tag.cards':'カード','tag.space':'空間','tag.sound':'音','tag.glass':'液体ガラス','tag.botany':'植物','tag.decay':'枯れ','tag.ascii':'文字','tag.glitch':'グリッチ',
+      'card.itomori-lake':'糸守湖','card.itomori-lake.aria':'糸守湖の詳細を開く','detail.itomori-lake':'糸守湖',
+      'detail.itomori-lake.description':'新海誠『君の名は。』の隕石孔の湖を、実写素材で再構築しました。火山口の内壁が湖をぐるりと囲み、中央には小さな島、東側の切れ目からは町と学校と田んぼが広がります。地形は 1024×1024 の高さ場を流量侵食の地貌モデルで侵食させ（湖の面積は約 1.5 平方キロ、最深部は 92 メートル）、空は 4K の実写 HDRI で太陽の位置を合わせ、地面は CC0 の PBR 素材、樹木はスキャンしたデータです。これを Blender 4.2 の Cycles でレイトレースし、夕暮れ・白昼・真上からの俯瞰図の三枚にしました。画面をドラッグすると夕暮れと白昼が入れ替わり、俯瞰に切り替えれば火山口の輪郭が読めます。',
       'site.version':'サイトバージョン'
     };
 
