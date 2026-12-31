@@ -1117,6 +1117,58 @@
   refreshLiquidEmbedCode();
 
 
+  /* 糸守湖：详情面板里的「黄昏 / 白昼 / 复位视角」直接对作品里的实时场景下指令。
+     作品页用 postMessage 回传当前模式，按钮状态跟着场景走；
+     作品文档还没载入时先记下意图，等它 ready 再补发一次。 */
+  const itomoriSwitch = document.getElementById('itomori-lake-scene-switch');
+  if (itomoriSwitch) {
+    const frame = document.querySelector('#itomori-lake-card .preview-mount iframe');
+    const modeButtons = [...itomoriSwitch.querySelectorAll('[data-itomori-mode]')];
+    let pendingMode = null;
+    const markMode = mode => {
+      modeButtons.forEach(button => {
+        const on = button.getAttribute('data-itomori-mode') === mode;
+        button.classList.toggle('is-active', on);
+        button.setAttribute('aria-pressed', String(on));
+      });
+    };
+    const tell = payload => {
+      if (!frame || !frame.contentWindow) return;
+      if (frame.contentDocument && frame.contentDocument.location.href === 'about:blank') return;
+      try { frame.contentWindow.postMessage(payload, PREVIEW_ORIGIN); } catch (_) {}
+    };
+    modeButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        const mode = button.getAttribute('data-itomori-mode');
+        pendingMode = mode;
+        markMode(mode);
+        tell({ type: 'itomori:mode', mode });
+      });
+    });
+    const resetButton = itomoriSwitch.querySelector('[data-itomori-reset]');
+    if (resetButton) {
+      resetButton.addEventListener('click', () => tell({ type: 'itomori:command', command: 'reset' }));
+    }
+    if (frame) {
+      frame.addEventListener('load', () => {
+        if (pendingMode) tell({ type: 'itomori:mode', mode: pendingMode });
+      }, { once: true });
+    }
+    window.addEventListener('message', event => {
+      if (event.origin !== PREVIEW_ORIGIN || !event.data) return;
+      if (event.data.type !== 'itomori:state') return;
+      if (!frame || event.source !== frame.contentWindow) return;
+      if (pendingMode && pendingMode !== event.data.mode) {
+        // 作品还没追上我们要求的模式：再补一次指令，不要动按钮。
+        tell({ type: 'itomori:mode', mode: pendingMode });
+        return;
+      }
+      // 作品确认了：清掉待发意图，之后它报告什么按钮就跟什么。
+      pendingMode = null;
+      markMode(event.data.mode);
+    });
+  }
+
   // Preserve the website's existing main.js integration point; it now delegates
   // to the independent component API rather than reaching into the artwork iframe.
   window.siteGlobe = {

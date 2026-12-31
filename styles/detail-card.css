@@ -306,6 +306,75 @@ body .work-detail .detail-actions:not(:has(.prompt-link)) .creator-link {
   grid-column: 1 / -1;
 }
 
+/* ── 场景切换（糸守湖）：黄昏 / 白昼 / 复位视角，直接对实时场景下指令 ── */
+body .work-detail .detail-scene-switch {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0 0 18px;
+}
+body .work-detail .detail-scene-switch .scene-btn {
+  --u: 4px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 46px;
+  margin: 0;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 0;
+  background: var(--dc-paper);
+  color: var(--dc-ink);
+  box-shadow:
+    0 calc(-1 * var(--u)) var(--dc-line),
+    0 var(--u) var(--dc-line),
+    calc(-1 * var(--u)) 0 var(--dc-line),
+    var(--u) 0 var(--dc-line),
+    0 calc(var(--u) * 3) var(--dc-line),
+    inset 0 calc(-1 * var(--u)) #d3c4a2,
+    inset 0 var(--u) rgba(255, 255, 255, .55);
+  font: 900 12px/1 var(--dc-mono);
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: transform .08s ease-out, box-shadow .08s ease-out, background .15s;
+}
+body .work-detail .detail-scene-switch .scene-btn:hover { background: #fbf5e6; }
+body .work-detail .detail-scene-switch .scene-btn:active {
+  transform: translateY(6px);
+  box-shadow:
+    0 calc(-1 * var(--u)) var(--dc-line),
+    0 var(--u) var(--dc-line),
+    calc(-1 * var(--u)) 0 var(--dc-line),
+    var(--u) 0 var(--dc-line),
+    inset 0 var(--u) rgba(255, 255, 255, .55);
+}
+body .work-detail .detail-scene-switch .scene-btn:focus-visible { outline: 3px solid var(--dc-gold); outline-offset: 3px; }
+body .work-detail .detail-scene-switch .scene-btn.is-active {
+  background: var(--dc-gold);
+  color: var(--dc-gold-ink);
+  box-shadow:
+    0 calc(-1 * var(--u)) var(--dc-line),
+    0 var(--u) var(--dc-line),
+    calc(-1 * var(--u)) 0 var(--dc-line),
+    var(--u) 0 var(--dc-line),
+    0 calc(var(--u) * 3) var(--dc-line),
+    inset 0 calc(-1 * var(--u)) #c38e12,
+    inset 0 var(--u) rgba(255, 255, 255, .45);
+}
+body .work-detail .detail-scene-switch .scene-btn-reset {
+  grid-column: 1 / -1;
+  min-height: 38px;
+  background: transparent;
+  border: var(--u) dashed var(--dc-line);
+  box-shadow: none;
+  font-size: 11px;
+}
+body .work-detail .detail-scene-switch .scene-btn-reset:hover { background: rgba(244, 189, 60, .3); }
+body .work-detail .detail-scene-switch .scene-btn-reset:active { transform: translateY(2px); box-shadow: none; }
+
+
 /* 像素图标（16×16 网格） */
 body .work-detail .detail-actions .detail-ico {
   display: block;

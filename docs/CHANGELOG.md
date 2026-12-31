@@ -1,3 +1,17 @@
+## v2.51.0（2027-01-01）
+
+### Changed
+- 「糸守湖」作品页整体换新（4.0.0）：作品不再是三张图版，而是**实时可交互的三维场景**。画面上的一切文字（标题、副标题、参数块、图版标签、说明、提示语）全部删除，只剩画面本身和一条两像素的载入进度线；**俯瞰图版删除**，只保留黄昏与白昼。相机可以自由操控：拖动上下左右转视角，WASD / 方向键在视点周围 170 米内走动，Q / E 升降，Shift 加速，滚轮与双指变焦。
+- **切换按钮搬进详情面板**：新增「黄昏 / 白昼 / 复位视角」三枚像素按钮（`#itomori-lake-scene-switch`），通过 `postMessage` 驱动作品里的实时场景；作品用 `itomori:state` 回传当前模式，按钮状态始终与画面一致；作品文档尚未载入时先记下意图、载入后再补发。切换是连续插值：1.4 秒里太阳方位角与高度角、天空三段颜色、霾、雾、曝光、辉光、水面深浅色与每一扇窗灯一起换过去，中间不重建任何东西，画面不闪。
+- 三语文案（home-page.js 1.20.0）：detail.itomori-lake.description 中英日同步改写为「实时可走进的场景」口径，删掉已不成立的俯瞰与拖动换图说法。
+- 详情面板更新日期改为 2027-01-01（取自作品仓 CHANGELOG 顶部版本日期）；卡片源码行数按 v4 实际代码更新为 1147。
+
+### Added
+- styles/detail-card.css 新增 `.detail-scene-switch` 一组像素按钮样式：沿用详情卡既有的 4px 硬边框与 3u 厚底投影，当前模式用马里奥金实心块表示，复位键是整行虚线的安静键。
+
+### Validation
+- node --check scripts/home-page.js、scripts/portfolio-preview.js 通过；node --test tests/site-integrity.test.mjs 17 项通过；作品仓 node projects/itomori-lake/tests/smoke.mjs 通过。
+
 ## v2.50.0（2026-12-31）
 
 ### Changed
