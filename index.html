@@ -64,8 +64,8 @@
   <main>
     <div id="bookmarks-view" hidden aria-label="收藏长廊"></div>
     <div class="grid" id="works">
-      <!-- 作品 30：糸守湖（固定第 1 位 · 占 2×2 格 · 不参与任何排序）：新海诚《你的名字》里的陨石坑湖，侵蚀地形 + 实拍 HDRI 天空 + PBR 地表，Blender Cycles 渲染。 -->
-      <article class="preview-card portfolio-card itomori-lake-card is-featured" id="itomori-lake-card" data-id="itomori-lake" data-lines="1704" data-pinned="1" data-tags="糸守湖 你的名字 新海诚 陨石坑湖 火山口湖 湖 彗星 黄昏 程序生成 3D 风景 Blender Cycles" data-en="Itomori Lake" data-detail="itomori-lake-work-panel" tabindex="0" aria-label="打开糸守湖作品详情">
+      <!-- 作品 30：糸守湖（固定第 1 位 · 占 2×2 格 · 不参与任何排序）：《你的名字》原型所在的真实諏訪湖，公共地形瓦片 + 真实航拍 + 43,188 栋影像识别建筑，three.js/WebGL2 实时渲染。 -->
+      <article class="preview-card portfolio-card itomori-lake-card is-featured" id="itomori-lake-card" data-id="itomori-lake" data-lines="1704" data-pinned="1" data-tags="糸守湖 你的名字 新海诚 諏訪湖 真实数据 地形重建 湖 黄昏 夜景 3D 航拍 three.js" data-en="Itomori Lake" data-detail="itomori-lake-work-panel" tabindex="0" aria-label="打开糸守湖作品详情">
         <div class="preview-mount portfolio-live-mount itomori-lake-mount">
           <iframe class="portfolio-live-frame" data-ready-on-load data-src="https://gsvegetable.github.io/gongshui-open-source/itomori-lake/" title="糸守湖 · Itomori Lake 作品展示" loading="lazy" referrerpolicy="no-referrer" allow="fullscreen"></iframe>
         </div>
@@ -1161,14 +1161,14 @@
         <h1 data-i18n="detail.itomori-lake">糸守湖</h1>
         <p class="english-title">ITOMORI LAKE</p>
         <div class="detail-tags">
-          <span class="work-tag" data-i18n="tag.procedural">程序生成</span>
+          <span class="work-tag" data-i18n="tag.realtimedata">真实数据</span>
           <span class="work-tag" data-i18n="tag.daynight">昼夜</span>
           <span class="work-tag" data-i18n="tag.interaction">交互</span>
-          <span class="work-tag">Blender</span>
-          <span class="work-tag">Cycles</span>
+          <span class="work-tag">three.js</span>
+          <span class="work-tag">WebGL2</span>
         </div>
-        <p class="detail-description" data-i18n="detail.itomori-lake.description">新海诚《你的名字》里那座陨石坑湖的写实重建：一整圈火山口内壁围着一汪湖水，湖心一座小岛，东侧被冲开的缺口外是镇子、学校与稻田。地形是 1024×1024 的高度场，再用流量侵蚀的地貌模型跑出沟壑（湖面约 1.5 平方公里、最深处 92 米），天空是 4K 实拍 HDRI 并把太阳对齐到照片里的位置，地面铺的是 CC0 的 PBR 材质，森林是扫描的真实树木，最后交给 Blender 4.2 的 Cycles 光线追踪成黄昏、白昼和一张正交俯瞰图。拖动画面对比黄昏与白昼，或者切到俯瞰看看火山口的轮廓。</p>
-        <p class="detail-meta"><span class="detail-meta-label" data-i18n="detail.updated">最新版本更新于</span> <time class="detail-updated" datetime="2026-12-30">2026-12-30</time></p>
+        <p class="detail-description" data-i18n="detail.itomori-lake.description">《你的名字》里的那个湖是虚构的，它原型的地方却是真的——长野县諏訪湖。3.0 版整个用实测数据把它重建出来：公共领域的地形瓦片给出高程场，真实盆地的航拍影像铺成地表，岸线是水位真正淹没出来的边界（12.19 平方公里，官方 12.2），43,188 栋建筑是从这张影像里检测出来的真实屋顶轮廓并按地形落位，湖背后 90 公里的山脊则是日本阿尔卑斯真正的天际线。最后用 three.js 在 WebGL2 上实时渲染：程序化的蓝调天空连同云一起被湖面反射，湖上拖着夕阳的粼光带，两岸町屋的窗灯陆续亮起。拖动画面对比黄昏与白昼，或者切到俯瞰从正上方看真实的諏訪湖。</p>
+        <p class="detail-meta"><span class="detail-meta-label" data-i18n="detail.updated">最新版本更新于</span> <time class="detail-updated" datetime="2026-12-31">2026-12-31</time></p>
         <div class="detail-actions">
           <a class="project-link" href="https://gsvegetable.github.io/gongshui-open-source/itomori-lake/" target="_blank" rel="noopener noreferrer"><span data-i18n="action.open">打开作品</span> <span class="link-arrow">↗</span></a>
           <a class="creator-link" href="https://github.com/GSvegetable/gongshui-open-source/tree/main/projects/itomori-lake" target="_blank" rel="noopener noreferrer"><span data-i18n="action.source">查看源代码</span> <span class="link-arrow">↗</span></a>
