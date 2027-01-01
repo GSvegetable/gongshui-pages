@@ -539,6 +539,69 @@
     onChange: version => window.dispatchEvent(new CustomEvent('gongshui:workversion', { detail: { work: 'chernobyl-corridor', version } }))
   });
 
+  // Mahogany Cabinet: the hinged 2.0 is on show; the 1.0 track drawers stay
+  // loadable and untouched.
+  safeSwitcher({
+    frame: document.querySelector('#mahogany-cabinet-card iframe'),
+    mount: document.querySelector('#mahogany-cabinet-card .preview-mount'),
+    panel: document.getElementById('mahogany-cabinet-work-panel'),
+    attr: 'data-mahogany-cabinet-version',
+    defaultVersion: 'v2',
+    order: ['v1', 'v2'],
+    warm: [],
+    allow: 'fullscreen',
+    links: {
+      v1: 'https://gsvegetable.github.io/gongshui-open-source/mahogany-cabinet/',
+      v2: 'https://gsvegetable.github.io/gongshui-open-source/mahogany-cabinet/versions/2.0/'
+    },
+    labels: {
+      v1: '桃花心木收藏柜 1.0 轨道抽屉',
+      v2: '桃花心木收藏柜 2.0 铰链抽屉'
+    }
+  });
+
+  // Pixel Fridge Magnets: the twenty-eight sticker edition is on show; the
+  // original six stickers stay loadable.
+  safeSwitcher({
+    frame: document.querySelector('#pixel-fridge-magnet-card iframe'),
+    mount: document.querySelector('#pixel-fridge-magnet-card .preview-mount'),
+    panel: document.getElementById('pixel-fridge-magnet-work-panel'),
+    attr: 'data-pixel-fridge-magnet-version',
+    defaultVersion: 'v2',
+    order: ['v1', 'v2'],
+    warm: [],
+    allow: '',
+    links: {
+      v1: 'https://gsvegetable.github.io/gongshui-open-source/pixel-fridge-magnet/',
+      v2: 'https://gsvegetable.github.io/gongshui-open-source/pixel-fridge-magnet/versions/2.0/'
+    },
+    labels: {
+      v1: '像素冰箱贴 1.0 六张贴纸',
+      v2: '像素冰箱贴 2.0 二十八张飘落'
+    }
+  });
+
+  // Fries 360: the table scene with the post chain is on show; the plain
+  // turntable stays loadable.
+  safeSwitcher({
+    frame: document.querySelector('#fries-card iframe'),
+    mount: document.querySelector('#fries-card .preview-mount'),
+    panel: document.getElementById('fries-work-panel'),
+    attr: 'data-fries-version',
+    defaultVersion: 'v2',
+    order: ['v1', 'v2'],
+    warm: [],
+    allow: 'fullscreen',
+    links: {
+      v1: 'https://gsvegetable.github.io/gongshui-open-source/fries/',
+      v2: 'https://gsvegetable.github.io/gongshui-open-source/fries/versions/2.0/'
+    },
+    labels: {
+      v1: '薯条 360° 1.0 转盘',
+      v2: '薯条 360° 2.0 桌面场景'
+    }
+  });
+
   // Pause previews at the host layer. This leaves artwork source and rendering
   // parameters untouched, while preventing hidden or surplus WebGL/Canvas loops
   // from competing with the preview the visitor is actually looking at.

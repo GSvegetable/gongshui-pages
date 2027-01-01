@@ -52,6 +52,12 @@
 .coldfire-mount{background:#030408}
 /* 糸守湖：黄昏天空的淡紫到湖面的深蓝，作品首帧画出来之前先垫这层，不闪黑。 */
 .itomori-lake-mount{background:linear-gradient(180deg,#cfc4de 0%,#f1d7b8 32%,#263f6f 54%,#15346f 100%)}
+/* 桃花心木收藏柜：柜子站在暖色木地板上，底色跟着作品走。 */
+.mahogany-cabinet-mount{background:#4a3a2c}
+/* 像素冰箱贴：冰箱门的浅蓝灰。 */
+.pixel-fridge-magnet-mount{background:linear-gradient(100deg,#cfe3e8 70%,#b4cdd4)}
+/* 薯条 360°：深色桌面，背景几乎全黑。 */
+.fries-mount{background:#0a0806}
 
 /* 固定首位的大卡（糸守湖）：横跨 2 列 × 2 行，和相邻卡片共用同一套行高。
    卡片拉伸填满这两行，作品框吃掉标题栏以外的剩余高度；舞台比例由 main.js

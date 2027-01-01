@@ -1,3 +1,17 @@
+## v2.53.0（2027-01-01）
+
+### Added
+- 三件新作品上线，每件两个版本：**桃花心木收藏柜**（1.0 轨道抽屉 / 2.0 铰链抽屉——拉出后下垂、滑动时歪扭，铜拉手挂在铰链上会晃，面板按正弦场微微起伏）、**像素冰箱贴**（1.0 六张贴纸 / 2.0 二十八张，打开时从屏幕外飘进来，落地后可以拿起拖动）、**薯条 360°**（1.0 转盘 / 2.0 桌面场景——次表面散射的薯条材质、环境遮蔽、景深、辉光与桌面反射）。
+- 首页加三张作品卡与三个详情面板，卡片默认展示各作品的 2.0；详情面板带版本切换按钮，以及「打开作品 / 查看源代码 / 复制提示词 / 投稿作品」四个动作。三件作品的提示词由作品仓的 `prompt.zh.txt` / `prompt.en.txt` 生成，站点只放生成的 `prompts/<slug>.json`。
+- 三语文案（home-page.js 1.21.0）新增这三件作品的中英日文案、aria-label 绑定与版本按钮文案。
+
+### Changed
+- styles/portfolio-works.css 新增三个挂载底色（桃花心木的暖木色、冰箱门的浅蓝灰、薯条的深色桌面），避免首帧闪黑。
+- 缓存号：home-page.js 1.21.0、portfolio-preview.js 2.22.0、portfolio-works.css 2.12.0。
+
+### Validation
+- node --check scripts/home-page.js、scripts/portfolio-preview.js 通过；node --test tests/site-integrity.test.mjs 通过；作品仓 node projects/mahogany-cabinet/tests/smoke.mjs、projects/pixel-fridge-magnet/tests/smoke.mjs、projects/fries/tests/smoke.mjs 通过；六个作品页面在无头 Chromium（SwiftShader）里实测渲染正常，无控制台报错。
+
 ## v2.52.0（2027-01-01）
 
 ### Changed

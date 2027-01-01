@@ -41,6 +41,15 @@
 | 22 | 石阶与白花 `stone-steps` | `projects/stone-steps/` | 独立 iframe，宿主按版本切换（1.0 / 2.0），详情面板提供遥控按钮 |
 | 23 | 瓶中花 `flower-bottle` | `projects/flower-bottle/` | 独立 iframe，宿主按版本切换（3.0 / 4.0），详情面板提供遥控按钮 |
 | 24 | 白教堂区酒馆 `dream-crossroad` | `projects/dream-crossroad/` | 独立 iframe，Godot 4.8 导出的 WebGL2 第一人称场景 |
+| 25 | 云脊滑降 `cloud-ridge-descent` | `projects/cloud-ridge-descent/` | 独立 iframe，宿主按手势操控 |
+| 26 | 刀光 `blade-flash` | `projects/blade-flash/` | 独立 iframe，宿主按版本切换（3 个版本） |
+| 27 | 切尔诺贝利辐射走廊 `chernobyl-corridor` | `projects/chernobyl-corridor/` | 独立 iframe，宿主按版本切换（3 个版本） |
+| 28 | 冷焰 `coldfire` | `projects/coldfire/` | 独立 iframe |
+| 29 | 凝视 · 字符之眼 `gaze-eye` | `projects/gaze-eye/` | 独立 iframe |
+| 30 | 糸守湖 `itomori-lake` | `projects/itomori-lake/` | 独立 iframe，详情面板提供黄昏 / 白昼场景按钮 |
+| 31 | 桃花心木收藏柜 `mahogany-cabinet` | `projects/mahogany-cabinet/` | 独立 iframe，宿主按版本切换（2 个版本） |
+| 32 | 像素冰箱贴 `pixel-fridge-magnet` | `projects/pixel-fridge-magnet/` | 独立 iframe，宿主按版本切换（2 个版本） |
+| 33 | 薯条 360° `fries` | `projects/fries/` | 独立 iframe，宿主按版本切换（2 个版本） |
 
 已下线的作品不再有卡片、面板或源码：导航交互系统（`navigation-interaction`）、压感按钮（`pressure-button`）。
 
@@ -85,7 +94,7 @@
 
 ## 五、版本、缓存与发布
 
-- 网站版本以三份 README 徽章和 `docs/CHANGELOG.md` 为准；当前为 **v2.30.0**。首页角落的版本号元素已不存在，不要再按它核对。
+- 网站版本以三份 README 徽章和 `docs/CHANGELOG.md` 为准；当前为 **v2.53.0**。首页角落的版本号元素已不存在，不要再按它核对。
 - 详情页的布局规则：宽度 ≤ 680px 且高度 ≥ 520px 时放在作品下方，其余情况（含手机横持）放在作品右侧；矮屏启用紧凑排版。
 - 同一个资源在所有页面只能有一个 `?v=` 缓存版本，由 `tests/site-integrity.test.mjs` 校验。
 - `?v=` 是资源缓存标识；只有修改的资源才更新对应缓存号。
